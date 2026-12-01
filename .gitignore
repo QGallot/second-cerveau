@@ -1,0 +1,57 @@
+# DEUX COMPARTIMENTS
+# Tout est PRIVÉ (reste sur le Mac), sauf ce qui est autorisé ci-dessous.
+# Ne modifier cette liste que sur demande explicite de Quentin.
+*
+!*/
+
+# Socle
+!/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/.claude/skills
+!/.githooks/pre-commit
+
+# Compartiment TRAVAIL
+!/0 INBOX/Nomade/**
+!/4 TOOLS/**
+!/6 GARDEN/**
+!/3 RESSOURCES/*.md
+!/3 RESSOURCES/Process/**
+!/2 CASQUETTES/Communication Réseaux Sociaux/**
+!/2 CASQUETTES/Chef d'entreprise & Management/Avenant de Mise en Conformite - Mandat Agent Commercial.md
+!/2 CASQUETTES/Chef d'entreprise & Management/Bareme_Honoraires_Quentin_Gallot_Immobilier.html
+!/2 CASQUETTES/Chef d'entreprise & Management/Code de Deontologie et de Bonnes Pratiques.md
+!/2 CASQUETTES/Chef d'entreprise & Management/Modele Contrat Mandat Agent Commercial 2026.md
+!/2 CASQUETTES/Chef d'entreprise & Management/Routine de Prospection.md
+!/2 CASQUETTES/Sur ma vie/Style d'Ecriture.md
+!/1 PROJETS/Acquisition Meta/**
+!/1 PROJETS/Carte Prospection DPE/**
+!/1 PROJETS/Cartes Postales Patrimoine/**
+!/1 PROJETS/Cockpit Actions & Pilotage Duo/**
+!/1 PROJETS/Comparatif Modelo & Gestion Locative/**
+!/1 PROJETS/Document Unique CEDEST/**
+!/1 PROJETS/Exploitation 100% Immo/**
+!/1 PROJETS/Jeu Concours Taxe Foncière/Jeu Concours Taxe Foncière.md
+!/1 PROJETS/Partenariat Associations/**
+!/1 PROJETS/Plateforme Formation QGI/**
+!/1 PROJETS/Recrutement Dunkerque/**
+!/1 PROJETS/Refonte Site Web/**
+!/1 PROJETS/Scalabilité - Vidéos Immo/**
+!/1 PROJETS/Série immeuble COUDEKERQUE-BRANCHE/**
+!/1 PROJETS/Tournage 100 Pourcent Immo - Jordan De Luxe/**
+
+# Exceptions : reste PRIVÉ même dans un dossier autorisé
+/1 PROJETS/Recrutement Dunkerque/Fiche Candidat*
+/1 PROJETS/Recrutement Dunkerque/Proposition_Partenariat_*
+/1 PROJETS/Recrutement Dunkerque/Grille_Packs_et_Remuneration_QGI.md
+/1 PROJETS/Recrutement Dunkerque/Simulateur_Recrutement_*
+.DS_Store
+.env*
+*.pdf
+*.epub
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+*.zip

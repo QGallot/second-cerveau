@@ -1,0 +1,33 @@
+---
+type: context
+status: active
+deadline: 2026-10-31
+---
+
+# Partenariat Associations
+
+## Description
+
+Lancement d'un partenariat innovant et éthique avec les associations de Dunkerque et des Flandres pour stimuler les recommandations immobilières. L'objectif est de s'associer avec des structures locales partageant nos valeurs et de partager la valeur générée : 10% HT de notre commission d'honoraires est reversé sous forme de don à l'association, et l'adhésion annuelle de l'adhérent recommandant est prise en charge par l'agence.
+
+## Contexte
+
+- **Agence :** [[Moi|Quentin Gallot Immobilier]], agence immobilière familiale et locale, reconnue pour son approche humaine et de proximité.
+- **Le besoin des associations :** Recherche constante de financements (sponsoring, subventions, dons), souvent limités ou plafonnés (ex. 300€ max par entreprise locale).
+- **Notre solution :** Un modèle ultra-gagnant où une seule recommandation concrétisée rapporte en moyenne 850€ à l'association, soit près de trois fois un sponsoring classique, tout en fidélisant ses adhérents.
+
+## Road Map
+
+- [x] Concevoir le projet et valider sa structure globale
+- [x] Rédiger les conventions de partenariat officielles (versions [[Convention Partenariat - Quentin & Lydie|Quentin & Lydie]] et [[Convention Partenariat - Agent Co (Modèle)|Modèle Agents Co]])
+- [x] Rédiger les textes des fiches commerciales de présentation (versions [[Fiche Commerciale - Quentin & Lydie|Quentin & Lydie]] et [[Fiche Commerciale - Modèle Agents Co|Modèle Agents Co]])
+- [ ] Dresser une liste de 15 associations locales cibles à Dunkerque et dans les Flandres
+- [ ] Lancer la prospection téléphonique / email pour obtenir des rendez-vous physiques
+- [ ] Signer les premières conventions et animer les partenariats (réunions, e-mails de l'asso)
+
+## Key Notes
+
+- [[Convention Partenariat - Quentin & Lydie]]
+- [[Convention Partenariat - Agent Co (Modèle)]]
+- [[Fiche Commerciale - Quentin & Lydie]]
+- [[Fiche Commerciale - Modèle Agents Co]]

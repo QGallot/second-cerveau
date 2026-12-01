@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Simulateur & Comparatif Stratégique MODELO - Quentin Gallot Immobilier</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Audit Modelo">
+    <meta name="theme-color" content="#070A12">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19'/><path d='M20 75 L50 25 L80 75 Z' fill='none' stroke='%23D4AF37' stroke-width='8'/><path d='M50 48 L68 75 H32 Z' fill='%23C58B6D'/></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-body: #070A12;
+            --bg-card: #0F172A;
+            --bg-card-hover: #162036;
+            --bg-subcard: #1E293B;
+            --border-color: #27354E;
+            --border-light: rgba(255, 255, 255, 0.08);
+            --gold-primary: #D4AF37;
+            --gold-light: #FDE047;
+            --gold-glow: rgba(212, 175, 55, 0.16);
+            --terracotta: #C58B6D;
+            --blue-accent: #3B82F6;
+            --emerald: #10B981;
+            --emerald-bg: rgba(16, 185, 129, 0.12);
+            --emerald-border: rgba(16, 185, 129, 0.35);
+            --coral: #EF4444;
+            --coral-bg: rgba(239, 68, 68, 0.12);
+            --coral-border: rgba(239, 68, 68, 0.35);
+            --amber: #F59E0B;
+            --amber-bg: rgba(245, 158, 11, 0.12);
+            --amber-border: rgba(245, 158, 11, 0.35);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-dim: #64748B;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-stack);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            line-height: 1.5;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 10, 18, 0.98) 100%);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .header-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            border: 1px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--gold-primary);
+            font-size: 18px;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .brand-title p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subcard);
+        }
+
+        .badge-gold {
+            background: var(--gold-glow);
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        .badge-emerald {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .badge-coral {
+            background: var(--coral-bg);
+            border-color: var(--coral-border);
+            color: var(--coral);
+        }
+
+        .main-container {
+            max-width: 1440px;
+            margin: 24px auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Onglets */
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: var(--bg-card);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(197, 139, 109, 0.15));
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Grille principale */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 1080px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* Contrôles et Curseurs */
+        .control-group {
+            margin-bottom: 18px;
+            background: var(--bg-subcard);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .control-value {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold-primary);
+            cursor: pointer;
+            height: 6px;
+            border-radius: 4px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .num-input {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            width: 100%;
+        }
+
+        .num-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Boutons de présélection */
+        .preset-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preset-btn {
+            padding: 9px 10px;
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--gold-primary);
+            color: var(--text-main);
+        }
+
+        .preset-btn.active {
+            background: var(--gold-glow);
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        /* Interrupteurs (Checkboxes) */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--bg-body);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .toggle-row:hover {
+            border-color: var(--border-color);
+        }
+
+        .toggle-info {
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .toggle-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold-primary);
+            cursor: pointer;
+        }
+
+        /* Cartes KPI Comparatives */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 820px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card.highlight-emerald {
+            border-color: var(--emerald);
+            background: linear-gradient(160deg, rgba(16, 185, 129, 0.10) 0%, rgba(30, 41, 59, 0.95) 100%);
+        }
+
+        .kpi-card.highlight-coral {
+            border-color: var(--coral);
+            background: linear-gradient(160deg, rgba(239, 68, 68, 0.10) 0%, rgba(30, 41, 59, 0.95) 100%);
+        }
+
+        .kpi-card.highlight-gold {
+            border-color: var(--gold-primary);
+            background: linear-gradient(160deg, rgba(212, 175, 55, 0.14) 0%, rgba(30, 41, 59, 0.95) 100%);
+        }
+
+        .kpi-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .kpi-price {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 6px 0 2px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .kpi-list {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-line {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+        }
+
+        .kpi-line strong {
+            color: var(--text-main);
+        }
+
+        /* Tableau comparatif détaillé */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        th {
+            background: var(--bg-subcard);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td.num, th.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        tr.total-row td {
+            background: rgba(212, 175, 55, 0.08);
+            font-weight: 700;
+            font-size: 14px;
+            border-top: 1px solid var(--gold-primary);
+            border-bottom: 1px solid var(--gold-primary);
+        }
+
+        /* Bannière Verdict */
+        .verdict-banner {
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Questions Checklist */
+        .question-card {
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .question-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .question-why {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .answer-textarea {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            padding: 10px 12px;
+            font-size: 13px;
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .answer-textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, var(--gold-primary), var(--terracotta));
+            color: #070A12;
+            font-weight: 700;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.92;
+        }
+
+        .mix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mix-box {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            text-align: center;
+        }
+
+        .mix-box label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .mix-box input {
+            width: 100%;
+            background: var(--bg-subcard);
+            border: 1px solid var(--border-color);
+            color: var(--gold-light);
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="brand-block">
+            <div class="brand-logo">QG</div>
+            <div class="brand-title">
+                <h1>Comparateur Stratégique MODELO & Gestion Locative</h1>
+                <p>Audit Financier & Négociation Salon RENT · Quentin & Lydie</p>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge badge-emerald">✓ Facture déjà payée : 245,00 € HT (23/10)</span>
+            <span class="badge badge-gold">⏳ Devis du 16/11 valables jusqu'au 30/11/2026</span>
+        </div>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <!-- Barre d'onglets -->
+    <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('real')">🗓️ 0. Scénario réel : Office puis One (01/09/2027)</button>
+        <button class="tab-btn" onclick="switchTab('sim')">📊 1. Simulateur & Comparatif</button>
+        <button class="tab-btn" onclick="switchTab('packs')">👥 2. Impact Marge Packs Conseillers</button>
+        <button class="tab-btn" onclick="switchTab('questions')">🎯 3. Questions Louis & Michael (Live Notes)</button>
+        <button class="tab-btn" onclick="switchTab('contrats')">📑 4. Résumé des 3 Offres & Pièges</button>
+    </div>
+
+
+    <!-- ONGLET 0 : SCÉNARIO RÉEL (devis du 16/11/2026) -->
+    <div id="tab-real" class="tab-content active">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><div>
+                    <div class="card-title">🗓️ Scénario réel : Office jusqu'au 31/08/2027, One dès le 01/09/2027</div>
+                    <div class="card-subtitle">Jusqu'au 01/09/2027 : Modelo Office (5 mois offerts) + Lockimmo (gestion locative). Dès le 01/09/2027 : Modelo One Transaction, puis activation de la Gestion Locative. Pas de signature Louis avant.</div>
+                </div></div>
+
+                <div class="control-group">
+                    <div class="control-label"><span>👥 Licences Transaction (hors socle)</span><span class="control-value" id="r-lbl-users">8 licences + socle = 9 personnes</span></div>
+                    <div class="input-row"><span style="font-size:12px;color:var(--text-muted);">Nombre de licences</span>
+                        <input type="number" id="r-users" class="num-input" min="0" max="50" value="8" oninput="recalcReal()">
+                        <span style="font-size:12px;color:var(--text-muted);">× prix HT</span>
+                        <input type="number" id="r-price" class="num-input" step="1" value="34" oninput="recalcReal()"></div>
+                    <div class="input-row" style="margin-top:8px;"><span style="font-size:12px;color:var(--text-muted);">Sièges Academy Transaction (5 €)</span>
+                        <input type="number" id="r-acad-t" class="num-input" min="0" max="50" value="8" oninput="recalcReal()"></div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label"><span>🏢 Gestion Locative (activée le 01/09/2027)</span><span class="control-value" id="r-lbl-lots">16 lots</span></div>
+                    <input type="range" id="r-lots" min="0" max="200" value="16" oninput="document.getElementById('r-lbl-lots').innerText=this.value+' lots';recalcReal()">
+                    <div class="input-row" style="margin-top:8px;"><span style="font-size:12px;color:var(--text-muted);">Sièges Academy GL (5 €)</span>
+                        <input type="number" id="r-acad-g" class="num-input" min="0" max="50" value="2" oninput="recalcReal()"></div>
+                    <div class="input-row" style="margin-top:8px;"><span style="font-size:12px;color:var(--text-muted);">Lockimmo (jusqu'au 31/08/2027) : licence HT</span>
+                        <input type="number" id="r-lk-lic" class="num-input" step="0.1" value="40" oninput="recalcReal()">
+                        <span style="font-size:12px;color:var(--text-muted);">+ par lot</span>
+                        <input type="number" id="r-lk-lot" class="num-input" step="0.1" value="15.30" oninput="recalcReal()"></div>
+                </div>
+
+                <div class="control-group" style="margin-bottom:0;">
+                    <div class="control-label"><span>🤝 Leviers & corrections de devis</span></div>
+                    <div class="input-row" style="margin-bottom:8px;"><span style="font-size:12px;color:var(--text-muted);">Mois offerts Office conservés (0 à 5)</span>
+                        <input type="number" id="r-free" class="num-input" min="0" max="5" value="5" oninput="recalcReal()"></div>
+                    <label class="toggle-row"><div><div class="toggle-info">Retirer le socle 89 € en double (devis Louis)</div>
+                        <div class="toggle-sub">Un seul socle agence, comme annoncé par Louis</div></div>
+                        <input type="checkbox" id="r-socle" checked onchange="recalcReal()"></label>
+                    <label class="toggle-row"><div><div class="toggle-info">Remise site -14 % (102,34 € au lieu de 119 €)</div>
+                        <div class="toggle-sub">Perdue avec l'engagement long, à renégocier</div></div>
+                        <input type="checkbox" id="r-site-nego" onchange="recalcReal()"></label>
+                    <label class="toggle-row"><div><div class="toggle-info">Comparer à périmètre égal</div>
+                        <div class="toggle-sub">La GL de l'offre initiale est aussi comptée à partir du 01/09/2027 seulement</div></div>
+                        <input type="checkbox" id="r-iso" checked onchange="recalcReal()"></label>
+                    <label class="toggle-row" style="margin-bottom:0;"><div><div class="toggle-info">Accompagnement GL 480 € dû</div>
+                        <div class="toggle-sub">Décocher si Louis l'offre</div></div>
+                        <input type="checkbox" id="r-gl-setup" checked onchange="recalcReal()"></label>
+                </div>
+            </div>
+
+            <div>
+                <div id="r-verdict" class="verdict-banner">
+                    <div>
+                        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">VERDICT SUR 36 MOIS (du 01/04/2027 au 31/03/2030)</div>
+                        <div style="font-size:20px;font-weight:800;margin-top:2px;" id="r-v-title">…</div>
+                        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;" id="r-v-desc"></div>
+                    </div>
+                    <div style="text-align:right;"><div style="font-size:11px;color:var(--text-muted);">Écart vs offre initiale</div>
+                        <div style="font-size:26px;font-weight:800;" id="r-v-diff">0 €</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><div><div class="card-title">⏱️ Chronologie</div><div class="card-subtitle">Ce que tu paies à chaque période</div></div></div>
+                    <div class="table-wrap"><table>
+                        <thead><tr><th>Période</th><th>Outils</th><th class="num">Mensuel HT</th><th class="num">Mois</th><th class="num">Total HT</th></tr></thead>
+                        <tbody id="r-timeline"></tbody>
+                    </table></div>
+                </div>
+
+                <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+                    <div class="kpi-card highlight-emerald">
+                        <span class="kpi-tag" style="background:var(--emerald-bg);color:var(--emerald);">OFFRE INITIALE (21/10 + SPI GL)</span>
+                        <div class="kpi-list" id="r-old"></div>
+                    </div>
+                    <div class="kpi-card highlight-gold">
+                        <span class="kpi-tag" style="background:var(--gold-glow);color:var(--gold-light);">MONTAGE OFFICE PUIS ONE</span>
+                        <div class="kpi-list" id="r-new"></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom:0;">
+                    <div class="card-title">⚠️ À obtenir par écrit</div>
+                    <ul style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0 18px;line-height:1.6;">
+                        <li>Avenant au contrat du 21/10 : mois offerts conservés, fin au 31/08/2027, passage sur One sans frais de reprise ni de migration, fin de l'engagement 36 mois.</li>
+                        <li>Devis Louis corrigé (socle 89 € retiré) et signé seulement une fois One Transaction en place.</li>
+                        <li>Date de départ des 5 mois offerts et date d'activation de la GL.</li>
+                        <li>Pack mails/SMS (10 000 + 100) : récurrent ou offert une fois ? Quota IA et tarif des futurs recrutements : rien dans le devis.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONGLET 1 : SIMULATEUR -->
+    <div id="tab-sim" class="tab-content">
+        <div class="grid-2">
+            
+            <!-- Colonne Gauche : Paramètres -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">⚙️ Paramètres en Temps Réel</div>
+                        <div class="card-subtitle">Ajuste les curseurs pendant ton appel avec Louis et Michael</div>
+                    </div>
+                </div>
+
+                <!-- 1. Équipe & Panachage Licences -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>👥 Nombre total d'utilisateurs</span>
+                        <span class="control-value" id="lbl-total-users">9 utilisateurs</span>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+                        Présélections rapides pour Modelo ONE :
+                    </div>
+                    <div class="preset-bar">
+                        <button class="preset-btn active" id="pre-bc" onclick="applyMixPreset('bc')">BC RENT (9 en MAX 39€)</button>
+                        <button class="preset-btn" id="pre-mix" onclick="applyMixPreset('mix')">Mixte (2 MAX + 7 à 25€)</button>
+                        <button class="preset-btn" id="pre-mid" onclick="applyMixPreset('mid')">Tous en 34€ (5 mandats)</button>
+                        <button class="preset-btn" id="pre-low" onclick="applyMixPreset('low')">Tous en 25€ (2,5 mandats)</button>
+                    </div>
+
+                    <div style="font-size: 11.5px; font-weight: 600; margin-top: 8px;">Répartition des licences dans MODELO ONE :</div>
+                    <div class="mix-grid">
+                        <div class="mix-box">
+                            <label>Offre 25 € HT<br><span style="font-size:10px">(2,5 mandats IA)</span></label>
+                            <input type="number" id="qty-25" min="0" max="50" value="0" oninput="recalcAll()">
+                        </div>
+                        <div class="mix-box">
+                            <label>Offre 34 € HT<br><span style="font-size:10px">(5 mandats IA)</span></label>
+                            <input type="number" id="qty-34" min="0" max="50" value="0" oninput="recalcAll()">
+                        </div>
+                        <div class="mix-box">
+                            <label>MAX 39 € HT<br><span style="font-size:10px">(10 mandats IA)</span></label>
+                            <input type="number" id="qty-39" min="0" max="50" value="9" oninput="recalcAll()">
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 11.5px; color: var(--gold-light); display: flex; justify-content: space-between;">
+                        <span>Capacité IA totale de l'équipe :</span>
+                        <strong id="lbl-ia-capacity">90 mandats IA / mois</strong>
+                    </div>
+                </div>
+
+                <!-- 2. Gestion Locative (Retour de Louis) -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>🏢 Parc Gestion Locative (Lots actifs)</span>
+                        <span class="control-value" id="lbl-lots">16 lots</span>
+                    </div>
+                    <input type="range" id="rng-lots" min="0" max="200" value="16" oninput="syncLots(this.value)">
+                    
+                    <div style="margin-top: 12px; font-size: 12px; font-weight: 600;">Mode de chiffrage GL dans MODELO ONE :</div>
+                    <div class="preset-bar" style="margin-top: 6px; margin-bottom: 8px;">
+                        <button class="preset-btn active" id="gl-mode-unit" onclick="setGlMode('unit')">Tarif au lot réel (Louis)</button>
+                        <button class="preset-btn" id="gl-mode-tier" onclick="setGlMode('tier')">Grille par Tranches (89€+)</button>
+                    </div>
+
+                    <div id="box-gl-unit" class="input-row">
+                        <span style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">Prix HT / lot (Louis = 1,00 €) :</span>
+                        <input type="number" id="inp-gl-unit-price" class="num-input" step="0.10" value="1.00" oninput="recalcAll()">
+                        <span style="font-size: 12px; color: var(--text-muted);">€/lot</span>
+                    </div>
+                    <label class="toggle-row" style="margin-top: 8px; margin-bottom: 4px;">
+                        <div>
+                            <div class="toggle-info">Ajouter l'e-learning GL continu (+5,00 € HT/m)</div>
+                            <div class="toggle-sub">Décocher si inclus dans Modelo Academy (29 €/m)</div>
+                        </div>
+                        <input type="checkbox" id="chk-gl-elearning" checked onchange="recalcAll()">
+                    </label>
+                    <div style="margin-top: 6px; font-size: 11px; color: var(--text-muted);" id="lbl-gl-detail">
+                        16 lots × 1,00 € + 5,00 € e-learning = 21,00 € HT/mois dans Modelo ONE (contre 89,00 € HT en forfait SPI GL).
+                    </div>
+                </div>
+
+                <!-- 3. Leviers de Négociation -->
+                <div class="control-group" style="margin-bottom: 0;">
+                    <div class="control-label">
+                        <span>🤝 Leviers de Négociation & Options</span>
+                    </div>
+
+                    <label class="toggle-row">
+                        <div>
+                            <div class="toggle-info">Inclure le Site Internet Modelo</div>
+                            <div class="toggle-sub">102,34 € HT dans Offre 1 vs 119,00 € HT dans Modelo ONE</div>
+                        </div>
+                        <input type="checkbox" id="chk-site" checked onchange="recalcAll()">
+                    </label>
+
+                    <label class="toggle-row">
+                        <div>
+                            <div class="toggle-info">Négocier la remise Site (-14%) sur Modelo ONE</div>
+                            <div class="toggle-sub">Ramène le site de 119,00 € à 102,34 € HT/mois</div>
+                        </div>
+                        <input type="checkbox" id="chk-nego-site" onchange="recalcAll()">
+                    </label>
+
+                    <label class="toggle-row">
+                        <div>
+                            <div class="toggle-info">Exiger le maintien des 5 mois offerts sur Modelo ONE</div>
+                            <div class="toggle-sub">En contrepartie d'un engagement 36 mois (comme le contrat du 21/10)</div>
+                        </div>
+                        <input type="checkbox" id="chk-nego-5months" onchange="recalcAll()">
+                    </label>
+
+                    <label class="toggle-row">
+                        <div>
+                            <div class="toggle-info">Prise en charge OPCO / AGEFICE de la formation GL</div>
+                            <div class="toggle-sub">Rembourse les 1 070 € HT de formation sur le devis SPI GL de Louis</div>
+                        </div>
+                        <input type="checkbox" id="chk-opco" checked onchange="recalcAll()">
+                    </label>
+
+                    <label class="toggle-row" style="margin-bottom: 0;">
+                        <div>
+                            <div class="toggle-info">Déduire la facture de 245 € HT déjà payée (23/10)</div>
+                            <div class="toggle-sub">Facture n° 46-261004109 (Frais MEP Digital Lead Factory)</div>
+                        </div>
+                        <input type="checkbox" id="chk-deduct-245" checked onchange="recalcAll()">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Colonne Droite : Résultats -->
+            <div>
+                <!-- Bannière Verdict Dynamique -->
+                <div id="verdict-box" class="verdict-banner">
+                    <div>
+                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="verdict-tag">VERDICT FINANCIER SUR 36 MOIS</div>
+                        <div style="font-size: 20px; font-weight: 800; margin-top: 2px;" id="verdict-title">Analyse en cours...</div>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" id="verdict-desc"></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 11px; color: var(--text-muted);">Écart total sur 3 ans (36 mois)</div>
+                        <div style="font-size: 26px; font-weight: 800;" id="verdict-diff">+ 0 € HT</div>
+                    </div>
+                </div>
+
+                <!-- 3 Cartes KPI -->
+                <div class="kpi-grid">
+                    <!-- Offre A : Contrats Initiaux -->
+                    <div class="kpi-card highlight-emerald">
+                        <span class="kpi-tag" style="background: var(--emerald-bg); color: var(--emerald);">OFFRE INITIALE (21/10 + SPI GL)</span>
+                        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Suite Office Signée + Devis Louis</div>
+                        <div class="kpi-price" id="kpi-old-monthly">500,48 € <span style="font-size:13px; font-weight:500;">HT/m</span></div>
+                        <div class="kpi-sub" id="kpi-old-effective">Soit <strong>443,33 € HT/m</strong> lissé (avec 5 mois offerts)</div>
+                        
+                        <div class="kpi-list">
+                            <div class="kpi-line"><span>Logiciel + 9 accès (19€) :</span><strong id="old-line-soft">309,14 €</strong></div>
+                            <div class="kpi-line"><span>Site Web Modelo (-14%) :</span><strong id="old-line-site">102,34 €</strong></div>
+                            <div class="kpi-line"><span>SPI Gestion Locative :</span><strong id="old-line-gl">89,00 €</strong></div>
+                            <div class="kpi-line"><span>5 mois offerts (36m) :</span><strong style="color:var(--emerald);" id="old-line-free">- 2 057,40 €</strong></div>
+                            <div class="kpi-line"><span>Reste à payer One-Shot :</span><strong id="old-line-setup">898,00 €</strong></div>
+                            <div class="kpi-line" style="padding-top:6px; border-top:1px solid var(--border-light); font-size:13px;">
+                                <span>Total sur 36 mois :</span><strong style="color:var(--emerald);" id="old-line-total36">16 858 € HT</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offre B : Modelo ONE (Configuration actuelle des curseurs) -->
+                    <div class="kpi-card highlight-gold">
+                        <span class="kpi-tag" style="background: var(--gold-glow); color: var(--gold-light);">NOUVELLE OFFRE : MODELO ONE</span>
+                        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);" id="new-card-subtitle">Configuration selon tes curseurs</div>
+                        <div class="kpi-price" id="kpi-new-monthly">644,96 € <span style="font-size:13px; font-weight:500;">HT/m</span></div>
+                        <div class="kpi-sub" id="kpi-new-effective">Soit <strong>644,96 € HT/m</strong> lissé sur 36 mois</div>
+                        
+                        <div class="kpi-list">
+                            <div class="kpi-line"><span>Socle Modelo One + Academy :</span><strong>118,00 €</strong></div>
+                            <div class="kpi-line"><span>Licences Utilisateurs IA :</span><strong id="new-line-users">351,00 €</strong></div>
+                            <div class="kpi-line"><span>Site Web Modelo :</span><strong id="new-line-site">119,00 €</strong></div>
+                            <div class="kpi-line"><span>Gestion Locative native :</span><strong id="new-line-gl">56,96 €</strong></div>
+                            <div class="kpi-line"><span>Reste à payer One-Shot :</span><strong id="new-line-setup">235,00 €</strong></div>
+                            <div class="kpi-line" style="padding-top:6px; border-top:1px solid var(--border-light); font-size:13px;">
+                                <span>Total sur 36 mois :</span><strong style="color:var(--gold-light);" id="new-line-total36">23 454 € HT</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offre C : Deal Cible Négocié -->
+                    <div class="kpi-card" style="border-color: var(--blue-accent);">
+                        <span class="kpi-tag" style="background: rgba(59, 130, 246, 0.15); color: #60A5FA;">🎯 DEAL CIBLE RECOMMANDÉ</span>
+                        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Modelo ONE Mixte + Avantages 21/10</div>
+                        <div class="kpi-price" id="kpi-ideal-monthly">530,30 € <span style="font-size:13px; font-weight:500;">HT/m</span></div>
+                        <div class="kpi-sub" id="kpi-ideal-effective">Soit <strong>464,56 € HT/m</strong> lissé (avec 5 mois offerts)</div>
+                        
+                        <div class="kpi-list">
+                            <div class="kpi-line"><span>Socle One + 2 MAX + 7×25€ :</span><strong id="ideal-line-soft">371,00 €</strong></div>
+                            <div class="kpi-line"><span>Site Web remisé (-14%) :</span><strong id="ideal-line-site">102,34 €</strong></div>
+                            <div class="kpi-line"><span>Gestion Locative native :</span><strong id="ideal-line-gl">56,96 €</strong></div>
+                            <div class="kpi-line"><span>Maintien 5 mois offerts :</span><strong style="color:var(--emerald);" id="ideal-line-free">- 2 366,70 €</strong></div>
+                            <div class="kpi-line"><span>Reste One-Shot (480 - 245) :</span><strong>235,00 €</strong></div>
+                            <div class="kpi-line" style="padding-top:6px; border-top:1px solid var(--border-light); font-size:13px;">
+                                <span>Total sur 36 mois :</span><strong style="color:#60A5FA;" id="ideal-line-total36">16 959 € HT</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphique Comparatif -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">📈 Comparaison du Coût Cumulé (Année 1 vs 3 Ans)</div>
+                            <div class="card-subtitle">Visualisation de l'écart budgétaire total (Abonnements + Frais de mise en place nets)</div>
+                        </div>
+                    </div>
+                    <div style="height: 270px;">
+                        <canvas id="compChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tableau détaillé ligne à ligne -->
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">🔍 Détail Analytique Ligne par Ligne</div>
+                            <div class="card-subtitle">Comparaison exacte à périmètre constant</div>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Poste de dépense</th>
+                                    <th class="num">Offre Initiale (21/10 + SPI GL)</th>
+                                    <th class="num">Modelo ONE (Ta simulation)</th>
+                                    <th class="num">Écart Mensuel / Unitaire</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detail-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ONGLET 2 : IMPACT PACKS CONSEILLERS -->
+    <div id="tab-packs" class="tab-content">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">👥 Impact du Prix de la Licence Modelo sur tes Packs Conseillers (99 € / 149 € / 249 €)</div>
+                    <div class="card-subtitle">Pourquoi le passage de 19 € à 39 € (voire 49 € après 12 mois) change l'équation de ton recrutement</div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="kpi-card highlight-emerald">
+                    <span class="kpi-tag" style="background: var(--emerald-bg); color: var(--emerald);">CONTRAT DU 21/10</span>
+                    <div class="kpi-price">19,00 € <span style="font-size:13px;">HT / mois</span></div>
+                    <div class="kpi-sub">Par collaborateur supplémentaire</div>
+                    <div class="kpi-list">
+                        <div class="kpi-line"><span>Pack Démarrage encaissé :</span><strong>99,00 € HT</strong></div>
+                        <div class="kpi-line"><span>Coût Licence Modelo :</span><strong>- 19,00 € HT</strong></div>
+                        <div class="kpi-line"><span>Coût LaLoupe + Email (~30€) :</span><strong>- 30,00 € HT</strong></div>
+                        <div class="kpi-line"><span><strong>Marge nette / mois (avant LBC) :</strong></span><strong style="color:var(--emerald);">+ 50,00 € HT / m</strong></div>
+                    </div>
+                </div>
+
+                <div class="kpi-card highlight-gold">
+                    <span class="kpi-tag" style="background: var(--gold-glow); color: var(--gold-light);">MODELO ONE (OFFRE 25 €)</span>
+                    <div class="kpi-price">25,00 € <span style="font-size:13px;">HT / mois</span></div>
+                    <div class="kpi-sub">2,5 mandats IA / mois inclus</div>
+                    <div class="kpi-list">
+                        <div class="kpi-line"><span>Pack Démarrage encaissé :</span><strong>99,00 € HT</strong></div>
+                        <div class="kpi-line"><span>Coût Licence Modelo One :</span><strong>- 25,00 € HT</strong></div>
+                        <div class="kpi-line"><span>Coût LaLoupe + Email (~30€) :</span><strong>- 30,00 € HT</strong></div>
+                        <div class="kpi-line"><span><strong>Marge nette / mois (avant LBC) :</strong></span><strong style="color:var(--gold-light);">+ 44,00 € HT / m</strong></div>
+                    </div>
+                </div>
+
+                <div class="kpi-card highlight-coral">
+                    <span class="kpi-tag" style="background: var(--coral-bg); color: var(--coral);">MODELO ONE MAX (39 € -> 49 €)</span>
+                    <div class="kpi-price">39,00 € <span style="font-size:13px;">HT / mois</span></div>
+                    <div class="kpi-sub">Passe à <strong>49,00 € HT</strong> hors promo RENT !</div>
+                    <div class="kpi-list">
+                        <div class="kpi-line"><span>Pack Démarrage encaissé :</span><strong>99,00 € HT</strong></div>
+                        <div class="kpi-line"><span>Coût Licence MAX (39€ / 49€) :</span><strong>- 39 € à - 49 €</strong></div>
+                        <div class="kpi-line"><span>Coût LaLoupe + Email (~30€) :</span><strong>- 30,00 € HT</strong></div>
+                        <div class="kpi-line"><span><strong>Marge nette / mois (avant LBC) :</strong></span><strong style="color:var(--coral);">+ 20 € à + 30 € HT / m</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-subcard); border: 1px solid var(--gold-primary); border-radius: var(--radius-md); padding: 18px; margin-top: 10px;">
+                <h3 style="font-size: 15px; color: var(--gold-light); margin-bottom: 8px;">💡 La Règle d'Or pour tes Collaborateurs (Stratégie QGI)</h3>
+                <p style="font-size: 13px; color: var(--text-main); margin-bottom: 8px;">
+                    1. <strong>Ne jamais mettre un conseiller en Pack Démarrage (99 €) sur une licence MAX à 39 € :</strong> Un conseiller qui débute ou tourne à 1 ou 2 mandats par mois est largement couvert par la licence à <strong>25 € HT (2,5 mandats IA/mois)</strong>.
+                </p>
+                <p style="font-size: 13px; color: var(--text-main); margin-bottom: 8px;">
+                    2. <strong>Réserver la licence 34 € ou 39 € aux Packs Croissance (149 €) et Premium (249 €)</strong>, ou la proposer en option refacturée (+15 €/mois) aux conseillers qui veulent l'IA Intensive.
+                </p>
+                <p style="font-size: 13px; color: var(--text-main);">
+                    3. <strong>Exiger de Michael le blocage des tarifs RENT (25 € / 34 € / 39 €) pendant 36 mois</strong> pour tous les nouveaux conseillers qui rejoindront l'agence en 2027, 2028 et 2029.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONGLET 3 : QUESTIONS LOUIS & MICHAEL -->
+    <div id="tab-questions" class="tab-content">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">🎯 Grille d'Entretien : Questions à poser à Louis Duboc & Michael Tirrolloy</div>
+                    <div class="card-subtitle">Note leurs réponses directement dans les champs ci-dessous (sauvegarde automatique dans ton navigateur)</div>
+                </div>
+                <button class="btn-action" onclick="exportQuestionsNotes()">📋 Copier toutes les notes pour GÉRARD</button>
+            </div>
+
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <!-- ONGLET 4 : RÉSUMÉ DES OFFRES & PIÈGES -->
+    <div id="tab-contrats" class="tab-content">
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title" style="color: var(--emerald);">1. Contrat Signé (21/10/2026)</div>
+                        <div class="card-subtitle">Devis n° 101375_26100736 · Michael Tirrolloy</div>
+                    </div>
+                </div>
+                <ul style="font-size: 13px; color: var(--text-muted); padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+                    <li><strong>Statut :</strong> Signé via DocuSign le 21/10/2026. Démarrage souhaité : 03/05/2027.</li>
+                    <li><strong>Facture déjà payée :</strong> Facture n° <code>46-261004109</code> de <strong>245,00 € HT (294 € TTC)</strong> pour <em>LEAD FACTORY : Frais de MEP DIGITAL</em>.</li>
+                    <li><strong>Mensuel :</strong> <strong>411,48 € HT/mois</strong> (Suite Office 128,14 € + 8 utilisateurs × 19 € = 152 € + Modelo Live 29 € + Site Web 102,34 €).</li>
+                    <li><strong>Avantage majeur :</strong> <strong>5 mois offerts</strong> sur 36 mois (soit <strong>2 057,40 € HT</strong> gagnés).</li>
+                    <li><strong>Quotas inclus :</strong> 1 000 e-mails et 20 SMS <strong>chaque mois</strong> + Cadastre.com inclus.</li>
+                    <li><strong>Reste One-Shot :</strong> 300,00 € HT pour la reprise de données Apimo.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title" style="color: var(--amber);">2. Devis SPI GL (20/10/2026)</div>
+                        <div class="card-subtitle">Devis n° 325703_26100636 · Louis Duboc</div>
+                    </div>
+                </div>
+                <ul style="font-size: 13px; color: var(--text-muted); padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+                    <li><strong>Statut :</strong> Non signé (en attente du RENT). Engagement 24 mois.</li>
+                    <li><strong>Mensuel :</strong> <strong>89,00 € HT/mois</strong> pour 0 à 25 lots actifs (soit 3,56 €/lot à 25 lots). Passerelle Modelo offerte.</li>
+                    <li><strong>Évolution :</strong> 26-50 lots = 99 € + 21,30 € hébergement (120,30 € HT). 51-100 lots = 139 € + 32,50 € (171,50 € HT).</li>
+                    <li><strong>Frais One-Shot lourds :</strong> <strong>1 668,00 € HT</strong> (598 € HT d'installation technique + 1 070 € HT de formation Blended Learning / 1/2 journée).</li>
+                    <li><strong>Contrainte technique :</strong> Logiciel SPI développé pour Windows (nécessite Microsoft Remote Desktop sur Mac).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title" style="color: var(--gold-light);">3. BC MODELO ONE (04/11/2026)</div>
+                        <div class="card-subtitle">Réf. 048BA021 · Offre RENT (avant le 14/11)</div>
+                    </div>
+                </div>
+                <ul style="font-size: 13px; color: var(--text-muted); padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+                    <li><strong>Avantage clé :</strong> Tout-en-un natif (Transaction + Gestion Locative + IA MIA + Mission Builder) sans passerelle ni émulateur Windows.</li>
+                    <li><strong>Mensuel affiché :</strong> <strong>469,00 € HT/mois</strong> (Socle 89 € + 9 utilisateurs MAX × 39 € = 351 € + Academy 29 €).</li>
+                    <li><strong>Piège n°1 :</strong> Le Site Web (<strong>119,00 € HT/mois</strong>) et la Gestion Locative (<strong>16 lots</strong>) ne sont pas inclus dans les 469 € !</li>
+                    <li><strong>Piège n°2 :</strong> Disparition des <strong>5 mois offerts</strong> et de la remise de 14 % sur le site web.</li>
+                    <li><strong>Piège n°3 :</strong> E-mails (10 000) et SMS (100) offerts <strong>une seule fois</strong> au lieu d'être mensuels.</li>
+                    <li><strong>Piège n°4 :</strong> Aucune mention de la reprise des données Apimo ni de l'acompte de 245 € HT déjà facturé.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let glMode = 'unit'; // 'unit' or 'tier'
+    let compChartInstance = null;
+
+    const questionsData = [
+        {
+            id: 'q1',
+            cat: 'IA & Licences (Michael)',
+            title: '1. Que se passe-t-il quand le crédit IA d\'un utilisateur est utilisé à 100 % ?',
+            why: 'Vérifier que la création manuelle de mandats, d\'avenants et de compromis reste 100 % illimitée et que seul l\'assistant automatique MIA se met en pause (aucun blocage de production).'
+        },
+        {
+            id: 'q2',
+            cat: 'IA & Licences (Michael)',
+            title: '2. Peut-on mixer (panacher) les niveaux de licences au sein de l\'agence ?',
+            why: 'Pouvoir mettre Quentin et Lydie en MAX (39 €) et les 7 collaborateurs en formule 25 € (2,5 mandats/mois), soit 253 €/mois au lieu de 351 €/mois.'
+        },
+        {
+            id: 'q3',
+            cat: 'IA & Licences (Michael)',
+            title: '3. Comment est décompté "1 mandat IA" et le quota est-il mutualisé au niveau de l\'agence ?',
+            why: 'Savoir si les crédits non utilisés par un conseiller débutant profitent au reste de l\'équipe, et si une estimation non signée consomme du quota.'
+        },
+        {
+            id: 'q4',
+            cat: 'Scalabilité & Recrutement (Michael)',
+            title: '4. Le tarif RENT (25 € / 34 € / 39 €) s\'appliquera-t-il aussi à mes futures recrues en 2027-2029 ?',
+            why: 'Le BC indique "Prix garanti 12 mois". Tu dois verrouiller le tarif remisé RENT pour tous les futurs sièges ouverts pendant les 36 mois.'
+        },
+        {
+            id: 'q5',
+            cat: 'Technique & Données (Michael)',
+            title: '5. Quid de la reprise de mes données Apimo et de ma facture de 245 € HT déjà réglée (n° 46-261004109) ?',
+            why: 'Exiger la confirmation écrite que les 480 € HT de démarrage incluent la reprise complète Apimo + création du site, et que les 245 € HT déjà facturés le 23/10 sont déduits (reste 235 € HT).'
+        },
+        {
+            id: 'q6',
+            cat: 'Négociation Long Terme (Michael)',
+            title: '6. Quels sont mes avantages d\'engagement long terme (36 mois) sur Modelo ONE ?',
+            why: 'Sur le contrat du 21/10, tu avais 5 mois offerts (> 2 057 € HT) + -14 % sur le site web (102,34 € au lieu de 119 €). Demander le maintien de ces deux acquis sur Modelo ONE.'
+        },
+        {
+            id: 'q7',
+            cat: 'Quotas & Périmètre (Michael)',
+            title: '7. Pourquoi les e-mails/SMS sont-ils passés à "une seule fois" et Cadastre.com est-il bien inclus dès l\'offre à 25 € ?',
+            why: 'Dans l\'offre du 21/10 tu avais 1 000 mails/mois + 20 SMS/mois (36 000 mails sur 3 ans). Vérifier aussi que Cadastre.com est inclus pour tous les niveaux.'
+        },
+        {
+            id: 'q8',
+            cat: 'Gestion Locative (Louis - Démo Jeudi 12/11 10h)',
+            title: '8. Comment sont utilisés les tokens IA en Gestion Locative et l\'e-learning GL (5 €) est-il inclus dans Modelo Academy (29 €) ?',
+            why: 'Louis a confirmé le tarif de 1 € HT/lot réel et 0 € de frais d\'installation GL ! Reste à vérifier jeudi 12/11 à 10h le fonctionnement de l\'IA sur la GL et l\'absence de doublon entre l\'e-learning GL (5 €) et Modelo Academy (29 €).'
+        }
+    ];
+
+
+    function recalcReal() {
+        const n = Math.max(0, parseInt(document.getElementById('r-users').value) || 0);
+        const price = parseFloat(document.getElementById('r-price').value) || 0;
+        const acT = Math.max(0, parseInt(document.getElementById('r-acad-t').value) || 0);
+        const acG = Math.max(0, parseInt(document.getElementById('r-acad-g').value) || 0);
+        const lots = parseInt(document.getElementById('r-lots').value) || 0;
+        const free = Math.min(5, Math.max(0, parseInt(document.getElementById('r-free').value) || 0));
+        const socleOk = document.getElementById('r-socle').checked;
+        const siteNego = document.getElementById('r-site-nego').checked;
+        const iso = document.getElementById('r-iso').checked;
+        const glSetup = document.getElementById('r-gl-setup').checked;
+        document.getElementById('r-lbl-users').innerText = n + ' licences + socle = ' + (n + 1) + ' personnes';
+
+        const lkLic = parseFloat(document.getElementById('r-lk-lic').value) || 0;
+        const lkLot = parseFloat(document.getElementById('r-lk-lot').value) || 0;
+        const lockimmo = lots > 0 ? lkLic + lots * lkLot : 0; // mensuel, 01/04 -> 31/08/2027
+        const lockTotal = lockimmo * 5;
+        const SEPT_MONTHS = 31; // 01/09/2027 -> 31/03/2030
+        // Offre initiale
+        const oldSite = 102.34;
+        const oldOffice = 128.14 + n * 19 + 29 + oldSite;
+        const oldGl = getOldGlMonthly(lots);
+        const oldGlMonths = iso ? SEPT_MONTHS : 36;
+        const oldOneShot = 545 + (lots > 0 ? 598 : 0);
+        const oldLock = iso ? lockTotal : 0; // si GL initiale dès le départ, Lockimmo n'est pas payé
+        const oldTotal = oldOffice * (36 - 5) + oldGl * oldGlMonths + oldOneShot + oldLock;
+
+        // Montage réel
+        const site = siteNego ? 102.34 : 119;
+        const transac = 89 + n * price + acT * 5 + site;
+        const gl = lots > 0 ? (lots * 1 + acG * 5 + (socleOk ? 0 : 89)) : 0;
+        const oneMonthly = transac + gl;
+        const officePaid = (5 - free) * oldOffice;
+        const oneTotal = oneMonthly * SEPT_MONTHS;
+        const newOneShot = 245 + 480 + (lots > 0 && glSetup ? 480 : 0);
+        const newTotal = officePaid + lockTotal + oneTotal + newOneShot;
+        const diff = newTotal - oldTotal;
+
+        const tl = [
+            ['01/04 → 31/08/2027', 'Modelo Office' + (free === 5 ? ' (5 mois offerts)' : ' (' + free + ' mois offerts)') + ' + Lockimmo (GL)', (officePaid / 5) + lockimmo, 5, officePaid + lockTotal],
+            ['01/09/2027 → 31/03/2030', 'Modelo One Transaction + GL activée', oneMonthly, SEPT_MONTHS, oneTotal],
+            ['Frais one-shot', '245 € site (payés) + 480 € Transaction' + (lots > 0 && glSetup ? ' + 480 € GL' : ''), 0, 0, newOneShot]
+        ];
+        document.getElementById('r-timeline').innerHTML = tl.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[3] ? fmt(r[2]) : '-'}</td><td class="num">${r[3] || '-'}</td><td class="num"><strong>${fmtInt(r[4])}</strong></td></tr>`).join('') +
+            `<tr class="total-row"><td colspan="4">Total 36 mois</td><td class="num"><strong>${fmtInt(newTotal)}</strong></td></tr>`;
+
+        const line = (a, b) => `<div class="kpi-line"><span>${a}</span><strong>${b}</strong></div>`;
+        document.getElementById('r-old').innerHTML =
+            line('Office + site (mensuel) :', fmt(oldOffice)) +
+            line('x 31 mois payés (5 offerts) :', fmtInt(oldOffice * 31)) +
+            line('SPI GL ' + fmt(oldGl) + ' x ' + oldGlMonths + ' mois :', fmtInt(oldGl * oldGlMonths)) +
+            line('One-shots (545 + 598) :', fmtInt(oldOneShot)) +
+            (oldLock > 0 ? line('Lockimmo avril-août 2027 :', fmtInt(oldLock)) : '') +
+            `<div class="kpi-line" style="padding-top:6px;border-top:1px solid var(--border-light);font-size:13px;"><span>Total 36 mois :</span><strong style="color:var(--emerald);">${fmtInt(oldTotal)} HT</strong></div>`;
+        document.getElementById('r-new').innerHTML =
+            line('Socle 89 € :', fmt(89)) +
+            line('Licences ' + n + ' × ' + fmt(price) + ' :', fmt(n * price)) +
+            line('Academy Transaction :', fmt(acT * 5)) +
+            line('Site :', fmt(site)) +
+            line('Gestion locative :', fmt(gl)) +
+            line('Mensuel One (dès 09/2027) :', fmt(oneMonthly)) +
+            line('Lockimmo ' + fmt(lockimmo) + ' x 5 mois :', fmtInt(lockTotal)) +
+            `<div class="kpi-line" style="padding-top:6px;border-top:1px solid var(--border-light);font-size:13px;"><span>Total 36 mois :</span><strong style="color:var(--gold-light);">${fmtInt(newTotal)} HT</strong></div>`;
+
+        const vb = document.getElementById('r-verdict'), vt = document.getElementById('r-v-title'), vd = document.getElementById('r-v-desc'), vf = document.getElementById('r-v-diff');
+        let col, bg, bd;
+        if (diff > 1500) { col='var(--coral)'; bg='var(--coral-bg)'; bd='var(--coral-border)'; vt.innerText='⚠️ Écart significatif'; }
+        else if (diff >= 0) { col='var(--gold-light)'; bg='var(--amber-bg)'; bd='var(--amber-border)'; vt.innerText='⚖️ Écart modéré, supportable'; }
+        else { col='var(--emerald)'; bg='var(--emerald-bg)'; bd='var(--emerald-border)'; vt.innerText='✅ Moins cher que l\'offre initiale'; }
+        vb.style.background = bg; vb.style.borderColor = bd; vt.style.color = col; vf.style.color = col;
+        vf.innerText = (diff > 0 ? '+ ' : '') + fmtInt(diff) + ' HT';
+        vd.innerText = 'Soit ' + (diff > 0 ? '+' : '') + fmt(diff / 36) + ' HT/mois en moyenne, avec engagement Transaction de 12 mois au lieu de 36.';
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    function applyMixPreset(preset) {
+        document.querySelectorAll('#pre-bc, #pre-mix, #pre-mid, #pre-low').forEach(b => b.classList.remove('active'));
+        document.getElementById('pre-' + preset).classList.add('active');
+
+        const total = parseInt(document.getElementById('qty-25').value || 0) +
+                      parseInt(document.getElementById('qty-34').value || 0) +
+                      parseInt(document.getElementById('qty-39').value || 0) || 9;
+
+        if (preset === 'bc') {
+            document.getElementById('qty-25').value = 0;
+            document.getElementById('qty-34').value = 0;
+            document.getElementById('qty-39').value = total;
+        } else if (preset === 'mix') {
+            const maxUsers = Math.min(2, total);
+            document.getElementById('qty-39').value = maxUsers;
+            document.getElementById('qty-34').value = 0;
+            document.getElementById('qty-25').value = Math.max(0, total - maxUsers);
+        } else if (preset === 'mid') {
+            document.getElementById('qty-25').value = 0;
+            document.getElementById('qty-34').value = total;
+            document.getElementById('qty-39').value = 0;
+        } else if (preset === 'low') {
+            document.getElementById('qty-25').value = total;
+            document.getElementById('qty-34').value = 0;
+            document.getElementById('qty-39').value = 0;
+        }
+        recalcAll();
+    }
+
+    function syncLots(val) {
+        document.getElementById('lbl-lots').innerText = val + ' lots';
+        recalcAll();
+    }
+
+    function setGlMode(mode) {
+        glMode = mode;
+        document.getElementById('gl-mode-unit').classList.toggle('active', mode === 'unit');
+        document.getElementById('gl-mode-tier').classList.toggle('active', mode === 'tier');
+        document.getElementById('box-gl-unit').style.display = mode === 'unit' ? 'flex' : 'none';
+        recalcAll();
+    }
+
+    function getOldGlMonthly(lots) {
+        if (lots <= 0) return 0;
+        if (lots <= 25) return 89.00;
+        if (lots <= 50) return 99.00 + 21.30; // 120.30
+        if (lots <= 100) return 139.00 + 32.50; // 171.50
+        if (lots <= 200) return 189.00 + 43.70; // 232.70
+        if (lots <= 300) return 229.00 + 54.90; // 283.90
+        return 279.00 + 71.70; // 350.70
+    }
+
+    function getNewGlMonthly(lots) {
+        if (lots <= 0) return 0;
+        const elearning = document.getElementById('chk-gl-elearning') && document.getElementById('chk-gl-elearning').checked ? 5.00 : 0.00;
+        if (glMode === 'unit') {
+            const unitPrice = parseFloat(document.getElementById('inp-gl-unit-price').value) || 0;
+            return (lots * unitPrice) + elearning;
+        } else {
+            return getOldGlMonthly(lots);
+        }
+    }
+
+    function fmt(n) {
+        return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function fmtInt(n) {
+        return Math.round(n).toLocaleString('fr-FR') + ' €';
+    }
+
+    function recalcAll() {
+        const q25 = Math.max(0, parseInt(document.getElementById('qty-25').value) || 0);
+        const q34 = Math.max(0, parseInt(document.getElementById('qty-34').value) || 0);
+        const q39 = Math.max(0, parseInt(document.getElementById('qty-39').value) || 0);
+        const totalUsers = Math.max(1, q25 + q34 + q39);
+
+        document.getElementById('lbl-total-users').innerText = totalUsers + ' utilisateur' + (totalUsers > 1 ? 's' : '');
+        const iaCap = (q25 * 2.5) + (q34 * 5) + (q39 * 10);
+        document.getElementById('lbl-ia-capacity').innerText = iaCap.toLocaleString('fr-FR') + ' mandats IA / mois';
+
+        const lots = parseInt(document.getElementById('rng-lots').value) || 0;
+        const includeSite = document.getElementById('chk-site').checked;
+        const negoSite = document.getElementById('chk-nego-site').checked;
+        const nego5Months = document.getElementById('chk-nego-5months').checked;
+        const useOpco = document.getElementById('chk-opco').checked;
+        const deduct245 = document.getElementById('chk-deduct-245').checked;
+
+        // --- CALCUL OFFRE INITIALE (21/10 + SPI GL) ---
+        const oldSuiteBase = 128.14; // inclut 1 user
+        const oldExtraUsersCost = Math.max(0, totalUsers - 1) * 19.00;
+        const oldLive = 29.00;
+        const oldSoftTotal = oldSuiteBase + oldExtraUsersCost + oldLive;
+        const oldSiteCost = includeSite ? 102.34 : 0;
+        const oldOfficeMonthly = oldSoftTotal + oldSiteCost;
+        const oldGlMonthly = getOldGlMonthly(lots);
+        const oldTotalMonthly = oldOfficeMonthly + oldGlMonthly;
+
+        // 5 mois offerts sur la partie Modelo Office
+        const oldFreeDiscount36 = oldOfficeMonthly * 5;
+        const oldSetupOffice = 545.00 - (deduct245 ? 245.00 : 0); // 300€ restants si 245€ déjà payés
+        const oldSetupGl = lots > 0 ? (useOpco ? 598.00 : 1668.00) : 0;
+        const oldSetupRemaining = oldSetupOffice + oldSetupGl;
+        const oldSetupTotalCommitted = 545.00 + oldSetupGl; // incluant les 245€ déjà payés pour le TCO réel
+
+        const oldTotal36 = (oldTotalMonthly * 36) - oldFreeDiscount36 + oldSetupTotalCommitted;
+        const oldEffectiveMonthly = ((oldTotalMonthly * 36) - oldFreeDiscount36) / 36;
+
+        // --- CALCUL NOUVELLE OFFRE MODELO ONE (Selon curseurs) ---
+        const newSocle = 89.00 + 29.00; // 118€
+        const newUsersCost = (q25 * 25.00) + (q34 * 34.00) + (q39 * 39.00);
+        const newSiteCost = includeSite ? (negoSite ? 102.34 : 119.00) : 0;
+        const newGlMonthly = getNewGlMonthly(lots);
+        const newTotalMonthly = newSocle + newUsersCost + newSiteCost + newGlMonthly;
+
+        const newFreeDiscount36 = nego5Months ? ((newSocle + newUsersCost + newSiteCost) * 5) : 0;
+        const newSetupRemaining = 480.00 - (deduct245 ? 245.00 : 0);
+        const newSetupTotalCommitted = deduct245 ? 480.00 : (480.00 + 245.00);
+
+        const newTotal36 = (newTotalMonthly * 36) - newFreeDiscount36 + newSetupTotalCommitted;
+        const newEffectiveMonthly = ((newTotalMonthly * 36) - newFreeDiscount36) / 36;
+
+        // --- CALCUL DEAL CIBLE IDÉAL (2 MAX + reste en 25€ + Site remisé + 5 mois offerts) ---
+        const idealMaxCount = Math.min(2, totalUsers);
+        const idealLowCount = Math.max(0, totalUsers - idealMaxCount);
+        const idealUsersCost = (idealMaxCount * 39.00) + (idealLowCount * 25.00);
+        const idealSiteCost = includeSite ? 102.34 : 0;
+        const idealTotalMonthly = newSocle + idealUsersCost + idealSiteCost + newGlMonthly;
+        const idealFreeDiscount36 = (newSocle + idealUsersCost + idealSiteCost) * 5;
+        const idealTotal36 = (idealTotalMonthly * 36) - idealFreeDiscount36 + 480.00;
+        const idealEffectiveMonthly = ((idealTotalMonthly * 36) - idealFreeDiscount36) / 36;
+
+        // Texte détail GL
+        const unitPrice = parseFloat(document.getElementById('inp-gl-unit-price').value) || 0;
+        const elearning = document.getElementById('chk-gl-elearning') && document.getElementById('chk-gl-elearning').checked ? 5.00 : 0.00;
+        document.getElementById('lbl-gl-detail').innerText = glMode === 'unit'
+            ? `${lots} lots × ${unitPrice.toFixed(2).replace('.', ',')} € ${elearning > 0 ? '+ 5,00 € e-learning ' : ''}= ${fmt(newGlMonthly)} HT/mois dans Modelo ONE (contre ${fmt(oldGlMonthly)} HT en forfait SPI GL).`
+            : `Grille par tranches appliquée : ${fmt(newGlMonthly)} HT/mois.`;
+
+        // Mise à jour Cartes KPI
+        document.getElementById('kpi-old-monthly').innerHTML = `${fmt(oldTotalMonthly)} <span style="font-size:13px; font-weight:500;">HT/m</span>`;
+        document.getElementById('kpi-old-effective').innerHTML = `Soit <strong>${fmt(oldEffectiveMonthly)} HT/m</strong> lissé (avec 5 mois offerts)`;
+        document.getElementById('old-line-soft').innerText = fmt(oldSoftTotal);
+        document.getElementById('old-line-site').innerText = fmt(oldSiteCost);
+        document.getElementById('old-line-gl').innerText = fmt(oldGlMonthly);
+        document.getElementById('old-line-free').innerText = '- ' + fmt(oldFreeDiscount36);
+        document.getElementById('old-line-setup').innerText = fmt(oldSetupRemaining) + (deduct245 ? ' (+245€ payés)' : '');
+        document.getElementById('old-line-total36').innerText = fmtInt(oldTotal36) + ' HT';
+
+        document.getElementById('kpi-new-monthly').innerHTML = `${fmt(newTotalMonthly)} <span style="font-size:13px; font-weight:500;">HT/m</span>`;
+        document.getElementById('kpi-new-effective').innerHTML = `Soit <strong>${fmt(newEffectiveMonthly)} HT/m</strong> lissé sur 36 mois`;
+        document.getElementById('new-line-users').innerText = fmt(newUsersCost);
+        document.getElementById('new-line-site').innerText = fmt(newSiteCost);
+        document.getElementById('new-line-gl').innerText = fmt(newGlMonthly);
+        document.getElementById('new-line-setup').innerText = fmt(newSetupRemaining) + (deduct245 ? ' (+245€ payés)' : '');
+        document.getElementById('new-line-total36').innerText = fmtInt(newTotal36) + ' HT';
+
+        document.getElementById('kpi-ideal-monthly').innerHTML = `${fmt(idealTotalMonthly)} <span style="font-size:13px; font-weight:500;">HT/m</span>`;
+        document.getElementById('kpi-ideal-effective').innerHTML = `Soit <strong>${fmt(idealEffectiveMonthly)} HT/m</strong> lissé (avec 5 mois offerts)`;
+        document.getElementById('ideal-line-soft').innerText = fmt(newSocle + idealUsersCost);
+        document.getElementById('ideal-line-site').innerText = fmt(idealSiteCost);
+        document.getElementById('ideal-line-gl').innerText = fmt(newGlMonthly);
+        document.getElementById('ideal-line-free').innerText = '- ' + fmt(idealFreeDiscount36);
+        document.getElementById('ideal-line-total36').innerText = fmtInt(idealTotal36) + ' HT';
+
+        // Bannière Verdict
+        const diff36 = newTotal36 - oldTotal36;
+        const vBox = document.getElementById('verdict-box');
+        const vTitle = document.getElementById('verdict-title');
+        const vDesc = document.getElementById('verdict-desc');
+        const vDiff = document.getElementById('verdict-diff');
+
+        if (diff36 > 1500) {
+            vBox.style.background = 'var(--coral-bg)';
+            vBox.style.borderColor = 'var(--coral-border)';
+            vTitle.style.color = 'var(--coral)';
+            vDiff.style.color = 'var(--coral)';
+            vTitle.innerText = '⚠️ Attention : Modelo ONE te coûte beaucoup plus cher dans cette configuration';
+            vDesc.innerText = `Tu paies +${fmt(newEffectiveMonthly - oldEffectiveMonthly)} HT/mois en moyenne. Active le panachage des licences (2 MAX + 7×25€) et exige le maintien de tes 5 mois offerts !`;
+            vDiff.innerText = '+ ' + fmtInt(diff36) + ' HT';
+        } else if (diff36 >= 0) {
+            vBox.style.background = 'var(--amber-bg)';
+            vBox.style.borderColor = 'var(--amber-border)';
+            vTitle.style.color = 'var(--gold-light)';
+            vDiff.style.color = 'var(--gold-light)';
+            vTitle.innerText = '⚖️ Équilibre très proche : la bascule sur Modelo ONE devient pertinente';
+            vDesc.innerText = `Pour un écart minime de ${fmt(diff36 / 36)} HT/mois, tu gagnes la Gestion Locative native sur Mac et l'IA MIA unifiée.`;
+            vDiff.innerText = '+ ' + fmtInt(diff36) + ' HT';
+        } else {
+            vBox.style.background = 'var(--emerald-bg)';
+            vBox.style.borderColor = 'var(--emerald-border)';
+            vTitle.style.color = 'var(--emerald)';
+            vDiff.style.color = 'var(--emerald)';
+            vTitle.innerText = '✅ Bingo : Ta configuration Modelo ONE est plus économique ET techniquement supérieure !';
+            vDesc.innerText = `Tu économises sur 3 ans tout en ayant la nouvelle plateforme tout-en-un.`;
+            vDiff.innerText = fmtInt(diff36) + ' HT';
+        }
+
+        // Tableau détaillé
+        const rows = [
+            {
+                label: 'Socle Logiciel Agence + Formation continue (Live / Academy)',
+                oldV: fmt(oldSuiteBase + oldLive) + ' (1 accès inclus)',
+                newV: fmt(newSocle) + ' (0 accès inclus)',
+                diff: newSocle - (oldSuiteBase + oldLive)
+            },
+            {
+                label: `Licences Utilisateurs (${totalUsers} personnes au total)`,
+                oldV: `${fmt(oldExtraUsersCost)} (${totalUsers - 1} × 19 €)`,
+                newV: `${fmt(newUsersCost)} (${q25}×25€ + ${q34}×34€ + ${q39}×39€)`,
+                diff: newUsersCost - oldExtraUsersCost
+            },
+            {
+                label: 'Site Internet Modelo (avec estimation en ligne)',
+                oldV: fmt(oldSiteCost),
+                newV: fmt(newSiteCost),
+                diff: newSiteCost - oldSiteCost
+            },
+            {
+                label: `Module Gestion Locative (${lots} lots actifs)`,
+                oldV: fmt(oldGlMonthly) + ' (SPI GL Windows)',
+                newV: fmt(newGlMonthly) + ' (Natif Modelo ONE)',
+                diff: newGlMonthly - oldGlMonthly
+            },
+            {
+                label: 'TOTAL MENSUEL FACIAL HT',
+                oldV: fmt(oldTotalMonthly),
+                newV: fmt(newTotalMonthly),
+                diff: newTotalMonthly - oldTotalMonthly,
+                isTotal: true
+            },
+            {
+                label: 'Remise commerciale 5 mois offerts (Engagement 36 mois)',
+                oldV: '- ' + fmt(oldFreeDiscount36),
+                newV: newFreeDiscount36 > 0 ? ('- ' + fmt(newFreeDiscount36)) : '0,00 € (Supprimé sur BC)',
+                diff: -newFreeDiscount36 - (-oldFreeDiscount36)
+            },
+            {
+                label: 'Frais de mise en service & Formation (Total engagé net d\'OPCO)',
+                oldV: fmt(oldSetupTotalCommitted) + ' (dont 245€ déjà payés)',
+                newV: fmt(newSetupTotalCommitted) + ' (dont 245€ déjà payés)',
+                diff: newSetupTotalCommitted - oldSetupTotalCommitted
+            }
+        ];
+
+        const tbody = document.getElementById('detail-tbody');
+        tbody.innerHTML = rows.map(r => {
+            const diffColor = r.diff > 0 ? 'var(--coral)' : (r.diff < 0 ? 'var(--emerald)' : 'var(--text-muted)');
+            const diffSign = r.diff > 0 ? '+' : '';
+            return `<tr class="${r.isTotal ? 'total-row' : ''}">
+                <td>${r.label}</td>
+                <td class="num">${r.oldV}</td>
+                <td class="num">${r.newV}</td>
+                <td class="num" style="color:${diffColor}; font-weight:700;">${diffSign}${fmt(r.diff)}</td>
+            </tr>`;
+        }).join('');
+
+        updateChart(oldTotalMonthly, oldSetupTotalCommitted, oldTotal36, newTotalMonthly, newSetupTotalCommitted, newTotal36, idealTotalMonthly, idealTotal36);
+    }
+
+    function updateChart(oldM, oldS, old36, newM, newS, new36, idealM, ideal36) {
+        const ctx = document.getElementById('compChart').getContext('2d');
+        const old12 = (oldM * 12) + oldS;
+        const new12 = (newM * 12) + newS;
+        const ideal12 = (idealM * 12) + 480;
+
+        if (compChartInstance) {
+            compChartInstance.destroy();
+        }
+
+        compChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Coût Cumulé Année 1 (12 mois + Setup)', 'Coût Total sur 3 Ans (36 mois net)'],
+                datasets: [
+                    {
+                        label: 'Offre Initiale (Suite Office + SPI GL)',
+                        data: [Math.round(old12), Math.round(old36)],
+                        backgroundColor: 'rgba(16, 185, 129, 0.75)',
+                        borderColor: '#10B981',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Modelo ONE (Ta simulation actuelle)',
+                        data: [Math.round(new12), Math.round(new36)],
+                        backgroundColor: 'rgba(212, 175, 55, 0.75)',
+                        borderColor: '#D4AF37',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Deal Cible Négocié (Mixte + 5 mois offerts)',
+                        data: [Math.round(ideal12), Math.round(ideal36)],
+                        backgroundColor: 'rgba(59, 130, 246, 0.75)',
+                        borderColor: '#3B82F6',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#F8FAFC', font: { size: 12 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ' : ' + context.parsed.y.toLocaleString('fr-FR') + ' € HT';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#94A3B8' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    },
+                    y: {
+                        ticks: {
+                            color: '#94A3B8',
+                            callback: function(value) { return value.toLocaleString('fr-FR') + ' €'; }
+                        },
+                        grid: { color: 'rgba(255,255,255,0.06)' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = questionsData.map(q => {
+            const saved = localStorage.getItem('modelo_audit_' + q.id) || '';
+            return `<div class="question-card">
+                <div class="question-header">
+                    <div class="question-title">${q.title}</div>
+                    <span class="badge badge-gold">${q.cat}</span>
+                </div>
+                <div class="question-why">💡 <strong>Pourquoi poser cette question :</strong> ${q.why}</div>
+                <textarea class="answer-textarea" id="ans-${q.id}" placeholder="Note ici la réponse de Louis ou Michael pendant l'appel..." oninput="saveAnswer('${q.id}', this.value)">${saved}</textarea>
+            </div>`;
+        }).join('');
+    }
+
+    function saveAnswer(id, val) {
+        localStorage.setItem('modelo_audit_' + id, val);
+    }
+
+    function exportQuestionsNotes() {
+        let text = "=== RÉPONSES DE LOUIS & MICHAEL (AUDIT MODELO ONE) ===\n\n";
+        questionsData.forEach(q => {
+            const ans = localStorage.getItem('modelo_audit_' + q.id) || '(Pas encore de réponse)';
+            text += `${q.title}\n-> Réponse : ${ans}\n\n`;
+        });
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Toutes tes notes ont été copiées dans le presse-papiers ! Tu pourras les coller directement à GÉRARD après ton appel.");
+        });
+    }
+
+    window.onload = function() {
+        renderQuestions();
+        recalcAll();
+        recalcReal();
+    };
+</script>
+</body>
+</html>

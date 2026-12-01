@@ -1,0 +1,19 @@
+{
+ "titre": "Coulisses 100% Immo v2",
+ "rushs": "~/Downloads/MANOA - CUT programme court",
+ "musique": "the-mountain-modern-tech.mp3",
+ "depart_musique": 24.0,
+ "temps_recherche": [0.455, 0.475],
+ "ecrans": [
+  {"haut": "cette maison est", "gros": "vendue", "couleur": "accent", "cuts": [["IMG_0693.MOV", 2.8, 3], ["IMG_0683.MOV", 2.2, 2]]},
+  {"haut": "alors pourquoi je la", "gros": "présente", "bas": "encore ?", "couleur": "blanc", "cuts": [["IMG_0691.MOV", 14.8, 3], ["IMG_0684.MOV", 2.6, 3]]},
+  {"haut": "face à moi,", "gros": "Valentin", "bas": "et sa caméra", "couleur": "accent", "cuts": [["IMG_0680.MOV", 1.0, 3], ["IMG_0682.MOV", 3.6, 2]]},
+  {"haut": "pièce après pièce,", "gros": "je raconte", "bas": "cette maison", "couleur": "blanc", "cuts": [["IMG_0694.MOV", 3.0, 3], ["IMG_0681.MOV", 17.6, 2]]},
+  {"haut": "pendant que Lydie filme", "gros": "les coulisses", "couleur": "accent", "cuts": [["IMG_0691.MOV", 1.0, 3], ["IMG_0692.MOV", 0.4, 2]]},
+  {"haut": "mais où vont partir", "gros": "ces images ?", "couleur": "blanc", "cuts": [["IMG_0682.MOV", 5.2, 2], ["IMG_0683.MOV", 6.2, 3]]},
+  {"haut": "direction les chaînes du", "gros": "groupe M6", "couleur": "accent", "cuts": [["IMG_0681.MOV", 19.6, 3], ["IMG_0684.MOV", 6.4, 2]]},
+  {"haut": "dans l'émission", "gros": "100% Immo", "couleur": "blanc", "cuts": [["IMG_0693.MOV", 0.3, 3], ["IMG_0682.MOV", 7.8, 2]]},
+  {"haut": "son programme court met en avant", "gros": "un bien vendu", "bas": "comme cette maison", "couleur": "accent", "cuts": [["IMG_0692.MOV", 4.2, 3], ["IMG_0680.MOV", 4.2, 2], ["IMG_0691.MOV", 16.2, 3]]}
+ ],
+ "fin": {"question": "Vous voulez voir plus de coulisses ?", "commentaire": "Oui, la suite !"}
+}

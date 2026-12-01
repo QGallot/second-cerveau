@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Académie QGI – Portail Formation & Onboarding | Quentin Gallot Immobilier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        qgi: {
+                            bg: '#090d11',
+                            sidebar: '#0d1319',
+                            card: '#111820',
+                            cardHover: '#16202b',
+                            petrol: '#1a5873',
+                            petrolDark: '#103748',
+                            petrolLight: '#287a9e',
+                            gold: '#fdb92e',
+                            goldDark: '#d99614',
+                            goldGlow: 'rgba(253, 185, 46, 0.16)',
+                            fuchsia: '#ff68c4',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            borderGold: 'rgba(253, 185, 46, 0.35)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Shrikhand', 'cursive'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Shrikhand&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d11;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fdb92e;
+        }
+
+        /* Ambient Orbs & Glows (La Fabrik style adapted to QGI Gold & Petrol) */
+        .hero-card-glow {
+            background: radial-gradient(circle at 22% 50%, rgba(253, 185, 46, 0.16) 0%, rgba(26, 88, 115, 0.14) 38%, rgba(17, 24, 32, 0.96) 75%);
+            border: 1px solid rgba(253, 185, 46, 0.25);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .top-banner-glow {
+            background: linear-gradient(90deg, rgba(26, 88, 115, 0.28) 0%, rgba(253, 185, 46, 0.12) 55%, rgba(17, 24, 32, 0.9) 100%);
+            border: 1px solid rgba(253, 185, 46, 0.28);
+        }
+
+        .orb-core {
+            background: radial-gradient(circle at 35% 35%, #ffd670 0%, #fdb92e 45%, #c98208 85%, #7c4d03 100%);
+            box-shadow: 0 0 45px rgba(253, 185, 46, 0.55), inset 0 0 20px rgba(255, 255, 255, 0.45);
+        }
+
+        .orb-ring-1 {
+            border: 1px dashed rgba(253, 185, 46, 0.35);
+            animation: spinSlow 36s linear infinite;
+        }
+        .orb-ring-2 {
+            border: 1px solid rgba(26, 88, 115, 0.45);
+            animation: spinReverse 48s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .floating-pill {
+            background: rgba(13, 19, 25, 0.92);
+            border: 1px solid rgba(253, 185, 46, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+        .floating-pill:hover {
+            border-color: #fdb92e;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 20px rgba(253, 185, 46, 0.35);
+        }
+
+        .nav-item-active {
+            background: linear-gradient(90deg, rgba(253, 185, 46, 0.16) 0%, rgba(26, 88, 115, 0.12) 100%);
+            border: 1px solid rgba(253, 185, 46, 0.4);
+            color: #ffffff;
+        }
+
+        .card-surface {
+            background-color: #111820;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(253, 185, 46, 0.35);
+            background-color: #141d27;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fdb92e 0%, #e59b10 100%);
+            color: #090d11;
+            font-weight: 700;
+            box-shadow: 0 6px 20px -4px rgba(253, 185, 46, 0.45);
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px -4px rgba(253, 185, 46, 0.6);
+        }
+
+        .keyword-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.15s ease;
+        }
+        .keyword-chip:hover, .keyword-chip.active {
+            background: rgba(253, 185, 46, 0.16);
+            border-color: #fdb92e;
+            color: #fdb92e;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex bg-qgi-bg text-slate-100 selection:bg-qgi-gold selection:text-slate-950">
+
+    <!-- ================= LEFT SIDEBAR (LA FABRIK STYLE) ================= -->
+    <aside class="w-64 bg-qgi-sidebar border-r border-qgi-border flex flex-col justify-between shrink-0 select-none fixed inset-y-0 left-0 z-30">
+        <!-- Top Brand + Search + Nav -->
+        <div class="p-4 space-y-4">
+            <!-- Brand Header -->
+            <div class="flex items-center justify-between px-1.5 py-1">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('cours')">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-qgi-gold via-amber-500 to-qgi-petrol flex items-center justify-center shadow-lg shadow-qgi-gold/20 border border-qgi-gold/40">
+                        <span class="font-display text-slate-950 text-base tracking-tight">QG</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm leading-tight flex items-center gap-1.5">
+                            L'Académie QGI
+                            <span class="w-2 h-2 rounded-full bg-qgi-gold animate-pulse" title="Plateforme active"></span>
+                        </div>
+                        <div class="text-[11px] text-slate-400">Deviens la Ref'</div>
+                    </div>
+                </div>
+                <button onclick="openAdminModal()" title="Ajouter un contenu / Mode Admin" class="p-1.5 rounded-lg text-slate-400 hover:text-qgi-gold hover:bg-white/5 transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Search Bar (⌘K) -->
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    id="globalSearchInput"
+                    type="text"
+                    placeholder="Rechercher..."
+                    oninput="handleGlobalSearch(this.value)"
+                    class="w-full bg-white/[0.03] border border-white/10 focus:border-qgi-gold/60 rounded-xl pl-9 pr-12 py-2 text-xs text-white placeholder-slate-400 focus:outline-none transition"
+                >
+                <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 bg-white/5 px-1.5 py-0.5 rounded border border-white/10">⌘K</kbd>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="space-y-1 pt-1" id="sidebarNav">
+                <button onclick="switchTab('cours')" data-tab="cours" class="nav-btn nav-item-active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="book-open" class="w-4 h-4 text-qgi-gold"></i>
+                        <span>Cours</span>
+                    </span>
+                    <span id="navProgressBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-qgi-gold/15 text-qgi-gold">0/12</span>
+                </button>
+
+                <button onclick="switchTab('kits')" data-tab="kits" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="package" class="w-4 h-4 text-slate-400"></i>
+                        <span>Kits & Trames</span>
+                    </span>
+                    <span id="kitsCountBadge" class="text-[10px] text-slate-400 font-mono">8</span>
+                </button>
+
+                <button onclick="switchTab('ia')" data-tab="ia" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-slate-400"></i>
+                        <span>Gérard IA & Prompts</span>
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-qgi-petrol/40 text-sky-300 border border-qgi-petrolLight/30">Moteur</span>
+                </button>
+
+                <button onclick="switchTab('communaute')" data-tab="communaute" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                        <span>Équipe & Uniques</span>
+                    </span>
+                </button>
+
+                <button onclick="switchTab('live')" data-tab="live" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="video" class="w-4 h-4 text-slate-400"></i>
+                        <span>Live & Cafés</span>
+                    </span>
+                    <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300 border border-white/10">Lun 9h30</span>
+                </button>
+
+                <button onclick="switchTab('ressources')" data-tab="ressources" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="folder-kanban" class="w-4 h-4 text-slate-400"></i>
+                        <span>Ressources & Outils</span>
+                    </span>
+                </button>
+
+                <button onclick="switchTab('lexique')" data-tab="lexique" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="book-a" class="w-4 h-4 text-slate-400"></i>
+                        <span>Lexique Immo & ALUR</span>
+                    </span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Habilitation Status + User Profile -->
+        <div class="p-3 space-y-2.5 border-t border-qgi-border">
+            <!-- Habilitation CRM Status Pill -->
+            <div id="crmStatusBox" class="p-2.5 rounded-xl bg-qgi-petrol/20 border border-qgi-petrolLight/30">
+                <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+                    <span class="flex items-center gap-1.5 text-amber-300" id="crmStatusTitle">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>Habilitation CRM</span>
+                    </span>
+                    <span id="crmStatusPercent" class="font-mono text-xs text-white">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-black/40 rounded-full overflow-hidden">
+                    <div id="crmProgressBar" class="h-full bg-gradient-to-r from-qgi-gold to-qgi-fuchsia transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="crmStatusSub" class="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                    Valide les modules obligatoires pour débloquer la signature de mandats Apimo.
+                </p>
+            </div>
+
+            <!-- User Profile Switcher -->
+            <div class="flex items-center justify-between p-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 transition cursor-pointer" onclick="openAdminModal()">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-qgi-gold text-slate-950 font-extrabold text-sm flex items-center justify-center shrink-0">
+                        Q
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-white truncate" id="currentUserName">Quentin Gallot</div>
+                        <div class="text-[10px] text-slate-400 truncate">contact@quentin-gallot.fr</div>
+                    </div>
+                </div>
+                <i data-lucide="settings-2" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN WORKSPACE AREA ================= -->
+    <main class="flex-1 ml-64 min-h-screen p-6 lg:p-8 max-w-[1400px] w-full mx-auto space-y-6">
+
+        <!-- 1. TOP ANNOUNCEMENT BANNER (La Fabrik Replica) -->
+        <div class="top-banner-glow rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    MÉTHODE DEVIENS LA REF'
+                </span>
+                <p class="text-xs sm:text-sm text-slate-200">
+                    Tous les cours, ton moteur IA et les trames juridiques sont ouverts. L'habilitation CRM se débloque dès 100% du socle validé.
+                </p>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openAdminModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 text-qgi-gold"></i>
+                    <span>Ajouter un cours / kit</span>
+                </button>
+                <button onclick="openVideoModal('welcome')" class="btn-gold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                    <span>Découvrir le parcours</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= TAB: COURS (DEFAULT LA FABRIK VIEW) ================= -->
+        <section id="tab-cours" class="tab-pane space-y-6">
+
+            <!-- Quick Action Pill: Revoir la vidéo de démarrage -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <button onclick="openVideoModal('welcome')" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.03] hover:bg-qgi-gold/10 border border-qgi-gold/30 text-xs font-medium text-slate-200 hover:text-qgi-gold transition">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-qgi-gold text-qgi-gold"></i>
+                    <span>Revoir la vidéo de bienvenue de Quentin & Lydie &middot; 14 min</span>
+                </button>
+
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                    <span>Filtrer par pôle :</span>
+                    <button onclick="filterCourses('all')" data-cat="all" class="course-filter-btn px-2.5 py-1 rounded-lg bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30 font-medium">Tous</button>
+                    <button onclick="filterCourses('Onboarding')" data-cat="Onboarding" class="course-filter-btn px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:text-white">Onboarding</button>
+                    <button onclick="filterCourses('Prospection')" data-cat="Prospection" class="course-filter-btn px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:text-white">Deviens la Ref'</button>
+                    <button onclick="filterCourses('Juridique')" data-cat="Juridique" class="course-filter-btn px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:text-white">Juridique & CRM</button>
+                    <button onclick="filterCourses('Terrain')" data-cat="Terrain" class="course-filter-btn px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:text-white">Négociation</button>
+                </div>
+            </div>
+
+            <!-- 2. CENTRAL HERO CARD (La Fabrik Orb + Copy Prompt Block) -->
+            <div class="hero-card-glow rounded-3xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden">
+                <!-- Left Column: Visual Interactive Orb with 6 Pillars -->
+                <div class="lg:col-span-5 flex items-center justify-center py-4">
+                    <div class="relative w-72 h-72 flex items-center justify-center">
+                        <!-- Orbit rings -->
+                        <div class="orb-ring-1 absolute inset-3 rounded-full"></div>
+                        <div class="orb-ring-2 absolute inset-10 rounded-full"></div>
+
+                        <!-- Center Golden Orb -->
+                        <div onclick="openVideoModal('welcome')" class="orb-core w-28 h-28 rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 z-10">
+                            <i data-lucide="check" class="w-10 h-10 text-slate-950 stroke-[3]"></i>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-950 mt-0.5">QGI OS</span>
+                        </div>
+
+                        <!-- 6 Floating Satellite Pills around the Orb -->
+                        <button onclick="filterCourses('Prospection')" class="floating-pill absolute -top-1 left-8 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="compass" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Prospection</span>
+                        </button>
+
+                        <button onclick="filterCourses('Juridique')" class="floating-pill absolute top-4 -right-2 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="scale" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Loi ALUR</span>
+                        </button>
+
+                        <button onclick="switchTab('ia')" class="floating-pill absolute top-1/2 -translate-y-1/2 -left-6 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Gérard IA</span>
+                        </button>
+
+                        <button onclick="switchTab('kits')" class="floating-pill absolute top-1/2 -translate-y-1/2 -right-6 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="file-signature" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Mandats</span>
+                        </button>
+
+                        <button onclick="filterCourses('Terrain')" class="floating-pill absolute bottom-2 left-4 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="video" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Réseaux</span>
+                        </button>
+
+                        <button onclick="filterCourses('Onboarding')" class="floating-pill absolute -bottom-1 right-6 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-white">
+                            <span class="w-4 h-4 rounded-full bg-qgi-gold/20 text-qgi-gold flex items-center justify-center">
+                                <i data-lucide="key-round" class="w-2.5 h-2.5"></i>
+                            </span>
+                            <span>Apimo & Modelo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Action Instructions + Copyable Prompt Box -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-qgi-gold">
+                        <span>PACK D'INTÉGRATION PRÊT &middot; SYSTÈME ASYNCHRONE</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        Ton pack conseiller est prêt. <span class="text-qgi-gold">Lance ton onboarding.</span>
+                    </h1>
+
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Ouvre <strong class="text-white">Claude / ChatGPT</strong> ou ton espace <strong class="text-white">Apimo</strong>, télécharge le <strong class="text-white">Kit Déontologie & Mandats 2026</strong>, puis copie ce prompt d'assistant pour générer ton plan d'attaque local sur 30 jours :
+                    </p>
+
+                    <!-- Copyable Code/Prompt Card -->
+                    <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <p id="onboardingPromptText" class="font-mono text-xs text-slate-200 leading-relaxed select-all">
+                            Tu es mon coach d'intégration chez Quentin Gallot Immobilier ("Là où chaque client est unique"). Je démarre sur mon secteur. Aide-moi à structurer mon planning hebdomadaire avec le bloc sacré de prospection matinale (9h-11h), mes 3 premiers posts "Instant Terrain" et ma check-list de conformité Loi ALUR / TRACFIN avant mon premier mandat.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button onclick="copyPromptText('onboardingPromptText', this)" class="btn-gold px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copier le prompt d'intégration</span>
+                            </button>
+                            <button onclick="downloadKitStarter()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5 text-qgi-gold"></i>
+                                <span>Télécharger la Charte & Pack (ZIP/MD)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-5 pt-1 text-xs">
+                        <button onclick="openCourseLesson(1)" class="text-qgi-gold font-semibold hover:underline flex items-center gap-1">
+                            <span>Le pas-à-pas complet d'habilitation</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="switchTab('kits')" class="text-slate-400 hover:text-slate-200 underline underline-offset-4">
+                            Voir tous les kits téléchargeables
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. PRIMARYPROGRESSION BANNER ("POUR COMMENCER") -->
+            <div class="card-surface rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">
+                        POUR COMMENCER &middot; ÉTAPE 1 OBLIGATOIRE
+                    </div>
+                    <h2 class="text-xl font-bold text-white" id="nextCourseTitle">
+                        1. ADN de l'Agence, Code de Déontologie & Non-Subordination
+                    </h2>
+                    <p class="text-xs text-slate-400" id="nextCourseSubtitle">
+                        Comprendre nos valeurs familiales, ton indépendance d'agent commercial et le déblocage technique CRM &middot; 15 min
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:items-end gap-3 shrink-0">
+                    <div class="flex items-center gap-3 w-full sm:w-48">
+                        <div class="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div id="globalProgressBar" class="h-full bg-qgi-gold transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="globalProgressFraction" class="text-xs font-mono text-slate-400">0/12</span>
+                    </div>
+                    <button onclick="startNextUnfinishedCourse()" class="btn-gold px-5 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2">
+                        <span id="startNextBtnLabel">Commencer</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. KEYWORD RESOURCE BAR ("Tu as commenté ou cherché un mot-clé ?") -->
+            <div class="card-surface rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="text-xs font-semibold text-white">
+                        Accès rapide par code ou mot-clé terrain :
+                    </span>
+                    <div class="flex items-center gap-2 flex-1 max-w-md">
+                        <input
+                            id="keywordInput"
+                            type="text"
+                            placeholder="Ex: ALUR, MANDAT, PIGE, TRACFIN, AVIS..."
+                            onkeydown="if(event.key==='Enter') triggerKeywordLookup()"
+                            class="flex-1 bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 uppercase font-mono focus:outline-none"
+                        >
+                        <button onclick="triggerKeywordLookup()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-qgi-gold hover:text-slate-950 text-xs font-semibold text-white transition">
+                            Voir la ressource
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Clickable Keyword Chips -->
+                <div class="flex flex-wrap gap-2" id="keywordChipsContainer">
+                    <button onclick="selectKeyword('DEONTOLOGIE')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">DEONTOLOGIE</button>
+                    <button onclick="selectKeyword('ALUR')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">ALUR</button>
+                    <button onclick="selectKeyword('TRACFIN')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">TRACFIN</button>
+                    <button onclick="selectKeyword('PROSPECTION')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">PROSPECTION</button>
+                    <button onclick="selectKeyword('INSTANT-TERRAIN')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">INSTANT-TERRAIN</button>
+                    <button onclick="selectKeyword('EXCLUSIVITE')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">EXCLUSIVITE</button>
+                    <button onclick="selectKeyword('MODELO')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">MODELO</button>
+                    <button onclick="selectKeyword('APIMO')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">APIMO</button>
+                    <button onclick="selectKeyword('HONORAIRES')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">HONORAIRES</button>
+                    <button onclick="selectKeyword('GESTION-LOC')" class="keyword-chip px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300">GESTION-LOC</button>
+                </div>
+            </div>
+
+            <!-- 5. COURSE MODULES & LESSONS GRID -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white">Catalogue des Formations & Habilitations</h3>
+                        <p class="text-xs text-slate-400">Clique sur une leçon pour lire la vidéo, consulter la fiche récap et valider ton quiz d'habilitation.</p>
+                    </div>
+                    <button onclick="resetAllProgress()" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
+                        Réinitialiser ma progression
+                    </button>
+                </div>
+
+                <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: KITS & TRAMES ================= -->
+        <section id="tab-kits" class="tab-pane hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">BOÎTE À OUTILS OPÉRATIONNELLE</span>
+                    <h2 class="text-2xl font-extrabold text-white mt-0.5">Kits, Trames Juridiques & Modèles QGI</h2>
+                    <p class="text-xs text-slate-400 mt-1">Tous les documents officiels prêts à copier ou télécharger pour tes rendez-vous vendeurs, acquéreurs et bailleurs.</p>
+                </div>
+            </div>
+            <div id="kitsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB: GÉRARD IA & PROMPTS ================= -->
+        <section id="tab-ia" class="tab-pane hidden space-y-6">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">ASSISTANTS MÉTIER & COPYWRITING</span>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">Moteur de Prompts QGI (Cashvertising & Loi ALUR)</h2>
+                <p class="text-xs text-slate-400 mt-1">Copie ces prompts calibrés sur la méthode de Quentin dans Claude ou ChatGPT pour rédiger tes annonces, posts et scripts vidéo en 30 secondes.</p>
+            </div>
+            <div id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB: ÉQUIPE & UNIQUES ================= -->
+        <section id="tab-communaute" class="tab-pane hidden space-y-6">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">UNE FAMILLE AU SERVICE DE LA VÔTRE</span>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">Le Collectif Quentin Gallot Immobilier</h2>
+                <p class="text-xs text-slate-400 mt-1">Zéro blabla, zéro égo : retrouve tes interlocuteurs référents et les règles d'entraide du réseau.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="card-surface rounded-2xl p-5 space-y-3 border-l-4 border-l-qgi-gold">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-qgi-gold text-slate-950 font-black flex items-center justify-center text-base">QG</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Quentin Gallot</div>
+                            <div class="text-xs text-qgi-gold">Gérant & Mentor Terrain / Stratégie</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Accompagnement stratégique, négociation complexe, divisions foncières, avis de valeur et méthodes de prospection *Deviens la Ref'*.
+                    </p>
+                    <div class="text-[11px] font-mono text-slate-400 pt-1">
+                        Créneau sacré prospection : 09h00 - 11h00 (Zéro dérangement sauf urgence notaire).
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-2xl p-5 space-y-3 border-l-4 border-l-qgi-fuchsia">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-qgi-fuchsia text-slate-950 font-black flex items-center justify-center text-base">LS</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Lydie Sabiaux</div>
+                            <div class="text-xs text-pink-400">Co-animatrice Opérationnelle & Admin</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Validation administrative des dossiers, suivi de conformité des mandats, gestion locative, facturation et co-animation du quotidien.
+                    </p>
+                    <div class="text-[11px] font-mono text-slate-400 pt-1">
+                        Référente conformité dossiers & suivi des pièces.
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-2xl p-5 space-y-3 border-l-4 border-l-qgi-petrolLight">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-qgi-petrol text-white font-black flex items-center justify-center text-base">50/50</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Règle de l'Inter-Cabinet Interne</div>
+                            <div class="text-xs text-sky-400">Esprit d'équipe & Transparence</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Un conseiller rentre le mandat, un autre amène l'acquéreur qualifié ? Partage clair et loyal de la commission selon la charte interne, dans le respect strict du client.
+                    </p>
+                    <div class="text-[11px] font-mono text-slate-400 pt-1">
+                        Traçabilité obligatoire des visites dans Apimo.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: LIVE & CAFÉS DES UNIQUES ================= -->
+        <section id="tab-live" class="tab-pane hidden space-y-6">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">RYTHME COLLECTIF & REPLAYS</span>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">Les Cafés des Uniques & Sessions Cas d'Études</h2>
+                <p class="text-xs text-slate-400 mt-1">Rendez-vous libres (aucune obligation horaire conformément à ton statut indépendant) pour débloquer tes dossiers et partager les victoires.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="hero-card-glow rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-qgi-gold/20 text-qgi-gold text-[11px] font-bold uppercase">Hebdomadaire &middot; Lundi 9h30</span>
+                        <span class="text-xs text-slate-300 font-mono">Présentiel / Visio</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Le Café des Uniques</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Tour de table dynamique des nouveautés rentrées, besoins acquéreurs chauds de la semaine, partage d'expérience terrain et boost d'énergie collectif.
+                    </p>
+                </div>
+
+                <div class="card-surface rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-qgi-petrol/40 text-sky-300 text-[11px] font-bold uppercase">Toutes les 2 à 3 semaines</span>
+                        <span class="text-xs text-slate-300 font-mono">Atelier Pratique</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Session Approfondie & Cas de Blocage</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Analyse d'un dossier réel : défense d'honoraires en exclusivité, gestion d'un vendeur pressé, division parcellaire ou montage vidéo réseaux sociaux.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: RESSOURCES & OUTILS ================= -->
+        <section id="tab-ressources" class="tab-pane hidden space-y-6">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">STACK LOGICIELLE DE L'AGENCE</span>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">Accès Rapides & Outils Métier QGI</h2>
+                <p class="text-xs text-slate-400 mt-1">L'écosystème digital de l'agence pour travailler vite et en conformité totale.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="resourcesGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB: LEXIQUE IMMO & ALUR ================= -->
+        <section id="tab-lexique" class="tab-pane hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-qgi-gold">MAÎTRISE TECHNIQUE & JURIDIQUE</span>
+                    <h2 class="text-2xl font-extrabold text-white mt-0.5">Lexique Immobilier, Loi ALUR & Technique</h2>
+                    <p class="text-xs text-slate-400 mt-1">Les définitions claires pour répondre sans hésiter à tes clients en visite ou en estimation.</p>
+                </div>
+                <input
+                    type="text"
+                    placeholder="Filtrer le lexique..."
+                    oninput="renderLexique(this.value)"
+                    class="bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none w-64"
+                >
+            </div>
+
+            <div id="lexiqueGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: LESSON VIEWER + QUIZ ================= -->
+    <div id="lessonModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-qgi-sidebar border border-qgi-borderGold rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 lg:p-8 space-y-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="modalCourseCategory" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30">CATÉGORIE</span>
+                        <span id="modalCourseDuration" class="text-xs font-mono text-slate-400">12 min</span>
+                    </div>
+                    <h3 id="modalCourseTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2">Titre du cours</h3>
+                </div>
+                <button onclick="closeLessonModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Simulated Video Player / Embed Box -->
+            <div id="modalVideoArea" class="aspect-video w-full rounded-2xl bg-gradient-to-br from-qgi-petrolDark via-qgi-card to-black border border-white/10 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                <div class="orb-core w-16 h-16 rounded-full flex items-center justify-center mb-3 cursor-pointer" onclick="alert('Astuce : Tu peux coller un lien Loom, YouTube non répertorié ou Vimeo dans le mode Admin (+) pour intégrer ta vraie vidéo ici !')">
+                    <i data-lucide="play" class="w-7 h-7 text-slate-950 fill-slate-950 ml-0.5"></i>
+                </div>
+                <p class="text-sm font-bold text-white" id="modalVideoCaption">Vidéo de formation Quentin Gallot Immobilier</p>
+                <p class="text-xs text-slate-400 mt-1">Compatible Loom, YouTube (non répertorié), Vimeo ou MP4 local</p>
+            </div>
+
+            <!-- Key Takeaways / Course Content -->
+            <div class="space-y-3 bg-black/35 border border-white/10 rounded-2xl p-5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-qgi-gold flex items-center gap-2">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>Points clés à retenir & Application terrain</span>
+                </h4>
+                <div id="modalCourseContent" class="text-xs sm:text-sm text-slate-200 space-y-2.5 leading-relaxed">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Mini Quiz Check for Habilitation -->
+            <div class="space-y-3 bg-qgi-petrol/15 border border-qgi-petrolLight/30 rounded-2xl p-5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                        <i data-lucide="award" class="w-4 h-4 text-qgi-gold"></i>
+                        <span>Validation d'Habilitation</span>
+                    </span>
+                    <span id="modalLessonStatusBadge" class="text-[11px] font-mono text-slate-400">Non validé</span>
+                </div>
+                <p id="modalQuizQuestion" class="text-xs sm:text-sm font-semibold text-white">Question de validation :</p>
+                <div id="modalQuizOptions" class="space-y-2 pt-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex items-center justify-between pt-2">
+                <button onclick="closeLessonModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300">
+                    Fermer
+                </button>
+                <button id="modalCompleteBtn" onclick="toggleCurrentLessonComplete()" class="btn-gold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Valider ce module & Continuer</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ADMIN / ADD CONTENT ================= -->
+    <div id="adminModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-qgi-sidebar border border-qgi-borderGold rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 lg:p-8 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-qgi-gold">STUDIO QUENTIN & LYDIE</span>
+                    <h3 class="text-xl font-extrabold text-white">Ajouter un Cours ou Gérer la Plateforme</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAddCourse(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Titre de la leçon / formation</label>
+                    <input id="newCourseTitle" required type="text" placeholder="Ex: Défendre ses honoraires face à un vendeur pressé" class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Pôle / Catégorie</label>
+                        <select id="newCourseCategory" class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white">
+                            <option value="Onboarding">Onboarding</option>
+                            <option value="Prospection">Deviens la Ref'</option>
+                            <option value="Juridique">Juridique & CRM</option>
+                            <option value="Terrain">Négociation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Durée estimée</label>
+                        <input id="newCourseDuration" required type="text" placeholder="Ex: 10 min" value="10 min" class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Mot-clé d'accès rapide (optionnel)</label>
+                    <input id="newCourseKeyword" type="text" placeholder="Ex: MANDAT, PIGE, DPE..." class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white font-mono uppercase">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Lien Vidéo (Loom / YouTube Embed - optionnel)</label>
+                    <input id="newCourseVideo" type="url" placeholder="https://www.loom.com/embed/..." class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Résumé & Points clés (1 point par ligne)</label>
+                    <textarea id="newCourseSummary" rows="4" required placeholder="Point 1&#10;Point 2&#10;Point 3" class="w-full bg-black/40 border border-white/10 focus:border-qgi-gold rounded-xl px-3.5 py-2 text-xs text-white"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Publier dans le catalogue</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Export / Import Backup Section -->
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[11px] text-slate-400">Sauvegarder ou partager la base de cours :</div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportCatalogJSON()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-200 border border-white/10 flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5 text-qgi-gold"></i>
+                        <span>Exporter JSON</span>
+                    </button>
+                    <label class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-200 border border-white/10 flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-400"></i>
+                        <span>Importer JSON</span>
+                        <input type="file" accept=".json" onchange="importCatalogJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-qgi-card border border-qgi-gold text-xs font-semibold text-white shadow-2xl hidden items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-qgi-gold"></i>
+        <span id="toastMessage">Action effectuée !</span>
+    </div>
+
+    <!-- ================= APPLICATION LOGIC ================= -->
+    <script>
+        // 1. INITIAL DATA: COURSES (Pre-loaded with QGI Real Estate & Deviens la Ref' content)
+        const DEFAULT_COURSES = [
+            {
+                id: 1,
+                title: "1. ADN de l'Agence, Code de Déontologie & Statut Indépendant",
+                category: "Onboarding",
+                duration: "15 min",
+                mandatory: true,
+                keyword: "DEONTOLOGIE",
+                videoUrl: "",
+                summary: [
+                    "Philosophie QGI : 'Là où chaque client est unique' et 'Une famille au service de la vôtre'.",
+                    "Garantie d'indépendance : tu gères librement ton emploi du temps, sans horaire imposé ni quota de CA.",
+                    "Exclusivité d'activité immobilière au sein de Quentin Gallot Immobilier et obligation RSAC + RCP.",
+                    "Règle d'or de Quentin : le créneau 9h00-11h00 est sanctuarisé pour la prospection."
+                ],
+                quizQuestion: "Quelle condition débloque l'accès à la création et signature de mandats dans le CRM Apimo ?",
+                quizOptions: [
+                    "Avoir validé 100% du parcours d'habilitation interne (Deviens la Ref' & Juridique)",
+                    "Payer un supplément logiciel mensuel",
+                    "Aucune condition, tout est ouvert sans formation"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 2,
+                title: "2. Écosystème Digital : Email Pro, Apimo & Cloisonnement RGPD",
+                category: "Onboarding",
+                duration: "12 min",
+                mandatory: true,
+                keyword: "APIMO",
+                videoUrl: "",
+                summary: [
+                    "Usage exclusif de l'adresse @quentin-gallot-immobilier.fr pour tous les échanges clients, notaires et confrères (Gmail/Hotmail proscrits).",
+                    "Saisie rigoureuse et systématique des prospects, visites et comptes-rendus dans Apimo.",
+                    "Cloisonnement strict : tes contacts apportés t'appartiennent et sont protégés."
+                ],
+                quizQuestion: "Peut-on utiliser une adresse Gmail personnelle pour envoyer un compromis ou échanger avec un notaire ?",
+                quizOptions: [
+                    "Non, seule l'adresse professionnelle de l'agence est autorisée (RGPD & traçabilité)",
+                    "Oui si le client est un ami",
+                    "Oui le week-end"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 3,
+                title: "3. Méthode 'Deviens la Ref'' : La Routine de Prospection 9h-11h",
+                category: "Prospection",
+                duration: "22 min",
+                mandatory: true,
+                keyword: "PROSPECTION",
+                videoUrl: "",
+                summary: [
+                    "Comment construire une prospection à ton image sur ton secteur (Dunkerque, Flandres ou national).",
+                    "Le bloc sacré de 2 heures chaque matin : pige qualifiée, suivi des commerçants, prescripteurs et relances.",
+                    "Passer du statut de 'vendeur de biens' à celui de 'Référence locale incontournable'."
+                ],
+                quizQuestion: "Quel est l'objectif numéro 1 de la méthode 'Deviens la Ref'' ?",
+                quizOptions: [
+                    "Attirer les vendeurs à soi par la régularité terrain, le réseau local et le personal branding",
+                    "Acheter des leads froids sur internet",
+                    "Attendre que le téléphone sonne sans sortir sur le terrain"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 4,
+                title: "4. L'Instant Terrain : Transformer chaque Visite en Post Magnet (Cashvertising)",
+                category: "Prospection",
+                duration: "18 min",
+                mandatory: false,
+                keyword: "INSTANT-TERRAIN",
+                videoUrl: "",
+                summary: [
+                    "Prendre une photo authentique sur le vif : relevé de compteurs, remise de clés, café client, vue de visite.",
+                    "Structurer un post narratif sans jargon IA : accroche curiosité, coulisse métier, bénéfice client.",
+                    "Asseoir son autorité et sa sympathie sans jamais faire de pub agressive."
+                ],
+                quizQuestion: "Qu'est-ce qui rend un post 'Instant Terrain' redoutablement efficace ?",
+                quizOptions: [
+                    "Une vraie photo prise sur le vif accompagnée d'une anecdote métier sincère qui rassure les futurs vendeurs",
+                    "Un visuel Canva générique avec écrit 'Confiez-moi votre bien'",
+                    "Un texte copié-collé de Wikipédia"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 5,
+                title: "5. Vidéos Avant-Première & Visites Immersives (Reels / Shorts)",
+                category: "Prospection",
+                duration: "20 min",
+                mandatory: false,
+                keyword: "VIDEO",
+                videoUrl: "",
+                summary: [
+                    "Format Avant-Première (15-30s) : accroche visuelle dans les 3 premières secondes + boucle commentaire.",
+                    "Format Visite Complète (45-90s) : storytelling haut de gamme valorisant pour les propriétaires, sans mentionner le prix à l'oral pour la pérennité.",
+                    "Double niveau d'information : l'émotion à l'oral, la rigueur juridique ALUR dans la description écrite."
+                ],
+                quizQuestion: "Pourquoi évite-t-on d'annoncer le prix à l'oral dans une vidéo de présentation complète ?",
+                quizOptions: [
+                    "Pour garantir la pérennité de la vidéo en cas d'ajustement de prix et concentrer l'oral sur l'émotion",
+                    "Parce que c'est interdit par la loi",
+                    "Pour cacher le prix aux acheteurs"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 6,
+                title: "6. Conformité Loi ALUR : Annonces, DPE, Géorisques & Mentions RSAC",
+                category: "Juridique",
+                duration: "19 min",
+                mandatory: true,
+                keyword: "ALUR",
+                videoUrl: "",
+                summary: [
+                    "Vérification obligatoire des pièces avant publication : taxe foncière, Carrez, DPE, charges de copropriété.",
+                    "Mentions obligatoires dans 100% des annonces : classe Énergie/Climat, fourchette des dépenses annuelles, mention exacte Géorisques.",
+                    "Signature éditoriale obligatoire avec statut d'Agent Commercial et numéro RSAC."
+                ],
+                quizQuestion: "Quelle mention est strictement obligatoire au bas de chaque annonce immobilière publiée ?",
+                quizOptions: [
+                    "DPE + Estimation dépenses d'énergie + Mention Géorisques + Identité & RSAC de l'agent commercial",
+                    "Seulement la surface approximative",
+                    "Uniquement le numéro de téléphone"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 7,
+                title: "7. Vigilance TRACFIN, Lutte Anti-Blanchiment & Non-Discrimination",
+                category: "Juridique",
+                duration: "16 min",
+                mandatory: true,
+                keyword: "TRACFIN",
+                videoUrl: "",
+                summary: [
+                    "Identification systématique des bénéficiaires effectifs et vérification de la provenance des fonds.",
+                    "Détection des signaux d'alerte : montage opaque, sous-évaluation manifeste, refus de justificatifs.",
+                    "Obligation légale des 14h/an de formation continue ALUR (incluant Déontologie, Non-discrimination et TRACFIN)."
+                ],
+                quizQuestion: "Combien d'heures de formation continue Loi ALUR chaque conseiller doit-il justifier ?",
+                quizOptions: [
+                    "14 heures par an (ou 42 heures sur 3 ans consécutifs)",
+                    "2 heures tous les 10 ans",
+                    "Aucune heure une fois l'attestation obtenue"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 8,
+                title: "8. Rédiger un Mandat Blindé sur Modelo & Conditions Suspensives",
+                category: "Juridique",
+                duration: "25 min",
+                mandatory: true,
+                keyword: "MODELO",
+                videoUrl: "",
+                summary: [
+                    "Saisie sans erreur sur Modelo : identité complète de tous les indivisaires, désignation cadastrale, honoraires TTC.",
+                    "Importance vitale des justificatifs de conformité travaux (carport, véranda, clim, garage transformé) dès la prise de mandat.",
+                    "Archivage immédiat dans le dossier partagé pour validation par Quentin et Lydie."
+                ],
+                quizQuestion: "Que faut-il vérifier dès la prise de mandat concernant les travaux réalisés par les vendeurs ?",
+                quizOptions: [
+                    "Demander les déclarations préalables / permis, factures décennales et conformités pour protéger la vente",
+                    "Attendre le jour de l'acte authentique chez le notaire",
+                    "Ne jamais poser de question sur les travaux"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 9,
+                title: "9. Défendre l'Exclusivité & nos Honoraires en R1 / R2 Vendeur",
+                category: "Terrain",
+                duration: "24 min",
+                mandatory: true,
+                keyword: "EXCLUSIVITE",
+                videoUrl: "",
+                summary: [
+                    "Préparer une présentation client interactive et chirurgicale adaptée au profil psychologique du vendeur.",
+                    "Expliquer pourquoi un bien diffusé dans 4 agences à 4 prix différents détruit sa valeur perçue.",
+                    "Démontrer la puissance de notre mise en valeur (vidéo motion, réseaux, visibilité M6, fichier qualifié)."
+                ],
+                quizQuestion: "Quel est l'argument massue en faveur du mandat exclusif pour le propriétaire vendeur ?",
+                quizOptions: [
+                    "Un prix unique maîtrisé, une rareté préservée et un investissement marketing maximal avec un seul interlocuteur responsable",
+                    "Bloquer le vendeur sans rien faire",
+                    "Baisser le prix dès la première semaine"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 10,
+                title: "10. Qualification Acquéreur, Compte-Rendu 24h & Suivi Notaire",
+                category: "Terrain",
+                duration: "17 min",
+                mandatory: false,
+                keyword: "HONORAIRES",
+                videoUrl: "",
+                summary: [
+                    "Valider le plan de financement avant la visite pour éviter le tourisme immobilier et sécuriser les vendeurs.",
+                    "Rythme d'information écrit irréprochable : compte-rendu systématique après chaque visite et suivi proactif des banques/notaires.",
+                    "Transformer chaque transaction en recommandation 5 étoiles Google."
+                ],
+                quizQuestion: "Quelle est la règle de suivi client chez Quentin Gallot Immobilier ?",
+                quizOptions: [
+                    "Une transparence totale et des points d'étape écrits réguliers, même quand on attend un retour bancaire",
+                    "Ne donner des nouvelles que si le client appelle en colère",
+                    "Envoyer un SMS tous les deux mois"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 11,
+                title: "11. Initiation à la Gestion Locative & Dossier Candidat Solvable",
+                category: "Terrain",
+                duration: "20 min",
+                mandatory: false,
+                keyword: "GESTION-LOC",
+                videoUrl: "",
+                summary: [
+                    "Présenter l'offre de Gestion Locative aux investisseurs et propriétaires bailleurs.",
+                    "Constituer un dossier locataire complet et vérifier l'éligibilité GLI (Garantie Loyers Impayés).",
+                    "Synergie Transaction / Location avec Lydie."
+                ],
+                quizQuestion: "Quel est l'intérêt majeur de proposer la gestion locative à un client investisseur ?",
+                quizOptions: [
+                    "Le fidéliser sur le long terme en sécurisant ses loyers et devenir son référent patrimonial",
+                    "Aucun intérêt pour un conseiller transaction",
+                    "Remplacer le syndic de copropriété"
+                ],
+                quizCorrect: 0
+            },
+            {
+                id: 12,
+                title: "12. Partenariats Associations Locales & Apporteurs d'Affaires",
+                category: "Prospection",
+                duration: "14 min",
+                mandatory: false,
+                keyword: "PARTENARIAT",
+                videoUrl: "",
+                summary: [
+                    "Utiliser la convention de partenariat Associations de l'agence pour reverser une contribution à chaque vente issue d'un club local.",
+                    "Créer un cercle vertueux gagnant-gagnant avec les clubs sportifs et associations de ta commune.",
+                    "Fiches commerciales et conventions prêtes à l'emploi dans l'onglet Kits."
+                ],
+                quizQuestion: "Comment fonctionne notre partenariat avec les associations locales ?",
+                quizOptions: [
+                    "Une convention officielle claire permettant de soutenir financièrement l'association pour chaque vente réalisée grâce à sa mise en relation",
+                    "Un don en espèces sans facture",
+                    "Une simple affiche sans suivi"
+                ],
+                quizCorrect: 0
+            }
+        ];
+
+        // 2. KITS & TRAMES DATA
+        const KITS_DATA = [
+            {
+                id: "kit-deonto",
+                badge: "OBLIGATOIRE &middot; PDF/MD",
+                title: "Code de Déontologie & Bonnes Pratiques QGI (Édition 2026)",
+                desc: "Le référentiel complet : indépendance commerciale, Loi ALUR, habilitation CRM, règles d'inter-cabinet et protection des données.",
+                keyword: "DEONTOLOGIE",
+                content: `CODE DE DÉONTOLOGIE ET DE BONNES PRATIQUES - QUENTIN GALLOT IMMOBILIER\n\n1. Slogans : "Là où chaque client est unique" / "Une famille au service de la vôtre"\n2. Indépendance totale d'agent commercial (liberté d'horaires, absence de subordination).\n3. Habilitation technique obligatoire avant déblocage de la signature de mandats dans Apimo.\n4. Usage exclusif de l'email @quentin-gallot-immobilier.fr et traçabilité CRM obligatoire.`
+            },
+            {
+                id: "kit-check-mandat",
+                badge: "CHECK-LIST TERRAIN",
+                title: "Check-list Pièces Obligatoires Prise de Mandat & Travaux",
+                desc: "Liste de contrôle pour ne jamais oublier un diagnostic, une taxe foncière ou un justificatif de travaux (climatisation, carport, extension).",
+                keyword: "MODELO",
+                content: `CHECK-LIST PRISE DE MANDAT VENTE (QGI)\n\n[ ] Titre de propriété complet & identité de tous les propriétaires (indivision, ex-conjoints)\n[ ] DPE + Audit énergétique (si requis) + Amiante / Plomb / Élec / Gaz / ERP / Assainissement\n[ ] Dernière Taxe Foncière\n[ ] Factures + Déclarations Préalables / Permis + Décennale de tous les travaux réalisés depuis moins de 10 ans\n[ ] Si copropriété : 3 derniers PV d'AG, règlement de copro, carnet d'entretien, pré-état daté.`
+            },
+            {
+                id: "kit-bailleur",
+                badge: "FICHE PRATIQUE",
+                title: "Fiche Pratique – Client Propriétaire Bailleur",
+                desc: "Support clair à remettre aux propriétaires bailleurs : pièces à fournir, étapes de mise en location et sécurité GLI.",
+                keyword: "GESTION-LOC",
+                content: `FICHE PRATIQUE CLIENT BAILLEUR - QUENTIN GALLOT IMMOBILIER\n\nDocuments à préparer par le propriétaire :\n- Pièce d'identité & RIB\n- Titre de propriété ou dernier avis de taxe foncière\n- Diagnostics techniques locatifs complets (DPE, ERP, Surface Boutin, Élec/Gaz, Plomb)\n- Décompte de charges de copropriété récupérables.`
+            },
+            {
+                id: "kit-locataire",
+                badge: "FICHE PRATIQUE",
+                title: "Fiche Pratique – Dossier Candidat Locataire",
+                desc: "Liste des pièces réglementaires à demander aux candidats locataires et garants pour analyse rapide avec Lydie.",
+                keyword: "GESTION-LOC",
+                content: `DOSSIER CANDIDAT LOCATAIRE (CONFORME ALUR)\n\n1. Justificatif d'identité en cours de validité\n2. Justificatif de domicile (3 dernières quittances ou attestation d'hébergement / taxe foncière)\n3. Contrat de travail ou justificatif d'activité professionnelle\n4. 3 derniers bulletins de salaire et dernier avis d'imposition complet.`
+            },
+            {
+                id: "kit-asso",
+                badge: "PROSPECTION LOCALE",
+                title: "Convention & Fiche Partenariat Associations Locales",
+                desc: "Modèle prêt à personnaliser pour signer des partenariats officiels avec les clubs sportifs et associations de ton secteur.",
+                keyword: "PARTENARIAT",
+                content: `CONVENTION DE PARTENARIAT ASSOCIATION - MODÈLE AGENT COMMERCIAL QGI\n\nObjectif : Soutenir la vie associative locale tout en développant la recommandation bienveillante.\nFonctionnement : Pour chaque vente immobilière menée jusqu'à l'acte authentique grâce à une mise en relation identifiée de l'Association, une rétrocession officielle est versée à l'Association sur présentation de facture.`
+            },
+            {
+                id: "kit-alur-footer",
+                badge: "COPIER-COLLER LÉGAL",
+                title: "Trame Mentions Légales Loi ALUR & Géorisques (Réseaux & Portails)",
+                desc: "Le bloc juridique obligatoire à insérer au bas de chaque annonce immobilière publiée.",
+                keyword: "ALUR",
+                content: `Honoraires d'agence à la charge du vendeur. DPE : Classe Énergie [X] ([XXX] kWh/m²/an), Classe Climat [X] ([XX] kg CO2/m²/an). Montant estimé des dépenses annuelles d'énergie pour un usage standard : entre [XXXX] € et [XXXX] € par an (prix moyens des énergies indexés au [Date]). Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr. La présente annonce immobilière a été rédigée sous la responsabilité éditoriale de [Prénom NOM], Agent Commercial mandataire en immobilier immatriculé au Registre Spécial des Agents Commerciaux (RSAC) du Tribunal de Commerce de [VILLE] sous le numéro [XXXXXXXXX].`
+            }
+        ];
+
+        // 3. AI PROMPTS DATA (Gérard IA & Skills)
+        const PROMPTS_DATA = [
+            {
+                badge: "SKILL ANNONCE-BIEN",
+                title: "Rédiger une annonce immobilière haut de gamme & 100% conforme ALUR",
+                desc: "Transforme tes notes de visite en une annonce structurée, fluide, sans clichés IA, avec le bloc légal complet.",
+                prompt: `Agis comme un rédacteur immobilier haut de gamme pour l'agence Quentin Gallot Immobilier ("Là où chaque client est unique"). À partir de mes notes brutes ci-dessous, rédige une annonce captivante, humaine et concrète (sans tiret long ni jargon robotique). Structure avec : 1) Une accroche émotionnelle forte, 2) La visite narrative des volumes et de la lumière, 3) Les points techniques rassurants, 4) Le bloc légal Loi ALUR complet (DPE, GES, dépenses d'énergie, mention Géorisques www.georisques.gouv.fr et RSAC). S'il manque une donnée obligatoire (DPE, charges, etc.), pose-moi la question avant d'inventer. Voici mes notes : [COLLE TES NOTES ICI]`
+            },
+            {
+                badge: "SKILL INSTANT-TERRAIN",
+                title: "Transformer une photo terrain en post Facebook / Instagram / LinkedIn",
+                desc: "Applique la psychologie de Cashvertising à une scène du quotidien (signature, visite, relevé de compteurs).",
+                prompt: `Tu es mon expert storytelling immobilier chez Quentin Gallot Immobilier. Je viens de prendre une photo sur le terrain : [DÉCRIS LA PHOTO ET L'ANECDOTE]. Rédige un post narratif percutant : une première phrase courte qui crée un écart de curiosité (Curiosity Gap), le récit sincère et humain de ce moment en coulisses, la leçon métier qui rassure les propriétaires vendeurs ou acquéreurs de mon secteur, et une question finale naturelle pour engager la discussion. Ton direct, chaleureux, zéro blabla corporatif, pas de tiret long.`
+            },
+            {
+                badge: "SKILL VIDEO AVANT-PREMIÈRE",
+                title: "Script Reel / TikTok Avant-Première (15 à 30 secondes)",
+                desc: "Crée un script ultra-rythmé avec accroche visuelle dans les 3 premières secondes et appel à commenter.",
+                prompt: `Rédige un script vidéo d'avant-première immobilière de 25 secondes pour un bien que je viens de rentrer à [COMMUNE]. Structure : 1) Hook visuel et sonore (0-3s) qui stoppe le scroll sans tout dévoiler, 2) 3 flashs émotionnels sur les atouts rares du bien (sans donner le prix à l'oral), 3) Apparition facecam d'autorité de 4 secondes ("Ce bien n'est pas encore sur les portails, commente [MOT-CLÉ] ou écris-moi en MP pour recevoir le dossier en avant-première").`
+            },
+            {
+                badge: "DÉFENSE D'HONORAIRES & EXCLUSIVITÉ",
+                title: "Préparer les réponses aux objections d'un propriétaire vendeur",
+                desc: "Entraîne-toi avant ton R2 d'estimation pour défendre le mandat exclusif et le juste prix du marché.",
+                prompt: `Je prépare un rendez-vous d'estimation (R2) pour un bien situé à [VILLE], estimé à [PRIX ESTIMÉ] alors que les vendeurs espèrent [PRIX ESPÉRÉ] et hésitent à signer en exclusivité. Donne-moi 3 arguments factuels, calmes et bienveillants basés sur la psychologie du vendeur pour : 1) Justifier notre prix d'estimation sans les braquer, 2) Démontrer pourquoi l'exclusivité protège la rareté de leur bien, 3) Valoriser notre plan d'action Quentin Gallot Immobilier.`
+            }
+        ];
+
+        // 4. RESOURCES & TOOLS DATA
+        const RESOURCES_DATA = [
+            { name: "Apimo CRM", role: "Logiciel de Transaction & Diffusion", note: "Saisie obligatoire des contacts, biens et comptes-rendus de visite.", tag: "Quotidien" },
+            { name: "Modelo Office", role: "Rédaction Juridique & Mandats", note: "Génération des mandats, avenants et compromis conformes.", tag: "Juridique" },
+            { name: "Géorisques.gouv.fr", role: "Portail Officiel État des Risques", note: "À vérifier systématiquement à l'adresse exacte dès la prise de mandat.", tag: "Loi ALUR" },
+            { name: "DVF / Etalab & Yanport", role: "Analyse Comparative de Marché", note: "Ventes réellement actées chez les notaires pour bâtir des avis de valeur solides.", tag: "Estimation" },
+            { name: "Messagerie @quentin-gallot-immobilier.fr", role: "Communication Officielle RGPD", note: "Seul canal autorisé pour tous les échanges professionnels.", tag: "Conformité" },
+            { name: "Formation Continue ALUR", role: "Renouvellement Carte ADC (14h/an)", note: "Déontologie, non-discrimination et TRACFIN à transmettre à l'agence.", tag: "Obligatoire" }
+        ];
+
+        // 5. LEXIQUE DATA
+        const LEXIQUE_DATA = [
+            { term: "Loi ALUR (Obligation 14h)", def: "Obligation légale pour tout détenteur d'une carte professionnelle ou d'une attestation de collaborateur (ADC) de suivre 14h de formation par an (ou 42h sur 3 ans), incluant déontologie, non-discrimination et TRACFIN." },
+            { term: "Habilitation CRM Interne", def: "Règle protectrice de Quentin Gallot Immobilier (Art. 4 du Code de Déontologie) : la signature de mandats et l'ouverture des droits de création dans le CRM sont débloquées dès validation des parcours de formation internes." },
+            { term: "TRACFIN", def: "Cellule de renseignement financier chargée de la lutte contre le blanchiment de capitaux et le financement du terrorisme. Impose l'identification des clients, des bénéficiaires effectifs et de l'origine des fonds." },
+            { term: "Loi Carrez vs Surface Habitable", def: "La surface privative Loi Carrez est obligatoire pour tout lot de copropriété (hors caves, garages et hauteurs < 1,80m). La surface habitable (Loi Boutin) s'applique aux locations et maisons individuelles." },
+            { term: "Délai de Rétractation (SRU)", def: "Délai incompressible de 10 jours calendaires accordé à l'acquéreur non professionnel à compter du lendemain de la première présentation de la notification du compromis signé." },
+            { term: "Mandat Exclusif vs Mandat Simple", def: "En mandat exclusif, le propriétaire confie la vente à une seule agence, garantissant l'unicité du prix affiché, la maîtrise de la négociation et un investissement marketing maximal." }
+        ];
+
+        // STATE MANAGEMENT
+        let courses = [];
+        let completedIds = [];
+        let currentCategoryFilter = 'all';
+        let activeLessonId = null;
+
+        function initApp() {
+            const savedCourses = localStorage.getItem('qgi_courses_v1');
+            if (savedCourses) {
+                try { courses = JSON.parse(savedCourses); } catch (e) { courses = [...DEFAULT_COURSES]; }
+            } else {
+                courses = [...DEFAULT_COURSES];
+            }
+
+            const savedCompleted = localStorage.getItem('qgi_completed_v1');
+            if (savedCompleted) {
+                try { completedIds = JSON.parse(savedCompleted); } catch (e) { completedIds = []; }
+            }
+
+            renderCourses();
+            renderKits();
+            renderPrompts();
+            renderResources();
+            renderLexique();
+            updateGlobalProgressUI();
+            lucide.createIcons();
+
+            // Shortcut Cmd+K / Ctrl+K for Search
+            document.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    document.getElementById('globalSearchInput').focus();
+                }
+            });
+        }
+
+        function saveState() {
+            localStorage.setItem('qgi_courses_v1', JSON.stringify(courses));
+            localStorage.setItem('qgi_completed_v1', JSON.stringify(completedIds));
+            updateGlobalProgressUI();
+        }
+
+        // TAB NAVIGATION
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('#sidebarNav .nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.add('nav-item-active');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('nav-item-active');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // RENDER COURSES
+        function renderCourses(searchQuery = '') {
+            const grid = document.getElementById('coursesGrid');
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = courses.filter(c => {
+                const matchesCat = currentCategoryFilter === 'all' || c.category === currentCategoryFilter;
+                const matchesQuery = !q ||
+                    c.title.toLowerCase().includes(q) ||
+                    c.category.toLowerCase().includes(q) ||
+                    (c.keyword && c.keyword.toLowerCase().includes(q)) ||
+                    c.summary.some(s => s.toLowerCase().includes(q));
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full card-surface rounded-2xl p-8 text-center space-y-2">
+                        <p class="text-sm font-semibold text-white">Aucune formation ne correspond à ce filtre.</p>
+                        <button onclick="filterCourses('all')" class="text-xs text-qgi-gold underline">Réinitialiser les filtres</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                const isDone = completedIds.includes(c.id);
+                return `
+                    <div onclick="openCourseLesson(${c.id})" class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${c.mandatory ? 'bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30' : 'bg-white/5 text-slate-300 border border-white/10'}">
+                                    ${c.category} ${c.mandatory ? '&middot; Habilitation' : ''}
+                                </span>
+                                <span class="text-[11px] font-mono text-slate-400 flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3 h-3"></i>
+                                    ${c.duration}
+                                </span>
+                            </div>
+
+                            <h4 class="text-sm font-bold text-white group-hover:text-qgi-gold transition leading-snug">
+                                ${c.title}
+                            </h4>
+
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                                ${c.summary[0] || ''}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+                            ${c.keyword ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/40 text-slate-400 border border-white/5">#${c.keyword}</span>` : '<span></span>'}
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${isDone ? 'text-emerald-400' : 'text-qgi-gold'}">
+                                ${isDone ? '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Validé' : 'Ouvrir le module <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterCourses(category) {
+            currentCategoryFilter = category;
+            document.querySelectorAll('.course-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = 'course-filter-btn px-2.5 py-1 rounded-lg bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30 font-medium';
+                } else {
+                    btn.className = 'course-filter-btn px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:text-white';
+                }
+            });
+            renderCourses(document.getElementById('globalSearchInput').value);
+        }
+
+        // UPDATE PROGRESS BARS & HABILITATION CRM STATUS
+        function updateGlobalProgressUI() {
+            const total = courses.length;
+            const doneCount = courses.filter(c => completedIds.includes(c.id)).length;
+            const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            document.getElementById('navProgressBadge').textContent = `${doneCount}/${total}`;
+            document.getElementById('globalProgressFraction').textContent = `${doneCount}/${total}`;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+
+            // Mandatory habilitation progress
+            const mandatoryCourses = courses.filter(c => c.mandatory);
+            const mandatoryDone = mandatoryCourses.filter(c => completedIds.includes(c.id)).length;
+            const mandatoryPct = mandatoryCourses.length > 0 ? Math.round((mandatoryDone / mandatoryCourses.length) * 100) : 100;
+
+            document.getElementById('crmStatusPercent').textContent = `${mandatoryPct}%`;
+            document.getElementById('crmProgressBar').style.width = `${mandatoryPct}%`;
+
+            const crmTitle = document.getElementById('crmStatusTitle');
+            const crmSub = document.getElementById('crmStatusSub');
+            if (mandatoryPct === 100) {
+                crmTitle.innerHTML = `<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400">Habilitation Validée</span>`;
+                crmSub.textContent = "Socle obligatoire complété : délégation de signature CRM prête à être activée par Quentin.";
+            } else {
+                crmTitle.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 text-amber-300"></i><span class="text-amber-300">Habilitation CRM (${mandatoryDone}/${mandatoryCourses.length})</span>`;
+                crmSub.textContent = "Valide les modules obligatoires pour débloquer la signature de mandats Apimo.";
+            }
+
+            // Update "Pour commencer" card with next unfinished course
+            const nextCourse = courses.find(c => !completedIds.includes(c.id)) || courses[0];
+            if (nextCourse) {
+                document.getElementById('nextCourseTitle').textContent = nextCourse.title;
+                document.getElementById('nextCourseSubtitle').textContent = `${nextCourse.summary[0]} · ${nextCourse.duration}`;
+                document.getElementById('startNextBtnLabel').textContent = doneCount === 0 ? 'Commencer' : (doneCount === total ? 'Revoir les cours' : 'Continuer');
+            }
+            lucide.createIcons();
+        }
+
+        function startNextUnfinishedCourse() {
+            const nextCourse = courses.find(c => !completedIds.includes(c.id)) || courses[0];
+            if (nextCourse) openCourseLesson(nextCourse.id);
+        }
+
+        // LESSON MODAL & QUIZ
+        function openCourseLesson(id) {
+            const course = courses.find(c => c.id === id);
+            if (!course) return;
+            activeLessonId = id;
+
+            document.getElementById('modalCourseCategory').textContent = `${course.category}${course.mandatory ? ' · HABILITATION OBLIGATOIRE' : ''}`;
+            document.getElementById('modalCourseDuration').textContent = course.duration;
+            document.getElementById('modalCourseTitle').textContent = course.title;
+
+            // Video Embed or Placeholder
+            const videoArea = document.getElementById('modalVideoArea');
+            if (course.videoUrl && course.videoUrl.trim() !== '') {
+                videoArea.innerHTML = `<iframe src="${course.videoUrl}" class="w-full h-full rounded-2xl" frameborder="0" allowfullscreen></iframe>`;
+            } else {
+                videoArea.innerHTML = `
+                    <div class="orb-core w-16 h-16 rounded-full flex items-center justify-center mb-3 cursor-pointer" onclick="showToast('Astuce : Ajoute ton lien Loom ou YouTube dans le bouton (+) en haut à gauche !')">
+                        <i data-lucide="play" class="w-7 h-7 text-slate-950 fill-slate-950 ml-0.5"></i>
+                    </div>
+                    <p class="text-sm font-bold text-white">${course.title}</p>
+                    <p class="text-xs text-slate-400 mt-1">Lecteur vidéo prêt (Loom / YouTube / MP4) &middot; Durée : ${course.duration}</p>
+                `;
+            }
+
+            // Bullet points
+            document.getElementById('modalCourseContent').innerHTML = course.summary.map(point => `
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-qgi-gold shrink-0 mt-0.5"></i>
+                    <span>${point}</span>
+                </div>
+            `).join('');
+
+            // Quiz
+            const isDone = completedIds.includes(course.id);
+            document.getElementById('modalLessonStatusBadge').textContent = isDone ? 'Module validé ✓' : 'À valider';
+            document.getElementById('modalLessonStatusBadge').className = isDone ? 'text-[11px] font-mono text-emerald-400 font-bold' : 'text-[11px] font-mono text-amber-300';
+
+            document.getElementById('modalQuizQuestion').textContent = course.quizQuestion || "Confirmez-vous avoir lu et compris les règles de ce module ?";
+            const options = course.quizOptions || ["Oui, j'ai bien intégré ce module et je m'engage à l'appliquer."];
+            document.getElementById('modalQuizOptions').innerHTML = options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(${course.id}, ${idx})" class="w-full text-left px-4 py-2.5 rounded-xl bg-black/40 hover:bg-qgi-gold/15 border border-white/10 hover:border-qgi-gold text-xs text-slate-200 transition flex items-center justify-between">
+                    <span>${opt}</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+                </button>
+            `).join('');
+
+            const completeBtn = document.getElementById('modalCompleteBtn');
+            completeBtn.innerHTML = isDone
+                ? `<i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Marquer comme non lu</span>`
+                : `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Valider ce module & Continuer</span>`;
+
+            const modal = document.getElementById('lessonModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function checkQuizAnswer(courseId, selectedIndex) {
+            const course = courses.find(c => c.id === courseId);
+            const correctIndex = course.quizCorrect ?? 0;
+            if (selectedIndex === correctIndex) {
+                if (!completedIds.includes(courseId)) {
+                    completedIds.push(courseId);
+                    saveState();
+                    renderCourses(document.getElementById('globalSearchInput').value);
+                }
+                showToast("Bonne réponse ! Module d'habilitation validé.");
+                openCourseLesson(courseId);
+            } else {
+                showToast("Ce n'est pas la réponse attendue par la Charte QGI. Relis les points clés !");
+            }
+        }
+
+        function toggleCurrentLessonComplete() {
+            if (!activeLessonId) return;
+            const idx = completedIds.indexOf(activeLessonId);
+            if (idx > -1) {
+                completedIds.splice(idx, 1);
+                showToast("Statut du module réinitialisé.");
+            } else {
+                completedIds.push(activeLessonId);
+                showToast("Module validé avec succès !");
+            }
+            saveState();
+            renderCourses(document.getElementById('globalSearchInput').value);
+            closeLessonModal();
+        }
+
+        function closeLessonModal() {
+            const modal = document.getElementById('lessonModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeLessonId = null;
+        }
+
+        function openVideoModal(type) {
+            openCourseLesson(1);
+        }
+
+        // KEYWORD LOOKUP BAR (La Fabrik Bottom Feature)
+        function selectKeyword(kw) {
+            document.getElementById('keywordInput').value = kw;
+            triggerKeywordLookup();
+        }
+
+        function triggerKeywordLookup() {
+            const val = document.getElementById('keywordInput').value.trim().toUpperCase();
+            if (!val) return;
+
+            const matchingCourse = courses.find(c => c.keyword && c.keyword.toUpperCase().includes(val));
+            if (matchingCourse) {
+                openCourseLesson(matchingCourse.id);
+                showToast(`Ressource trouvée pour le mot-clé "${val}"`);
+                return;
+            }
+
+            // Fallback: global search
+            document.getElementById('globalSearchInput').value = val;
+            handleGlobalSearch(val);
+            showToast(`Filtrage des cours avec "${val}"`);
+        }
+
+        function handleGlobalSearch(query) {
+            switchTab('cours');
+            renderCourses(query);
+        }
+
+        // RENDER KITS
+        function renderKits() {
+            document.getElementById('kitsCountBadge').textContent = KITS_DATA.length;
+            const grid = document.getElementById('kitsGrid');
+            grid.innerHTML = KITS_DATA.map(k => `
+                <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-qgi-gold/15 text-qgi-gold border border-qgi-gold/30">${k.badge}</span>
+                        <h4 class="text-base font-bold text-white">${k.title}</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">${k.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2">
+                        <button onclick="downloadTextFile('${k.id}.txt', \`${k.content.replace(/`/g, '\\`')}\`)" class="btn-gold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Télécharger</span>
+                        </button>
+                        <button onclick="copyRawText(\`${k.content.replace(/`/g, '\\`')}\`)" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 border border-white/10 flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-qgi-gold"></i>
+                            <span>Copier la trame</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // RENDER PROMPTS (GÉRARD IA)
+        function renderPrompts() {
+            const grid = document.getElementById('promptsGrid');
+            grid.innerHTML = PROMPTS_DATA.map((p, i) => `
+                <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-qgi-petrol/40 text-sky-300 border border-qgi-petrolLight/30">${p.badge}</span>
+                        <h4 class="text-base font-bold text-white">${p.title}</h4>
+                        <p class="text-xs text-slate-400">${p.desc}</p>
+                        <div class="bg-black/45 border border-white/10 rounded-xl p-3 mt-2">
+                            <p id="prompt-item-${i}" class="font-mono text-[11px] text-slate-300 leading-relaxed">${p.prompt}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="copyPromptText('prompt-item-${i}', this)" class="btn-gold px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copier ce prompt métier</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // RENDER RESOURCES
+        function renderResources() {
+            const grid = document.getElementById('resourcesGrid');
+            grid.innerHTML = RESOURCES_DATA.map(r => `
+                <div class="card-surface rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-white">${r.name}</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-qgi-gold/15 text-qgi-gold">${r.tag}</span>
+                    </div>
+                    <div class="text-xs text-sky-300 font-medium">${r.role}</div>
+                    <p class="text-xs text-slate-400 leading-relaxed pt-1">${r.note}</p>
+                </div>
+            `).join('');
+        }
+
+        // RENDER LEXIQUE
+        function renderLexique(filter = '') {
+            const q = filter.trim().toLowerCase();
+            const grid = document.getElementById('lexiqueGrid');
+            const items = LEXIQUE_DATA.filter(l => !q || l.term.toLowerCase().includes(q) || l.def.toLowerCase().includes(q));
+            grid.innerHTML = items.map(l => `
+                <div class="card-surface rounded-2xl p-5 space-y-1.5">
+                    <h4 class="text-sm font-bold text-qgi-gold">${l.term}</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">${l.def}</p>
+                </div>
+            `).join('');
+        }
+
+        // COPY & DOWNLOAD UTILITIES
+        function copyPromptText(elementId, btnEl) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            const originalHTML = btnEl.innerHTML;
+            btnEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copié dans le presse-papier !</span>`;
+            lucide.createIcons();
+            showToast("Prompt copié ! Colle-le dans Claude ou ChatGPT.");
+            setTimeout(() => {
+                btnEl.innerHTML = originalHTML;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        function copyRawText(text) {
+            navigator.clipboard.writeText(text);
+            showToast("Trame copiée dans le presse-papier !");
+        }
+
+        function downloadTextFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Fichier ${filename} téléchargé !`);
+        }
+
+        function downloadKitStarter() {
+            const starterContent = KITS_DATA.map(k => `=== ${k.title} ===\n${k.content}\n`).join('\n\n');
+            downloadTextFile('Pack_Intégration_Quentin_Gallot_Immobilier.txt', starterContent);
+        }
+
+        // ADMIN MODAL: ADD COURSE & EXPORT/IMPORT JSON
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddCourse(e) {
+            e.preventDefault();
+            const title = document.getElementById('newCourseTitle').value.trim();
+            const category = document.getElementById('newCourseCategory').value;
+            const duration = document.getElementById('newCourseDuration').value.trim();
+            const keyword = document.getElementById('newCourseKeyword').value.trim().toUpperCase();
+            const videoUrl = document.getElementById('newCourseVideo').value.trim();
+            const summaryLines = document.getElementById('newCourseSummary').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+            const newCourse = {
+                id: Date.now(),
+                title,
+                category,
+                duration,
+                mandatory: true,
+                keyword: keyword || "QGI",
+                videoUrl,
+                summary: summaryLines.length ? summaryLines : ["Formation interne Quentin Gallot Immobilier."],
+                quizQuestion: "As-tu bien visionné et intégré les bonnes pratiques de cette formation ?",
+                quizOptions: [
+                    "Oui, j'ai pris connaissance de l'intégralité du module",
+                    "Non, pas encore"
+                ],
+                quizCorrect: 0
+            };
+
+            courses.push(newCourse);
+            saveState();
+            renderCourses();
+            closeAdminModal();
+            e.target.reset();
+            showToast("Nouveau cours ajouté au catalogue !");
+        }
+
+        function exportCatalogJSON() {
+            const payload = { courses, completedIds, exportedAt: new Date().toISOString() };
+            downloadTextFile('catalogue_academie_qgi.json', JSON.stringify(payload, null, 2));
+        }
+
+        function importCatalogJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.courses)) {
+                        courses = data.courses;
+                        completedIds = Array.isArray(data.completedIds) ? data.completedIds : [];
+                        saveState();
+                        renderCourses();
+                        closeAdminModal();
+                        showToast("Catalogue importé avec succès !");
+                    }
+                } catch (err) {
+                    showToast("Fichier JSON invalide.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllProgress() {
+            if (confirm("Réinitialiser le suivi des formations validées sur cet appareil ?")) {
+                completedIds = [];
+                saveState();
+                renderCourses();
+                showToast("Progression remise à zéro.");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

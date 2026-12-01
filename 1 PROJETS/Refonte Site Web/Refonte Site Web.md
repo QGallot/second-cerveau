@@ -1,0 +1,36 @@
+---
+type: context
+status: active
+deadline: 2026-10-15
+---
+
+# Refonte Site Web
+
+## Description
+
+Ce projet vise à planifier, structurer et piloter la refonte et l'optimisation globale du site internet de l'agence `https://quentin-gallot-immobilier.fr/fr/` géré par notre prestataire CRM APIMO (via leur CMS Bento) et le blog REALTIX. L'objectif est de moderniser le rendu visuel, d'optimiser l'expérience utilisateur (UX) pour la capture de leads vendeurs, de valoriser nos éléments de réassurance exclusifs (14 ans d'expérience, M6, vidéo pro) et de structurer le référencement naturel et génératif (SEO & GEO).
+
+## Objectifs clés (Roadmap Pas à Pas)
+
+1. **Charte graphique & Logo :** Changement de logo et intégration de la nouvelle charte couleur (avec explications techniques claires pour APIMO).
+2. **Mise en avant M6 "100% Immo" :** Valorisation forte de l'émission avec photos, liens et intégration de replays pour asseoir l'autorité.
+3. **Résolution des bugs du site :** Établir une liste claire et documentée des bugs graphiques/techniques (avec captures).
+4. **Nouvelle page Location & Gestion :** Création d'une vraie page dédiée à nos services de gestion locative et mise en location.
+5. **Nouvelle section / page "Biens Vendus" :** Valoriser notre historique de réussite commerciale auprès des futurs vendeurs.
+6. **Nouvelle page Recrutement & Équipe :** Une vraie page pour attirer de nouveaux conseillers indépendants et valoriser notre équipe nationale (Flandres, Dunkerquois, Bretagne, etc.).
+7. **Silos SEO & Données structurées GEO :** Balisage Schema.org JSON-LD (RealEstateAgent, Person, Review) et création des pages piliers territoires pour dominer Google et les moteurs IA (ChatGPT, Perplexity).
+
+## Documents liés
+
+- [[Process - Texte video immo]]
+- [[Communication Réseaux Sociaux]]
+- `1 PROJETS/Refonte Site Web/Brief Refonte APIMO.md` *(Master Brief complet consolidé)*
+
+## Retour APIMO (18/11/2026)
+
+Brief envoyé, réponse de Guillaume FONT (APIMO) :
+
+- **Partie 2 (BUG-01 à BUG-05) :** annoncée corrigée. Vérifié en ligne : un seul H1 sur l'accueil (BUG-05 ok), JSON-LD en place. BUG-01 à 04 à contrôler sur mobile.
+- **JSON-LD (partie 5) :** posé sur l'accueil. Point à corriger : les liens `sameAs` (Instagram, LinkedIn, YouTube) ne correspondent pas aux vrais comptes du site, et le téléphone est celui de la page équipe (07 48 80 82 35). Adresse, coordonnées GPS et `priceRange` à valider.
+- **Reste du brief (charte, blocs accueil, nouvelles pages, piliers territoires) :** hors abonnement, **devis** à venir d'un expert APIMO. À attendre puis arbitrer.
+- **Encore en place sur le site :** titre `About us` sur `/notre-equipe`, Lydie notée « Gérant », titre générique sur `/estimation`, texte `[votre email de contact]` sur `/recrutement`.

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette Espace Agent | L'Académie QGI</title>
+<style>
+:root{--bg:#0d1a21;--panel:#12252f;--panel2:#173340;--line:#23495a;--blue:#1a5873;--gold:#fdb92e;--pink:#ff68c4;--txt:#e8f0f4;--mut:#8fa9b6;--ok:#4cd39a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0}header h1 span{color:var(--gold)}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 62px)}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;align-self:start;height:calc(100vh - 62px);overflow:auto}
+.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:16px 10px 8px}
+.tab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--txt);border:1px solid transparent;margin-bottom:2px}
+.tab:hover{background:var(--panel2)}
+.tab.on{background:var(--panel2);color:var(--gold);border-color:var(--gold)}
+.tab .v{font-size:10px;color:var(--pink);border:1px solid var(--pink);border-radius:99px;padding:1px 7px}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.sim{background:var(--bg);border:1px dashed var(--pink);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mut);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sim select,.sim input{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.sim b{color:var(--pink)}
+main{max-width:1100px;width:100%;padding:26px 28px 60px}
+h2{font-size:22px;margin:0 0 4px}h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:28px 0 12px}
+.mut{color:var(--mut)}
+.hero{background:linear-gradient(135deg,var(--blue),#0f3a4d);border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:10px;min-width:260px}
+.bar i{display:block;height:100%;background:var(--gold);transition:.4s}
+button{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(1.2)}button.gold{background:var(--gold);color:#222;font-weight:700}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.tile.on{border-color:var(--gold);cursor:pointer}.tile.on:hover{transform:translateY(-3px);background:var(--panel2)}
+.tile.off{opacity:.55;filter:grayscale(.6)}
+.tile .n{font-weight:700;font-size:16px}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;display:inline-block;border:1px solid var(--line);color:var(--mut);margin-top:8px}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.wait{color:var(--gold);border-color:var(--gold)}.tag.tbd{color:var(--pink);border-color:var(--pink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.step.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.step.todo{opacity:.55}.step.done .num{background:var(--ok);color:#06231a}
+.step.on{cursor:pointer}.step.on:hover{background:var(--panel2)}
+.num{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:700;flex:none}
+.step.cur .num{background:var(--gold);color:#222}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.les{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.q{margin-bottom:18px}.q label{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:9px;margin-top:6px;cursor:pointer;background:var(--bg)}
+.q label:hover{border-color:var(--gold)}
+.res{padding:14px;border-radius:10px;margin-top:14px;font-weight:600}
+.res.ok{background:rgba(76,211,154,.15);color:var(--ok)}.res.ko{background:rgba(255,104,196,.15);color:var(--pink)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.back{color:var(--mut);cursor:pointer;margin-bottom:14px;display:inline-block}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--ok);color:#06231a;padding:12px 18px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>L'Académie <span>QGI</span></h1>
+  <div class="sim"><b>Simulation (maquette)</b>
+    Étapes validées : <select id="selN" onchange="setN(+this.value)"></select>
+    <label><input type="checkbox" id="chkMod" onchange="setMod(this.checked)"> Quentin/Lydie ont débloqué Modelo contrats</label>
+  </div>
+</header>
+<div class="app"><aside class="side" id="tabs"></aside>
+<main id="view"></main></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='qgi_maquette_agent_v1';
+const STEPS=[
+ {t:'Onboarding',d:'Accueil et étapes à respecter pour débloquer les outils.'},
+ {t:'Juridique niveau 1',d:'Cadre juridique de la profession, déontologie, lutte contre la discrimination (formations obligatoires ALUR).'},
+ {t:'Deviens la REF, partie 1',d:'Importance de la prospection, biens, personnes et secteurs types.'},
+ {t:'Estimation',d:'Comment on pense et construit une estimation avec La Loupe.'},
+ {t:'Juridique niveau 2 (mandat de vente)',d:'Tenants et aboutissants du mandat de vente. Une des deux formations à réussir.'},
+ {t:'Juridique niveau 3 (compromis)',d:'Prérédaction du compromis de vente et soumission à validation.'},
+ {t:'Deviens la REF, partie 2',d:'Le reste de la formation.'},
+ {t:'Gestion locative',d:'Obligatoire pour vendre notre produit de gestion locative.'},
+ {t:'Location',d:'Obligatoire pour prendre des biens en location.'}
+];
+// need = nombre d'étapes validées requis. special: 'mod' = validation manuelle. tbd = règle non définie
+const TOOLS=[
+ {n:'Apimo (CRM)',need:2},
+ {n:'La Loupe',need:3},
+ {n:'Canva Pro',need:3},
+ {n:'Modelo (contrats)',need:5,manual:true},
+ {n:'Gmail',need:0},
+ {n:'Systeme.io',optional:true}
+];
+const CAPS=[
+ {n:'Première estimation sur La Loupe',need:4},
+ {n:'Prérédiger des compromis de vente',need:6},
+ {n:'Vendre le produit de gestion locative',need:8},
+ {n:'Prendre des biens en location',need:9}
+];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{n:2,mod:false,journal:[],tries:{}};
+let tab='tableau',openStep=null,quiz=null;
+const $=s=>document.querySelector(s);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function setN(n){S.n=n;save();openStep=null;quiz=null;render()}
+function setMod(v){S.mod=v;save();render()}
+function status(i){return i<S.n?'done':i===S.n?'cur':'todo'} // i = index 0..8
+function toolState(t){
+  if(t.optional)return 'opt';
+  if(S.n<t.need)return 'off';
+  if(t.manual&&!S.mod)return 'wait';
+  return 'on';
+}
+function render(){
+  $('#selN').innerHTML=[...Array(10).keys()].map(i=>`<option value="${i}" ${i===S.n?'selected':''}>${i}</option>`).join('');
+  $('#chkMod').checked=S.mod;
+  const item=([k,l,v])=>`<div class="tab ${tab===k?'on':''}" onclick="goTab('${k}')"><span>${l}</span>${v?`<span class="v">${v}</span>`:''}</div>`;
+  $('#tabs').innerHTML='<h4>Ma formation</h4>'+[['tableau','🏠 Mon tableau'],['parcours','🎓 Mon parcours'],['journal','📒 Mon journal']].map(item).join('')
+   +'<h4>Pour travailler</h4>'+[['replays','🎥 Replays des visios','V2'],['outils','🧮 Calculateurs','V2'],['ia','🤖 IA & prompts','V2']].map(item).join('')
+   +'<h4>Mes résultats</h4>'+[['objectifs','🎯 Mes objectifs','V3']].map(item).join('');
+  const V={tableau:viewTableau,parcours:viewParcours,journal:viewJournal,replays:()=>soon('Replays des visios','Retrouve ici les replays de nos dernières visios.'),outils:()=>soon('Calculateurs','Frais d\'agence, frais de gestion locative et frais de location calculés automatiquement.'),ia:()=>soon('IA & prompts','Des cours pour bien utiliser l\'intelligence artificielle dans notre travail, et les meilleurs prompts de Quentin.'),objectifs:()=>soon('Mes objectifs','Note tes objectifs, la plateforme te dit ce que tu dois faire chaque jour, semaine, mois, trimestre et année pour les atteindre.')};
+  $('#view').innerHTML=V[tab]();
+}
+function soon(t,d){return `<h2>${t}</h2><div class="card" style="margin-top:16px"><p>${d}</p><p class="note">Cette section arrive dans une prochaine version. Le menu la montre déjà pour que tu voies où elle vivra.</p></div>`}
+function goTab(k){tab=k;openStep=null;quiz=null;render()}
+function viewTableau(){
+  const pct=Math.round(S.n/9*100),next=STEPS[S.n];
+  return `<div class="hero"><div><h2>Bonjour 👋</h2>
+    <div>${S.n>=9?'Parcours terminé. Bravo.':`Prochaine étape : <b>${S.n+1}. ${next.t}</b>`}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="note">${S.n} / 9 étapes validées</div></div>
+    ${S.n<9?`<button class="gold" onclick="openFromHome()">Continuer ma formation →</button>`:''}</div>
+  <h3>Mes outils</h3><div class="grid">${TOOLS.map(t=>{
+    const st=toolState(t);
+    const tag=st==='on'?'<span class="tag ok">Accès ouvert</span>':st==='wait'?'<span class="tag wait">En attente de validation Quentin/Lydie</span>':st==='opt'?'<span class="tag">Optionnel · abonnement à la charge de l\'agent</span>':`<span class="tag">🔒 Débloqué à l'étape ${t.need}</span>`;
+    return `<div class="tile ${st==='on'||st==='opt'?'on':'off'}" ${st==='on'||st==='opt'?`onclick="toast('Ouverture de ${t.n} (lien réel en production)')"`:''}><div class="n">${t.n}</div><div>${tag}</div></div>`}).join('')}</div>
+  <h3>Mes autorisations</h3><div class="grid">${CAPS.map(c=>`<div class="tile ${S.n>=c.need?'on':'off'}" style="min-height:90px"><div class="n" style="font-size:14px">${c.n}</div><div>${S.n>=c.need?'<span class="tag ok">Autorisé</span>':`<span class="tag">🔒 Étape ${c.need}</span>`}</div></div>`).join('')}</div>`;
+}
+function openFromHome(){tab='parcours';openStep=S.n;quiz=null;render()}
+function viewParcours(){
+  if(openStep!==null)return viewStep(openStep);
+  return `<h2>Mon parcours</h2><p class="mut">9 étapes. Valide chaque étape par un quiz (80 % minimum) pour débloquer la suivante.</p>
+  <div class="steps" style="margin-top:18px">${STEPS.map((s,i)=>{
+    const st=status(i),can=st!=='todo';
+    return `<div class="step ${st} ${can?'on':''}" ${can?`onclick="openStep=${i};quiz=null;render()"`:''}>
+      <div class="num">${st==='done'?'✓':i+1}</div>
+      <div><b>${s.t}</b><div class="mut" style="font-size:13px">${s.d}</div>
+      <span class="tag ${st==='done'?'ok':st==='cur'?'wait':''}">${st==='done'?'Validée':st==='cur'?'En cours':'🔒 Verrouillée'}</span></div></div>`}).join('')}</div>
+  <p class="note">Les étapes 8 et 9 pourront s'ouvrir en parallèle (palier à définir). Ici elles suivent l'ordre.</p>`;
+}
+function viewStep(i){
+  const s=STEPS[i],st=status(i),tr=S.tries[i]||0,locked=tr>=3;
+  let body=`<span class="back" onclick="openStep=null;quiz=null;render()">← Retour au parcours</span>
+  <h2>Étape ${i+1} · ${s.t}</h2><p class="mut">${s.d}</p>
+  <h3>Leçons</h3>
+  <div class="les">▶️ <div style="flex:1">Leçon d'exemple 1 <span class="mut">· vidéo</span></div><span class="tag ok">Vue</span></div>
+  <div class="les">📄 <div style="flex:1">Leçon d'exemple 2 <span class="mut">· document</span></div><span class="tag ${st==='done'?'ok':''}">${st==='done'?'Vue':'À faire'}</span></div>
+  <h3>Quiz de validation</h3>`;
+  if(st==='done')body+=`<div class="res ok">Étape déjà validée ✓</div>`;
+  else if(quiz)body+=quizHtml();
+  else body+=`<div class="card"><p>Seuil de réussite : <b>80 %</b> · <b>${3-tr}</b> essai(s) restant(s) aujourd'hui · questions tirées au hasard à chaque essai.</p>
+    ${locked?`<div class="res ko">Quota du jour atteint. Prochain essai dans 24 h.</div><p class="note"><span style="cursor:pointer;text-decoration:underline" onclick="S.tries[${i}]=0;save();render()">(maquette : simuler +24 h)</span></p>`
+    :`<button class="gold" onclick="startQuiz(${i})">Lancer le quiz</button>`}</div>`;
+  return body;
+}
+const POOL=[0,1,2,3,4].map(k=>({t:`Question d'exemple ${k+1} (contenu réel à venir)`,o:['Réponse 1','Réponse 2','Réponse 3'],ok:k%3}));
+function startQuiz(i){
+  const qs=[...POOL].sort(()=>Math.random()-.5).slice(0,3);
+  quiz={i,qs,res:null};render();
+}
+function quizHtml(){
+  const done=quiz.res!==null;
+  return `<div class="card">${quiz.qs.map((q,a)=>`<div class="q"><b>${a+1}. ${q.t}</b>${q.o.map((o,b)=>`<label><input type="radio" name="r${a}" value="${b}" ${done?'disabled':''}> ${o}</label>`).join('')}</div>`).join('')}
+  ${done?quiz.res:`<button class="gold" onclick="submitQuiz()">Valider mes réponses</button>`}</div>`;
+}
+function submitQuiz(){
+  let ok=0;
+  quiz.qs.forEach((q,a)=>{const c=document.querySelector(`input[name=r${a}]:checked`);if(c&&+c.value===q.ok)ok++});
+  const sc=Math.round(ok/quiz.qs.length*100),i=quiz.i;
+  S.tries[i]=(S.tries[i]||0)+1;
+  S.journal.unshift({d:new Date().toLocaleString('fr-FR'),e:`${i+1}. ${STEPS[i].t}`,v:'v1',s:sc,r:sc>=80});
+  if(sc>=80){
+    if(i===S.n)S.n=i+1;
+    quiz.res=`<div class="res ok">Score ${sc} % : étape validée ✓ <button class="gold" style="margin-left:12px" onclick="openStep=null;quiz=null;tab='tableau';render()">Voir mon tableau</button></div>`;
+    toast('Étape validée !');
+  }else{
+    quiz.res=`<div class="res ko">Score ${sc} % : seuil de 80 % non atteint. ${S.tries[i]>=3?'Quota du jour atteint, prochain essai dans 24 h.':`Tu peux retenter tout de suite (${3-S.tries[i]} essai(s) restant(s)).`} <button class="ghost" style="margin-left:12px" onclick="quiz=null;render()">Fermer</button></div>`;
+  }
+  save();render();
+}
+function viewJournal(){
+  return `<h2>Mon journal</h2><p class="mut">Historique daté de tes validations, exportable comme preuve de formation.</p>
+  <div class="card" style="margin-top:16px">${S.journal.length?`<table><tr><th>Date</th><th>Étape</th><th>Version</th><th>Score</th><th>Résultat</th></tr>${S.journal.map(j=>`<tr><td>${j.d}</td><td>${j.e}</td><td>${j.v}</td><td>${j.s} %</td><td>${j.r?'<span class="tag ok">Validé</span>':'<span class="tag tbd">Échec</span>'}</td></tr>`).join('')}</table>`:'<p class="mut">Rien pour l\'instant. Passe un quiz dans Mon parcours.</p>'}
+  <div style="margin-top:14px"><button class="ghost" onclick="toast('Export PDF/CSV en production')">Exporter</button> <button class="ghost" onclick="S.journal=[];S.tries={};save();render()">Vider (maquette)</button></div></div>`;
+}
+render();
+</script>
+</body>
+</html>

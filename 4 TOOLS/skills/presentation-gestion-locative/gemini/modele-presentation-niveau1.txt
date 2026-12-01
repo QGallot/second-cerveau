@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F172A">
+    <title>La gestion locative expliquée - {{ADRESSE_COURTE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+        :root {
+            --bg: #FBF9F6;
+            --card: #FFFFFF;
+            --ink: #0F172A;
+            --ink-2: #1E293B;
+            --muted: #64748B;
+            --terra: #C58B6D;
+            --terra-dark: #9E6145;
+            --terra-soft: #F7EBE5;
+            --gold: #D4AF37;
+            --gold-soft: #FEF6D8;
+            --green: #059669;
+            --green-soft: #D8F5E8;
+            --red: #DC2626;
+            --red-soft: #FDE6E6;
+            --line: #EAE4DB;
+            --r-lg: 32px;
+            --r-md: 22px;
+            --r-sm: 14px;
+            --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: 92px; overflow-x: hidden; }
+        h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; line-height: 1.12; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+
+        /* PROGRESS */
+        #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--terra), var(--gold)); z-index: 60; border-radius: 0 4px 4px 0; }
+
+        /* REVEAL */
+        .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+        .js .rv.in { opacity: 1; transform: none; }
+        .js .rv.d1 { transition-delay: .08s; } .js .rv.d2 { transition-delay: .16s; } .js .rv.d3 { transition-delay: .24s; }
+
+        /* HERO */
+        .hero { position: relative; background: linear-gradient(160deg, #0F172A 0%, #1E293B 100%); color: #fff; padding: 56px 22px 90px; border-radius: 0 0 48px 48px; overflow: hidden; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; animation: float 14s ease-in-out infinite; }
+        .blob.b1 { width: 280px; height: 280px; background: var(--terra); top: -80px; right: -60px; }
+        .blob.b2 { width: 220px; height: 220px; background: var(--gold); bottom: -90px; left: -50px; animation-delay: -6s; opacity: .3; }
+        @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(24px,-30px) scale(1.12); } }
+        .wrap { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+        .badge { display: inline-block; background: rgba(212,175,55,.14); border: 1px solid rgba(212,175,55,.45); color: var(--gold); padding: 8px 16px; border-radius: 999px; font-size: .75rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 22px; }
+        .hero h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); font-weight: 700; margin-bottom: 18px; max-width: 760px; }
+        .hero h1 em { font-style: normal; color: var(--gold); }
+        .hero p.lead { font-size: 1.08rem; color: #CBD5E1; max-width: 560px; margin-bottom: 28px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .chip-info { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); padding: 9px 16px; border-radius: 999px; font-size: .88rem; font-weight: 600; color: #E2E8F0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 28px; border-radius: 999px; font-weight: 800; font-size: 1rem; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .btn:active { transform: scale(.96); }
+        .btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 30px rgba(212,175,55,.35); }
+        .btn-gold:hover { transform: translateY(-2px); }
+        .btn-ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+        .scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.35); border-radius: 20px; z-index: 2; }
+        .scroll-hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; background: var(--gold); border-radius: 4px; animation: wheel 1.8s infinite; }
+        @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(16px); } }
+
+        /* AVIS DE VALEUR */
+        .avis { display: flex; align-items: center; gap: 14px; background: var(--gold); color: var(--ink); text-decoration: none; border-radius: 26px; padding: 16px 18px; margin-bottom: 30px; box-shadow: 0 12px 34px rgba(212,175,55,.4); animation: pulse 2.6s ease-in-out infinite; transition: transform .2s; }
+        .avis:active { transform: scale(.97); }
+        .avis .ico { width: 48px; height: 48px; flex: none; border-radius: 16px; background: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .avis .t { font-weight: 800; font-size: 1rem; line-height: 1.3; }
+        .avis .t small { display: block; font-weight: 600; font-size: .82rem; opacity: .75; margin-top: 2px; }
+        .avis .go { margin-left: auto; font-size: 1.6rem; font-weight: 800; animation: nudge 1.4s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { box-shadow: 0 12px 34px rgba(212,175,55,.35); } 50% { box-shadow: 0 12px 44px rgba(212,175,55,.7); } }
+        @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+        /* FAMILLE */
+        .fam { display: grid; gap: 12px; margin-top: 4px; }
+        @media (min-width: 800px) { .fam { grid-template-columns: 1fr 1fr; } }
+        .fam .it { display: flex; gap: 14px; align-items: flex-start; background: var(--terra-soft); border-radius: var(--r-md); padding: 18px; }
+        .fam .it .ico { width: 46px; height: 46px; flex: none; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .fam .it b { display: block; font-size: 1rem; margin-bottom: 2px; }
+        .fam .it span { font-size: .9rem; color: #5b3a28; }
+        .fam .vedette { background: var(--ink); color: #fff; }
+        .fam .vedette .ico { background: var(--gold); }
+        .fam .vedette b { color: var(--gold); }
+        .fam .vedette span { color: #CBD5E1; }
+        .free { margin-top: 16px; background: var(--green-soft); color: #046c4e; border-radius: var(--r-md); padding: 16px 18px; font-weight: 600; font-size: .94rem; }
+
+        /* SECTIONS */
+        main { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+        section { padding: 64px 0 8px; }
+        .tag { display: block; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: var(--terra); margin-bottom: 8px; }
+        h2 { font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: 700; margin-bottom: 24px; max-width: 760px; }
+        .card { background: var(--card); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+
+        /* SEGMENT / CHIPS */
+        .seg { display: inline-flex; background: #EFE9E0; border-radius: 999px; padding: 5px; gap: 4px; position: relative; max-width: 100%; }
+        .seg button { background: transparent; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--muted); transition: all .25s; position: relative; z-index: 1; }
+        .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: 0 6px 16px rgba(15,23,42,.25); }
+        .seg button.good[aria-pressed="true"] { background: var(--green); }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill { background: #fff; border: 1.5px solid var(--line); color: var(--ink); padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: .88rem; transition: all .2s; }
+        .pill[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); transform: scale(1.04); }
+        .pill:active { transform: scale(.95); }
+
+        /* COMPARE */
+        .compare-list { display: grid; gap: 12px; margin-top: 22px; }
+        .row { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--r-md); animation: pop .45s both; }
+        .row .ico { width: 46px; height: 46px; flex: none; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: #fff; }
+        .row p { font-weight: 600; font-size: .98rem; }
+        .row.bad { background: var(--red-soft); }
+        .row.ok { background: var(--green-soft); }
+        @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+        .compare-list .row:nth-child(2) { animation-delay: .06s; } .compare-list .row:nth-child(3) { animation-delay: .12s; } .compare-list .row:nth-child(4) { animation-delay: .18s; } .compare-list .row:nth-child(5) { animation-delay: .24s; }
+        .credit { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .credit span { background: var(--terra-soft); color: var(--terra-dark); font-weight: 700; font-size: .85rem; padding: 9px 16px; border-radius: 999px; }
+
+        /* NUMBERS */
+        .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .num { background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 22px 14px; text-align: center; }
+        .num b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 6vw, 2.4rem); color: var(--gold); line-height: 1.1; }
+        .num span { font-size: .78rem; color: #A9B4C6; display: block; margin-top: 6px; }
+
+        /* STEPS */
+        .steps { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 18px 22px; margin: 0 -18px; scrollbar-width: none; }
+        .steps::-webkit-scrollbar { display: none; }
+        .step { flex: 0 0 76%; max-width: 280px; scroll-snap-align: center; background: #fff; border-radius: var(--r-lg); padding: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform .3s; }
+        .step:hover { transform: translateY(-6px); }
+        .step .n { font-family: 'Space Grotesk', sans-serif; font-size: 3.6rem; font-weight: 700; color: var(--terra-soft); position: absolute; right: 14px; top: 0; line-height: 1; }
+        .step .ico { font-size: 2rem; margin-bottom: 12px; display: block; }
+        .step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+        .step p { font-size: .9rem; color: var(--muted); }
+        .dots { display: flex; justify-content: center; gap: 6px; }
+        .dots i { width: 7px; height: 7px; border-radius: 50%; background: #D8D0C4; transition: all .3s; }
+        .dots i.on { width: 22px; border-radius: 6px; background: var(--terra); }
+        @media (min-width: 900px) { .steps { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 6px 0 22px; } .step { max-width: none; } .dots { display: none; } }
+
+        /* FORMULES */
+        .formulas { display: grid; gap: 16px; }
+        @media (min-width: 800px) { .formulas { grid-template-columns: 1fr 1fr; } }
+        .f-card { background: #fff; border-radius: var(--r-lg); padding: 28px; border: 1.5px solid var(--line); position: relative; box-shadow: var(--shadow); }
+        .f-card.star { border: 2.5px solid var(--gold); background: linear-gradient(180deg, #fff, #FFFCEE); }
+        .ribbon { position: absolute; top: -13px; right: 22px; background: var(--gold); color: var(--ink); font-weight: 800; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+        .f-card h3 { font-size: 1.35rem; }
+        .f-card .big { font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--terra-dark); margin: 6px 0 2px; }
+        .f-card .sub { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+        .keep { background: var(--green-soft); color: #046c4e; border-radius: var(--r-sm); padding: 12px 14px; font-weight: 700; font-size: .92rem; margin-bottom: 16px; }
+        .f-card ul { list-style: none; display: grid; gap: 9px; font-size: .94rem; }
+        .f-card li::before { content: "✓"; color: var(--green); font-weight: 800; margin-right: 8px; }
+        details.more { margin-top: 16px; background: #fff; border-radius: var(--r-md); border: 1.5px solid var(--line); }
+        details.more summary { padding: 16px 20px; font-weight: 700; }
+        .more-body { padding: 0 20px 18px; font-size: .93rem; color: var(--muted); display: grid; gap: 8px; }
+        .more-body .line { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+        .more-body .line b { color: var(--ink); text-align: right; white-space: nowrap; }
+
+        /* STRUCTURE + SIM */
+        .sim { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+        .sim > * { min-width: 0; }
+        .seg button { padding: 12px 16px; }
+        @media (max-width: 400px) { .seg button { padding: 11px 13px; font-size: .88rem; } .card { padding: 22px; } }
+        .lbl { font-weight: 800; font-size: .82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+        .explain { background: var(--terra-soft); border-radius: var(--r-md); padding: 18px 20px; font-size: .94rem; color: #5b3a28; min-height: 112px; transition: opacity .25s; }
+        .explain strong { color: var(--terra-dark); }
+        .explain div + div { margin-top: 6px; }
+        .result { background: linear-gradient(160deg, #0F172A, #1E293B); color: #fff; border-radius: var(--r-lg); padding: 28px; text-align: center; }
+        .result .cap { color: #A9B4C6; font-size: .9rem; }
+        .result .bignum { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.6rem, 12vw, 4rem); color: var(--gold); font-weight: 700; line-height: 1.1; margin: 6px 0; }
+        .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+        .flow div { background: rgba(255,255,255,.08); border-radius: var(--r-sm); padding: 12px 6px; font-size: .74rem; color: #A9B4C6; }
+        .flow b { display: block; font-size: 1.05rem; color: #fff; margin-bottom: 2px; }
+        .days { margin-top: 16px; background: rgba(212,175,55,.15); border: 1px solid rgba(212,175,55,.45); border-radius: var(--r-sm); padding: 12px; font-size: .9rem; color: #F1E6B5; }
+        .days b { color: var(--gold); }
+
+        .risk { display: grid; gap: 10px; }
+        .bar-line { font-size: .88rem; font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .track { height: 18px; background: #EFE9E0; border-radius: 999px; overflow: hidden; }
+        .fill { height: 100%; border-radius: 999px; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+        .fill.red { background: linear-gradient(90deg, #F87171, var(--red)); }
+        .fill.green { background: linear-gradient(90deg, #34D399, var(--green)); }
+        input[type=range] { width: 100%; accent-color: var(--terra); height: 28px; }
+
+        .f-card .extra { margin-top: 16px; font-size: .82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+
+        /* OFFER */
+        .offer { background: linear-gradient(160deg, #0F172A, #1E293B); color: #fff; border-radius: 40px; padding: 34px 24px; border: 2px solid var(--gold); position: relative; overflow: hidden; box-shadow: var(--shadow); }
+        .offer .tagline { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 800; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 16px; }
+        .offer h2 { color: #fff; font-size: clamp(1.6rem, 6vw, 2.3rem); }
+        .offer p.lead { color: #CBD5E1; margin-bottom: 22px; }
+        .perks { display: grid; gap: 12px; margin-bottom: 24px; }
+        @media (min-width: 800px) { .perks { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+        .perk { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-md); padding: 20px; }
+        .perk .ico { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+        .perk b { display: block; color: var(--gold); font-size: 1.05rem; }
+        .perk span { font-size: .86rem; color: #A9B4C6; }
+        .calc { background: rgba(255,255,255,.07); border-radius: var(--r-md); padding: 22px; }
+        .calc .lbl { color: #A9B4C6; }
+        .stepper { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+        .stepper button { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 1.5rem; font-weight: 700; }
+        .stepper button:active { transform: scale(.9); }
+        .stepper .val { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; min-width: 52px; text-align: center; }
+        .stepper .unit { color: #A9B4C6; font-size: .9rem; }
+        .total { margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+        .total b { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; color: var(--gold); }
+        .foot-offer { margin-top: 18px; font-size: .88rem; color: #A9B4C6; }
+
+        /* FAQ */
+        details.faq { background: #fff; border-radius: var(--r-md); border: 1.5px solid var(--line); margin-bottom: 12px; overflow: hidden; }
+        details.faq summary { list-style: none; padding: 18px 20px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; cursor: pointer; }
+        details.faq summary::-webkit-details-marker { display: none; }
+        details.faq summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--terra); transition: transform .3s; }
+        details.faq[open] summary::after { transform: rotate(45deg); }
+        details.faq .body { padding: 0 20px 18px; color: var(--muted); font-size: .96rem; }
+
+        /* CTA */
+        .cta { background: var(--ink); color: #fff; border-radius: 40px; padding: 44px 24px; text-align: center; margin-top: 64px; position: relative; overflow: hidden; }
+        .cta h2 { color: #fff; margin: 0 auto 14px; }
+        .cta p { color: #A9B4C6; max-width: 520px; margin: 0 auto 26px; }
+        .cta .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn-terra { background: var(--terra); color: #fff; }
+
+        /* STICKY BAR */
+        .bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; background: rgba(15,23,42,.94); backdrop-filter: blur(12px); border-radius: 999px; padding: 8px; display: flex; gap: 8px; box-shadow: 0 14px 40px rgba(15,23,42,.35); max-width: 520px; margin: 0 auto; transform: translateY(140%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+        .bar.show { transform: none; }
+        .bar a { flex: 1; text-align: center; padding: 14px 10px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: .95rem; }
+        .bar .call { background: var(--gold); color: var(--ink); }
+        .bar .mail { background: rgba(255,255,255,.12); color: #fff; }
+
+        footer { text-align: center; padding: 44px 22px 20px; color: var(--muted); font-size: .8rem; }
+        footer .brand { font-weight: 800; color: var(--ink); font-size: 1.05rem; margin-bottom: 6px; }
+        footer p { max-width: 620px; margin: 12px auto 0; }
+
+
+        /* NIVEAU 1 */
+        .intro { color: var(--muted); margin: -10px 0 22px; max-width: 620px; }
+        .frais { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+        .frais .ico { width: 46px; height: 46px; flex: none; border-radius: 16px; background: var(--terra-soft); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .frais div { flex: 1; }
+        .frais b { display: block; }
+        .frais span.d { display: block; font-size: .9rem; color: var(--muted); }
+        .frais strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; color: var(--terra-dark); margin-top: 4px; }
+        .somme { margin-top: 18px; background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 20px; text-align: center; }
+        .somme b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.3rem; color: var(--gold); }
+        .somme span { font-size: .86rem; color: #A9B4C6; }
+        h3.sous { font-size: 1.35rem; margin: 34px 0 6px; }
+        .garantie { margin-top: 20px; background: linear-gradient(160deg, #047857, #059669); color: #fff; border-radius: var(--r-lg); padding: 26px 22px; box-shadow: 0 16px 40px rgba(5,150,105,.35); border: 3px solid var(--gold); }
+        .garantie h3 { font-size: 1.45rem; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .garantie h3 span { font-size: 2.2rem; }
+        .garantie ul { list-style: none; display: grid; gap: 10px; }
+        .garantie li { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.14); border-radius: var(--r-sm); padding: 13px 14px; font-weight: 700; }
+        .garantie li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+        .gain { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; background: var(--green-soft); border: 2px solid var(--green); border-radius: var(--r-md); padding: 18px; }
+        .gain .ico { font-size: 2rem; line-height: 1; }
+        .gain b { display: block; font-size: 1.12rem; color: #046c4e; margin-bottom: 4px; }
+        .gain span.d { font-size: .93rem; }
+        .gagne { margin-top: 16px; background: var(--gold-soft); border-radius: var(--r-sm); padding: 14px; font-size: .93rem; }
+        .gagne b { display: block; }
+        .proj .seg { margin-bottom: 12px; }
+        .proj .flow b { font-size: .95rem; white-space: nowrap; }
+        .proj .result .bignum { font-size: clamp(2rem, 9.5vw, 3.6rem); white-space: nowrap; }
+        .nums { gap: 8px; }
+        .num { padding: 20px 6px; }
+        .num b { white-space: nowrap; font-size: clamp(1.25rem, 5.6vw, 2.4rem); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .rv { opacity: 1; transform: none; }
+        }
+
+        @media print {
+            body { background: #fff !important; color: #000; padding-bottom: 0; }
+            .bar, #progress, .scroll-hint, .blob { display: none !important; }
+            .js .rv { opacity: 1 !important; transform: none !important; }
+            .hero, .result, .offer, .cta, .num, .somme { background: #fff !important; color: #000 !important; border: 1px solid #ccc; box-shadow: none; }
+            .hero h1, .hero p.lead, .offer h2, .cta h2, .offer p.lead, .cta p, .num b, .result .bignum, .perk b { color: #000 !important; }
+            .card, .f-card, .step, .perk, .calc { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; }
+            .steps { display: grid !important; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+            .dots { display: none; }
+            section { break-inside: avoid-page; }
+            .btn { border: 1px solid #000; color: #000 !important; background: #fff !important; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MODÈLE NIVEAU 1 (propriétaire qui découvre la gestion locative). Remplacer tous les {{...}},
+         renseigner l'objet DOSSIER dans le script, supprimer les blocs BLOC inutiles. Textes en vouvoiement.
+         Les classes si-gli et si-sans-gli sont masquées automatiquement selon DOSSIER.gli. -->
+    <div id="progress"></div>
+
+    <header class="hero">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <div class="wrap">
+            <!-- BLOC:AVIS (supprimer sans lien de partage) -->
+            <a class="avis" href="{{LIEN_AVIS_DE_VALEUR}}" target="_blank" rel="noopener">
+                <span class="ico">📄</span>
+                <span class="t">Avant toute chose, cliquez ici pour découvrir notre avis de valeur<small>Il s'ouvre dans un nouvel onglet</small></span>
+                <span class="go">→</span>
+            </a>
+            <!-- /BLOC:AVIS -->
+            <div class="badge rv">Pour {{DESTINATAIRES}}</div>
+            <h1 class="rv d1">{{PRENOMS}} : votre {{TYPE_BIEN}} de {{VILLE}} <em>{{PROMESSE_COURTE}}</em></h1>
+            <p class="lead rv d2">{{ACCROCHE}}</p>
+            <div class="chips rv d2">
+                <span class="chip-info">📍 {{ADRESSE_COURTE}}</span>
+                <span class="chip-info">🏠 {{SURFACE}} m² · DPE {{DPE}}</span>
+                <span class="chip-info">💶 {{LOYERS_AFFICHES}}</span>
+            </div>
+            <div class="rv d3" style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a class="btn btn-gold" href="tel:{{TEL_LIEN}}">📞 Appelez-nous</a>
+                <a class="btn btn-ghost" href="#comprendre">Comprendre</a>
+            </div>
+        </div>
+        <div class="scroll-hint"></div>
+    </header>
+
+    <main>
+        <!-- BLOC:RELATION (client, proche, recommandation) -->
+        <section>
+            <span class="tag rv">Entre nous</span>
+            <h2 class="rv d1">{{TITRE_RELATION}}</h2>
+            <div class="card rv d2">
+                <p style="margin-bottom:18px;color:var(--muted);">{{INTRO_RELATION}}</p>
+                <div class="fam">
+                    <div class="it"><span class="ico">🤝</span><div><b>{{CARTE1_TITRE}}</b><span>{{CARTE1_TEXTE}}</span></div></div>
+                    <div class="it vedette"><span class="ico">🏡</span><div><b>{{CARTE2_TITRE}}</b><span>{{CARTE2_TEXTE}}</span></div></div>
+                </div>
+                <div class="free">Aucune obligation. {{PHRASE_SANS_PRESSION}}</div>
+            </div>
+        </section>
+        <!-- /BLOC:RELATION -->
+        <section id="comprendre">
+            <span class="tag rv">Pour commencer</span>
+            <h2 class="rv d1">La gestion locative, c'est quoi ?</h2>
+            <p class="intro rv">C'est nous confier votre location. Votre bien reste le vôtre.</p>
+            <div class="card rv d2">
+                <div class="fam">
+                    <div class="it"><span class="ico">🔎</span><div><b>Nous trouvons le locataire</b><span>Annonce, visites et choix des bons dossiers à vous présenter.</span></div></div>
+                    <div class="it"><span class="ico">💶</span><div><b>Nous encaissons le loyer</b><span>Puis nous vous le versons à compter du 10 du mois.</span></div></div>
+                    <div class="it"><span class="ico">🛠️</span><div><b>Nous nous occupons du quotidien</b><span>Retards, travaux, papiers : vous nous les confiez.</span></div></div>
+                    <div class="it vedette"><span class="ico">📬</span><div><b>Nous vous tenons au courant</b><span>Un compte rendu chaque mois.</span></div></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <span class="tag rv">Sans agence</span>
+            <h2 class="rv d1">Qu'avez-vous à perdre ?</h2>
+            <div class="nums">
+                <div class="num rv"><b data-count="0" data-val="jour">0 €</b><span>perdus chaque jour sans locataire</span></div>
+                <div class="num rv d1"><b data-count="0" data-val="semaine">0 €</b><span>perdus chaque semaine sans locataire</span></div>
+                <div class="num rv d2"><b data-count="0" data-val="sixmois">0 €</b><span>pour 6 mois de loyers impayés sans garantie</span></div>
+            </div>
+            <p class="intro rv" style="margin:12px 0 22px;font-size:.86rem;">Exemple avec un loyer de <span data-calc="loyer"></span> par mois.</p>
+            <div class="card rv d2">
+                <div class="seg" role="group" aria-label="Comparatif">
+                    <button id="segSolo" aria-pressed="true">Sans agence</button>
+                    <button id="segUs" class="good" aria-pressed="false">Avec nous</button>
+                </div>
+                <div class="compare-list" id="compareList"></div>
+            </div>
+        </section>
+        <section>
+            <span class="tag rv">Avec nous</span>
+            <h2 class="rv d1">Vos trois soucis, nos réponses</h2>
+            <div class="card rv d2">
+                <div class="fam">
+                    <div class="it"><span class="ico">💸</span><div><b>Les loyers impayés</b><span>Nous relançons le locataire. <em class="si-gli" style="font-style:normal">Avec la garantie, les loyers sont couverts dès le premier impayé.</em></span></div></div>
+                    <div class="it"><span class="ico">🛠️</span><div><b>Les dégradations</b><span>État des lieux avec photos. <em class="si-gli" style="font-style:normal">Avec la garantie, elles sont couvertes jusqu&#39;à 10 000 € TTC par sinistre, sans franchise.</em></span></div></div>
+                    <div class="it vedette"><span class="ico">⏱️</span><div><b>Votre temps</b><span>Annonce, visites, bail, loyers, quittances et travaux : nous nous en chargeons.</span></div></div>
+                </div>
+            </div>
+        </section>
+        <!-- Les prénoms des référents n'apparaissent qu'ici et dans la signature. -->
+        <section>
+            <span class="tag rv">Votre agence</span>
+            <h2 class="rv d1">Une agence familiale, disponible pour vous</h2>
+            <div class="card rv d2">
+                <p style="margin-bottom:18px;color:var(--muted);">Vous savez à qui parler, et nous sommes là pour vos questions.</p>
+                <div class="fam">
+                    <div class="it"><span class="ico">🔑</span><div><b>Votre location : {{REFERENT_LOCATION}}</b><span>Trouver le locataire et préparer son entrée.</span></div></div>
+                    <div class="it"><span class="ico">📋</span><div><b>Votre gestion : {{REFERENT_GESTION}}</b><span>Suivre la location une fois le locataire installé.</span></div></div>
+                </div>
+                <div class="credit"><span>Depuis 2012</span><span>+ 240 projets</span><span>M6 · 100% Immo</span></div>
+            </div>
+        </section>
+        <section class="si-gli">
+            <span class="tag rv">Le risque</span>
+            <h2 class="rv d1">Et si le locataire ne paie plus ?</h2>
+            <div class="card rv d2">
+                <p style="margin-bottom:16px;color:var(--muted);">Une assurance existe : la <strong style="color:var(--ink)">garantie loyers impayés</strong>. Vous choisissez de la prendre ou non. Faites glisser le curseur.</p>
+                <div class="lbl">Mois sans loyer : <span id="mLabel" style="color:var(--ink)">6</span></div>
+                <input type="range" id="mois" min="1" max="12" value="6" aria-label="Nombre de mois sans loyer">
+                <div class="risk" style="margin-top:14px;">
+                    <div><div class="bar-line"><span>Sans la garantie</span><span id="lossTxt" style="color:var(--red)"></span></div><div class="track"><div class="fill red" id="lossBar" style="width:50%"></div></div></div>
+                    <div><div class="bar-line"><span>Avec la garantie</span><span style="color:var(--green)">Loyers couverts</span></div><div class="track"><div class="fill green" style="width:2%"></div></div></div>
+                </div>
+            </div>
+            <div class="garantie rv">
+                <h3><span>🛡️</span>Avec la garantie</h3>
+                <ul>
+                    <li>Couverture dès le premier loyer impayé</li>
+                    <li>Sans délai d'attente</li>
+                    <li>Frais de procédure, d'avocat et d'expulsion pris en charge</li>
+                </ul>
+            </div>
+        </section>
+        <section>
+            <span class="tag rv">Notre méthode</span>
+            <h2 class="rv d1">Comment ça se passe ?</h2>
+            <div class="steps" id="steps"><div class="step"><span class="n">1</span><span class="ico">✍️</span><h3>Nous nous mettons d'accord</h3><p>Location nue ou meublée<em class="si-indecis" style="font-style:normal">, garantie ou non</em>. Vous signez le mandat : le contrat qui nous confie la gestion.</p></div><div class="step"><span class="n">2</span><span class="ico">📸</span><h3>Nous faisons connaître votre bien</h3><p>Photos et annonce sur notre site, les principaux sites immobiliers et les réseaux sociaux.</p></div><div class="step"><span class="n">3</span><span class="ico">🔑</span><h3>Nous choisissons avec soin</h3><p>Nous faisons les visites, vérifions les dossiers et vous les présentons.</p></div><div class="step"><span class="n">4</span><span class="ico">📋</span><h3>Le locataire s'installe</h3><p>Nous préparons le bail (contrat de location) et l'état des lieux (la description du logement, avec photos).</p></div><div class="step"><span class="n">5</span><span class="ico">📅</span><h3>Chaque mois</h3><p>Loyer, quittance, compte rendu. Travaux de plus de 300 € : seulement avec votre accord écrit, hors urgence.</p></div><div class="step"><span class="n">6</span><span class="ico">👋</span><h3>Il s'en va</h3><p>État des lieux de sortie, dépôt de garantie, puis nouvelle location.</p></div></div>
+            <div class="dots" id="dots"></div>
+        </section>
+        <section>
+            <span class="tag rv">Les coûts</span>
+            <h2 class="rv d1">Combien ça coûte ?</h2>
+            <p class="intro rv">Il y a deux sortes de frais : ceux pour <strong>mettre votre bien en location</strong>, puis ceux pour <strong>la gérer</strong>.</p>
+
+            <h3 class="sous rv" style="margin-top:0;">1. Les frais de mise en location</h3>
+            <p class="intro rv" style="margin-top:0;">Ils paient le travail fait pour trouver un locataire et préparer son entrée. Ils concernent chaque nouvelle mise en location.</p>
+            <div class="card rv">
+                <div class="frais"><span class="ico">🔎</span><div><b>Trouver le locataire</b><span class="d">Mise en valeur de votre bien, annonce et négociation.</span><strong><span data-calc="mEntremise"></span></strong></div></div>
+                <div class="frais"><span class="ico">📑</span><div><b>Visites, dossier et bail</b><span class="d">Faire visiter, étudier le dossier et rédiger le contrat de location.</span><strong><span data-calc="mVisite"></span></strong></div></div>
+                <div class="frais"><span class="ico">🏠</span><div><b>État des lieux d'entrée</b><span class="d">Décrire le logement, avec photos, avant la remise des clés.</span><strong><span data-calc="mEdl"></span></strong></div></div>
+                <div class="somme">Votre total de mise en location<b><span data-calc="mel"></span> TTC</b><span>Calculé pour {{SURFACE}} m². Le locataire paie aussi sa part : <span data-calc="melLocataire"></span> TTC.</span></div>
+                <p style="margin-top:14px;font-size:.9rem;color:var(--muted);">S'il manque des diagnostics (les contrôles obligatoires du logement), ils sont aussi à votre charge.</p>
+            </div>
+            <div class="gain rv"><span class="ico">📈</span><div><b>Couverts dès le <span data-calc="moisRang"></span> mois de loyer</b><span class="d">À <span data-calc="loyer"></span> par mois, votre bien représente <strong><span data-calc="loyerAn"></span> de loyers par an</strong>. <span data-calc="moisPhrase"></span> la mise en location, frais de gestion déduits. Et vous n'avez ni annonce, ni visites, ni bail à préparer.</span></div></div>
+
+            <h3 class="sous rv">2. Les frais de gestion</h3>
+            <p class="intro rv" style="margin-top:0;">Ils sont prélevés sur les loyers encaissés. <span class="si-indecis">Deux formules au choix.</span></p>
+            <div class="formulas">
+                <div class="f-card rv si-sans-gli">
+                    <h3>Gestion Courante</h3>
+                    <div class="big"><span data-calc="pctCourante"></span></div>
+                    <div class="sub">TTC sur les sommes encaissées</div>
+                    <div class="keep">Sur 100 € de loyer, <span data-calc="resteCourante"></span> vous arrivent</div>
+                    <ul><li>Loyers, quittances et compte rendu</li><li>Suivi des retards, travaux et sinistres</li><li>Sans garantie loyers impayés</li></ul>
+                    <div class="gagne"><b>⏱️ Votre gain : du temps</b>Loyers, quittances, relances et travaux sont suivis pour vous.</div>
+                    <p class="extra">Frais possibles en plus (TTC) : conflit avec le locataire 100 €, dossier de sinistre 150 €, suivi de travaux de moins de 3 000 € 150 €.</p>
+                </div>
+                <div class="f-card star rv d1 si-gli">
+                    <div class="ribbon si-indecis">Recommandé</div>
+                    <h3>Gestion Confort + garantie</h3>
+                    <div class="big"><span data-calc="pctConfort"></span></div>
+                    <div class="sub">TTC, garantie loyers impayés comprise</div>
+                    <div class="keep">Sur 100 € de loyer, <span data-calc="resteConfort"></span> vous arrivent</div>
+                    <ul><li>Toute la Gestion Courante</li><li>Loyers impayés couverts</li><li>Dégradations couvertes jusqu'à 10 000 € TTC par sinistre, sans franchise</li><li>Sans les frais en plus de la Gestion Courante</li></ul>
+                    <div class="gagne"><b>🛡️ Votre gain : du temps et de la sécurité</b>6 mois sans loyer, c'est <span data-calc="sixmois"></span> : plus de <span data-calc="annees"></span> années de frais de cette formule.</div>
+                </div>
+            </div>
+            <h3 class="sous rv">Ce qui vous revient dans la durée</h3>
+            <p class="intro rv" style="margin-top:0;">Choisissez une durée<em class="si-indecis" style="font-style:normal"> et une formule</em>.</p>
+            <div class="card proj rv">
+                <div class="seg" role="group" aria-label="Durée"><button data-an="1" aria-pressed="true">1 an</button><button data-an="2" aria-pressed="false">2 ans</button><button data-an="10" aria-pressed="false">10 ans</button></div>
+                <div class="seg si-indecis" role="group" aria-label="Formule"><button class="good" data-t="confort" aria-pressed="true">Confort + garantie</button><button data-t="courante" aria-pressed="false">Courante</button></div>
+                <div class="result">
+                    <div class="cap">Tous nos frais déduits, il vous revient</div>
+                    <div class="bignum" id="prNet"></div>
+                    <div class="cap" id="prDuree">sur 1 an</div>
+                    <div class="flow">
+                        <div><b id="prLoyers"></b>de loyers</div>
+                        <div><b id="prGestion"></b>de gestion</div>
+                        <div><b><span data-calc="mel"></span></b>de mise en location</div>
+                    </div>
+                </div>
+                <p style="margin-top:14px;font-size:.82rem;color:var(--muted);">Exemple en {{TYPE_LOCATION_EXEMPLE}} à <span data-calc="loyer"></span> {{CC_OU_HC}}, loyer inchangé, bien loué sans interruption au même locataire, sans frais de dossier en plus. Chaque nouveau locataire ajoute des frais de mise en location. Montants avant impôts, taxe foncière, charges et diagnostics.</p>
+            </div>
+            <div class="credit rv" style="margin:18px 0 0;"><span>Inclus : visite annuelle du logement</span><span>Signature électronique</span><span>Visite possible avant une relocation</span><span>1 h de conseil patrimonial avec un partenaire</span></div>
+            <div class="card rv" style="margin-top:18px;"><div class="lbl">🧾 Côté impôts</div><p>En location nue au régime réel (vos dépenses sont déduites une à une), les frais de gestion<em class="si-gli" style="font-style:normal"> et la garantie</em> se déduisent de vos loyers déclarés. Dans les autres cas, les règles changent : nous faisons le point ensemble.</p></div>
+            <div class="card rv" id="pnoBlock" style="margin-top:14px;"><div class="lbl">🏠 Assurance Propriétaire Non Occupant</div><p id="pnoOui">Vous la souhaitez : nous organisons un rendez-vous dédié pour vous présenter le contrat.</p><p id="pnoOption">En option, pour un propriétaire qui n'habite pas son logement. Si elle vous intéresse, nous organisons un rendez-vous dédié.</p></div>
+        </section>
+        <section>
+            <span class="tag rv">Vos questions</span>
+            <h2 class="rv d1">Ce que vous vous demandez sûrement</h2>
+            <div class="rv d2">
+                <details class="faq"><summary>« Pour combien de temps je m'engage ? »</summary><div class="body">Le mandat dure 3 ans et repart pour 3 ans s'il n'est pas arrêté. Il est exclusif : la gestion est confiée à nous seuls. Pour l'arrêter à la fin d'une période : une lettre recommandée avec avis de réception, 3 mois avant. S'il est signé hors agence ou à distance, vous avez 14 jours pour vous rétracter.</div></details>
+                <details class="faq"><summary>« Location nue ou meublée ? »</summary><div class="body">{{REPONSE_NUE_MEUBLEE}}</div></details>
+                <details class="faq"><summary>« Qui décide pour les travaux ? »</summary><div class="body">Jusqu'à 300 € et en cas d'urgence, nous intervenons sans attendre. Au-delà, rien n'est engagé sans votre accord écrit.</div></details>
+                <!-- BLOC:QUESTION (objection propre au dossier, répéter ou supprimer) -->
+                <details class="faq"><summary>« {{OBJECTION_1}} »</summary><div class="body">{{REPONSE_1}}</div></details>
+                <!-- /BLOC:QUESTION -->
+            </div>
+        </section>
+        <div class="cta rv">
+            <h2>Parlons-en ensemble</h2>
+            <p>Appelez-nous, nous reprenons avec vous tout ce qui reste flou.</p>
+            <div class="btns"><a class="btn btn-gold" href="tel:{{TEL_LIEN}}">📞 {{TEL_AFFICHE}}</a><a class="btn btn-terra" href="mailto:{{EMAIL}}">✉️ Écrire</a></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="brand">Quentin Gallot Immobilier</div>
+        <div>52, rue Saint Michel, 59122 Killem • {{SIGNATAIRES}} • RSAC / SIREN 914905963</div>
+        <p>Document confidentiel établi spécialement pour vous, {{DESTINATAIRES}}, au sujet de votre bien situé {{ADRESSE_COMPLETE}}. Les informations fiscales sont indicatives et ne remplacent pas l'avis de votre expert-comptable. Toute reproduction ou communication à des tiers est interdite.</p>
+    </footer>
+
+    <div class="bar" id="bar"><a class="call" href="tel:{{TEL_LIEN}}">📞 Appeler</a><a class="mail" href="mailto:{{EMAIL}}">✉️ Écrire</a></div>
+
+    <script>
+    /* ===== SEUL BLOC À RENSEIGNER POUR LES CHIFFRES ===== */
+    var DOSSIER = {
+        loyer: 0,            // loyer mensuel de l'exemple, issu de l'avis de valeur
+        surface: 0,          // surface habitable en m²
+        // Barème officiel (à revérifier à chaque dossier)
+        tVisite: 8,          // 8 zone non tendue, 10 tendue, 12 très tendue
+        tEdl: 3,
+        tEntremise: 2,
+        courante: 0.066,
+        confort: 0.096,
+        // Choix du propriétaire : "oui", "non" ou "indecis"
+        gli: "indecis",
+        pno: "indecis"
+    };
+    (function () {
+        var D = DOSSIER;
+        function $(id) { return document.getElementById(id); }
+        function tous(q) { return Array.prototype.slice.call(document.querySelectorAll(q)); }
+        function eur(n) { n = Math.round(n * 100) / 100; return n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '\u00a0€'; }
+        function rond(n) { return Math.round(n).toLocaleString('fr-FR') + '\u00a0€'; }
+        function dec(n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+        var L = D.loyer, MEL = D.surface * (D.tVisite + D.tEdl + D.tEntremise);
+        var tauxRef = D.gli === 'non' ? D.courante : D.confort;
+        var mois = Math.max(1, Math.ceil(MEL / (L * (1 - tauxRef))));
+        var V = {
+            loyer: eur(L), loyerAn: eur(L * 12), sixmois: eur(L * 6),
+            mVisite: dec(D.surface * D.tVisite) + '\u00a0€', mEdl: dec(D.surface * D.tEdl) + '\u00a0€', mEntremise: dec(D.surface * D.tEntremise) + '\u00a0€',
+            mel: dec(MEL) + '\u00a0€', melLocataire: dec(D.surface * (D.tVisite + D.tEdl)) + '\u00a0€',
+            moisRang: mois === 1 ? '1er' : mois + 'e',
+            moisPhrase: mois === 1 ? 'Le premier loyer couvre' : 'Les ' + mois + ' premiers loyers couvrent',
+            pctCourante: dec(D.courante * 100) + ' %', pctConfort: dec(D.confort * 100) + ' %',
+            resteCourante: dec(100 - D.courante * 100) + '\u00a0€', resteConfort: dec(100 - D.confort * 100) + '\u00a0€',
+            annees: Math.floor(6 / (12 * D.confort))
+        };
+        tous('[data-calc]').forEach(function (el) { el.textContent = V[el.getAttribute('data-calc')]; });
+        var C = { jour: L * 12 / 365, semaine: L * 12 / 52, sixmois: L * 6 };
+        tous('[data-val]').forEach(function (el) { var v = C[el.getAttribute('data-val')]; el.setAttribute('data-count', v); el.textContent = rond(v); });
+
+        function countUp(el) {
+            var target = parseFloat(el.getAttribute('data-count')), t0 = null;
+            function tick(t) {
+                if (!t0) t0 = t;
+                var p = Math.min((t - t0) / 1400, 1);
+                el.textContent = rond(target * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(en.target); }
+            });
+        }, { threshold: 0.1 });
+        tous('.rv').forEach(function (el) { io.observe(el); });
+        window.addEventListener('scroll', function () {
+            var h = document.documentElement;
+            $('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+            $('bar').classList.toggle('show', h.scrollTop > 500);
+        }, { passive: true });
+
+        var SOLO = [["🕒", "Vous organisez {{SEUL}} l'annonce, les appels et les visites"], ["🔍", "Vous vérifiez {{SEUL}} les dossiers des candidats"], ["📑", "Les papiers sont à préparer, avec un risque d'erreur"], ["📞", "Retards et réparations arrivent directement chez vous"]];
+        var US = [["🗓️", "Nous diffusons l'annonce et faisons les visites"], ["✅", "Nous vérifions les dossiers et vous les présentons"], ["✍️", "Nous préparons le bail et l'état des lieux"], ["🤝", "Nous suivons les retards et les réparations"]];
+        function render(list, cls) {
+            $('compareList').innerHTML = list.map(function (r) { return '<div class="row ' + cls + '"><div class="ico">' + r[0] + '</div><p>' + r[1] + '</p></div>'; }).join('');
+            $('segSolo').setAttribute('aria-pressed', cls === 'bad'); $('segUs').setAttribute('aria-pressed', cls === 'ok');
+        }
+        var touched = false;
+        $('segSolo').onclick = function () { touched = true; render(SOLO, 'bad'); };
+        $('segUs').onclick = function () { touched = true; render(US, 'ok'); };
+        render(SOLO, 'bad');
+        new IntersectionObserver(function (es, o) {
+            if (es[0].isIntersecting) { o.disconnect(); setTimeout(function () { if (!touched) render(US, 'ok'); }, 4500); }
+        }, { threshold: 0.6 }).observe($('compareList'));
+
+        var steps = $('steps'), dots = $('dots');
+        for (var i = 0; i < steps.children.length; i++) dots.appendChild(document.createElement('i'));
+        function upd() {
+            var c = steps.scrollLeft + steps.clientWidth / 2, best = 0, bd = 1e9;
+            Array.prototype.forEach.call(steps.children, function (s, k) { var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = k; } });
+            Array.prototype.forEach.call(dots.children, function (x, k) { x.className = k === best ? 'on' : ''; });
+        }
+        steps.addEventListener('scroll', upd, { passive: true }); upd();
+
+        function risque() {
+            var m = +$('mois').value;
+            $('mLabel').textContent = m; $('lossTxt').textContent = '- ' + eur(L * m); $('lossBar').style.width = (m / 12 * 100) + '%';
+        }
+        $('mois').addEventListener('input', risque); risque();
+
+        var an = 1, formule = D.gli === 'non' ? 'courante' : 'confort';
+        function proj() {
+            var loyers = L * 12 * an, gestion = Math.round(loyers * D[formule] * 100) / 100;
+            $('prNet').textContent = eur(loyers - gestion - MEL); $('prLoyers').textContent = eur(loyers); $('prGestion').textContent = eur(gestion);
+            $('prDuree').textContent = 'sur ' + an + (an > 1 ? ' ans' : ' an');
+        }
+        tous('.proj .seg button').forEach(function (b) {
+            b.onclick = function () {
+                Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+                if (b.dataset.an) an = +b.dataset.an; else formule = b.dataset.t;
+                proj();
+            };
+        });
+        proj();
+
+        /* ---------- Affichage selon les choix GLI et PNO ---------- */
+        function masquer(q) { tous(q).forEach(function (el) { el.style.display = 'none'; }); }
+        if (D.gli !== 'indecis') {
+            masquer('.si-indecis');
+            masquer(D.gli === 'oui' ? '.si-sans-gli' : '.si-gli');
+            tous('.formulas').forEach(function (el) { el.style.gridTemplateColumns = 'minmax(0, 1fr)'; });
+        }
+        if (D.pno === 'non') masquer('#pnoBlock'); else masquer(D.pno === 'oui' ? '#pnoOption' : '#pnoOui');
+
+        window.addEventListener('beforeprint', function () { tous('details').forEach(function (d) { d.setAttribute('open', ''); }); });
+    })();
+    </script>
+</body>
+</html>

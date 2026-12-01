@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Verrou anti-fuite : refuse tout enregistrement contenant un élément du compartiment privé."""
+import re, subprocess, sys, unicodedata
+from pathlib import Path
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True)
+
+root = Path(git("rev-parse", "--show-toplevel").stdout.decode().strip())
+words_file = root / ".mots-prives"
+if not words_file.exists():
+    sys.exit("VERROU : fichier .mots-prives absent, enregistrement refusé.")
+words = [unicodedata.normalize("NFC", l.strip()) for l in words_file.read_text().splitlines()
+         if l.strip() and not l.startswith("#")]
+
+PATTERNS = {
+    "passage CONFIDENTIEL": r"(?m)^[ \t]*(?:>[ \t]*)+\[!danger\].*CONFIDENTIEL",
+    "clé ou jeton": r"sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AIza[0-9A-Za-z_-]{30,}|fc-[a-f0-9]{24,}|\b\d{8,10}:AA[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY",
+    "IBAN": r"\bFR\d{2}(?:[ ]?\d{4}){5}[ ]?\d{3}\b",
+}
+if words:
+    PATTERNS["mot privé"] = r"(?i)\b(?:" + "|".join(map(re.escape, words)) + r")\b"
+
+staged = git("diff", "--cached", "--name-only", "--no-renames", "--diff-filter=ACMT", "-z").stdout.decode().split("\0")
+problems = []
+for path in filter(None, staged):
+    if git("check-ignore", "--no-index", "-q", "--", path).returncode == 0:
+        problems.append((path, "fichier du compartiment privé"))
+        continue
+    text = unicodedata.normalize("NFC", git("show", f":{path}").stdout.decode("utf-8", "ignore"))
+    for label, pattern in PATTERNS.items():
+        if re.search(pattern, text):
+            problems.append((path, label))
+
+if problems:
+    print("VERROU : enregistrement refusé.")
+    for path, label in problems:
+        print(f"  - {path} : {label}")
+    sys.exit(1)

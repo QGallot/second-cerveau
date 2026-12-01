@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparatif Aujourd'hui / Modelo Office / Modelo One</title>
+<style>
+  :root{--bg:#F6F5F1;--card:#fff;--ink:#1B1B1A;--mute:#6B6A66;--line:#E4E2DA;--a:#7C7A72;--b:#2F6FDE;--c:#0E8F6B;--bad:#C0392B;--good:#0E8F6B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:24px;margin:0 0 4px} .sub{color:var(--mute);font-size:14px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  .ctrl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+  @media(max-width:800px){.ctrl,.cols{grid-template-columns:1fr!important}}
+  .ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px}
+  .ctrl .val{color:var(--b);font-size:18px;font-weight:700}
+  input[type=range]{width:100%} select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);font-size:14px}
+  .hint{font-size:12px;color:var(--mute);margin-top:6px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .col{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:14px;padding:18px}
+  .col.b{border-top-color:var(--b)} .col.c{border-top-color:var(--c)}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .name{font-size:17px;font-weight:700;margin:2px 0 10px}
+  .big{font-size:32px;font-weight:800} .big small{font-size:14px;font-weight:500;color:var(--mute)}
+  .gain{margin:10px 0 12px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:600;background:#EFEDE6}
+  .gain.pos{background:#E3F4EE;color:var(--good)} .gain.neg{background:#FBE9E6;color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)} td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tot td{font-weight:700;border-bottom:none;padding-top:8px}
+  h2{font-size:16px;margin:0 0 4px} .h2s{font-size:13px;color:var(--mute);margin-bottom:12px}
+  .timeline{display:grid;grid-template-columns:5fr 7fr;gap:0;border-radius:10px;overflow:hidden;font-size:13px}
+  .timeline div{padding:12px 14px} .t1{background:#EFEDE6} .t2{background:#E3F4EE}
+  .t1 b,.t2 b{display:block;margin-bottom:2px}
+  table.m{font-size:12.5px} table.m th,table.m td{padding:6px 8px;text-align:center;border:1px solid var(--line)}
+  table.m th{background:#F0EEE7;font-weight:600} table.m td.hl{outline:2px solid var(--ink);outline-offset:-2px;font-weight:800}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+  details summary{cursor:pointer;font-weight:600;font-size:14px}
+  .hyp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin-top:14px;font-size:13px}
+  .hyp div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .hyp input{width:80px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;text-align:right}
+  .hyp h3{grid-column:1/-1;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:8px 0 0}
+  .note{font-size:12.5px;color:var(--mute)} .note li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Combien je gagne vraiment ?</h1>
+  <div class="sub">Trois situations comparées au même coût mensuel complet : aujourd'hui, Modelo Office, Modelo One. Tous les montants sont HT.</div>
+
+  <div class="card ctrl">
+    <div><label>Licences (en plus du gérant)<span class="val" id="vN">8</span></label>
+      <input type="range" id="n" min="0" max="20" value="8">
+      <div class="hint" id="hN">9 personnes au total</div></div>
+    <div><label>Lots en gestion locative<span class="val" id="vL">16</span></label>
+      <input type="range" id="l" min="0" max="150" value="16">
+      <div class="hint">Lockimmo facture par lot, Modelo One à 1 € par lot</div></div>
+    <div><label>Formule licence Modelo One</label>
+      <select id="p"><option value="34" selected>34 € (5 mandats IA)</option><option value="39">39 € MAX (10 mandats IA)</option><option value="25">25 € (2,5 mandats IA)</option></select>
+      <div class="hint">Même formule pour toute l'équipe, pas de mix possible</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="col" id="cA"></div>
+    <div class="col b" id="cB"></div>
+    <div class="col c" id="cC"></div>
+  </div>
+
+  <div class="card">
+    <h2>Le calendrier</h2><div class="h2s">Les mois offerts de Modelo Office tombent pendant que tes contrats actuels courent encore. Ils ne réduisent donc pas ta facture, mais évitent un surcoût.</div>
+    <div class="timeline">
+      <div class="t1"><b>Avril → 31 août 2027</b>Apimo, Lockimmo et Modelo actuel continuent comme aujourd'hui. Modelo Office démarre gratuit (5 mois offerts).</div>
+      <div class="t2"><b>Dès le 1er septembre 2027</b>Fin d'Apimo (engagement 24 mois du 01/09/2025). Passage sur Modelo One Transaction, puis activation de la gestion locative. Lockimmo s'arrête.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Gain mensuel selon ton équipe et ton parc</h2>
+    <div class="h2s">Économie par mois par rapport à aujourd'hui. Case encadrée = ta sélection.</div>
+    <div class="cols" style="margin-bottom:0">
+      <div><div class="tag" style="color:var(--b)">Modelo Office</div><div id="mB"></div></div>
+      <div style="grid-column:span 2"><div class="tag" style="color:var(--c)">Modelo One (formule choisie)</div><div id="mC"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Hypothèses et sources (modifiables)</summary>
+      <div class="hyp" id="hyp"></div>
+    </details>
+  </div>
+
+  <div class="card"><h2>À savoir</h2>
+    <ul class="note">
+      <li><b>Apimo :</b> bon de commande 15384 du 11/02/2025, 24 mois du 01/09/2025 (fin le 31/08/2027). Total 7 272 € HT sur 24 mois, facturé au trimestre : 909 € HT par trimestre, soit 303 € HT par mois. Détail mensuel : CRM AI+ 139 €, 8 licences à 10 €, site Website+ 99 €, remise SNPI -15 €. Le site Bento n'existe pas en plus : c'est ce site internet.</li>
+      <li><b>Modelo Legal actuel :</b> d'après tes commandes, en HT par mois : bibliothèque d'actes 45 €, registre mandats Transaction 9 €, registre mandats Gestion 9 €, registre LCB/FT 25 €, DocuSafe 9 € (129,60 € TTC par an). Total 97 €. Ce n'est pas un tarif par licence. Les signatures électroniques (pack de 100) se paient à l'usage, hors comparatif.</li>
+      <li><b>Après Office ou One :</b> seul le registre LCB/FT à 25 € reste facturé. DocuSafe est supposé couvert par Modelo (à confirmer, modifiable dans les hypothèses).</li>
+      <li><b>Modelo Office :</b> contrat signé le 21/10 (128,14 € socle, 19 €/licence, Live 29 €, site 102,34 €). Il n'inclut pas la gestion locative : Lockimmo reste payé.</li>
+      <li><b>Modelo One :</b> devis du 16/11 de Michael (transaction) et de Louis (GL), socle de 89 € compté une seule fois, Academy à 5 €/siège. Louis ne signe qu'une fois One Transaction en place.</li>
+      <li><b>Frais à payer :</b> Office 300 € (reprise de données), One 480 € Transaction + 480 € GL. Les 245 € de site déjà payés sont exclus.</li>
+      <li>Ni indexation Syntec, ni tokens IA supplémentaires, ni mails/SMS hors pack ne sont comptés.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const H = {
+  apCrm:139, apLic:10, apSite:99, apRemise:-15,
+  moBib:45, moRegT:9, moRegG:9, lcb:25, moDocu:9, docuKeep:0,
+  lkLic:40, lkLot:15.30,
+  ofSocle:128.14, ofUser:19, ofLive:29, ofSite:102.34, ofShot:300,
+  onSocle:89, onAcad:5, onSite:119, onLot:1, onAcadGl:2, onShot:480, onShotGl:480
+};
+const HL = [
+ ['Aujourd\'hui',[['apCrm','Apimo CRM AI+'],['apLic','Apimo licence'],['apSite','Apimo site Website+'],['apRemise','Remise SNPI'],['moBib','Bibliothèque actes (54 € TTC)'],['moRegT','Registre mandats Transaction'],['moRegG','Registre mandats Gestion'],['moDocu','DocuSafe (129,60 € TTC/an)'],['lkLic','Lockimmo licence'],['lkLot','Lockimmo / lot']]],
+ ['Modelo Office',[['lcb','Registre LCB/FT (30 € TTC, gardé)'],['docuKeep','DocuSafe gardé dans Office/One ?'],['ofSocle','Socle (1 accès inclus)'],['ofUser','Licence'],['ofLive','Modelo Live'],['ofSite','Site'],['ofShot','Reprise données (à payer)']]],
+ ['Modelo One',[['onSocle','Socle agence'],['onAcad','Academy / siège'],['onSite','Site'],['onLot','GL / lot'],['onAcadGl','Sièges Academy GL'],['onShot','Accompagnement Transaction'],['onShotGl','Accompagnement GL']]]
+];
+const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fi=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+
+function calc(n,l,p){
+  const lock = l>0 ? H.lkLic + l*H.lkLot : 0;
+  const A=[['Apimo CRM AI+',H.apCrm],['Apimo licences ('+n+' × '+f(H.apLic)+')',n*H.apLic],['Apimo site Website+',H.apSite],['Remise SNPI',H.apRemise],['Modelo Legal : bibliothèque d\'actes',H.moBib],['Modelo Legal : registres mandats (Transaction + Gestion)',H.moRegT+H.moRegG],['Modelo Legal : registre LCB/FT',H.lcb],['Modelo Legal : DocuSafe',H.moDocu],['Lockimmo ('+l+' lots)',lock]];
+  const B=[['Socle Office (1 accès)',H.ofSocle],['Licences ('+n+' × '+f(H.ofUser)+')',n*H.ofUser],['Modelo Live',H.ofLive],['Site Modelo',H.ofSite],['Registre LCB/FT (gardé)',H.lcb],['DocuSafe',H.docuKeep],['Lockimmo ('+l+' lots)',lock]];
+  const C=[['Socle agence',H.onSocle],['Licences ('+n+' × '+f(p)+')',n*p],['Academy ('+n+' × '+f(H.onAcad)+')',n*H.onAcad],['Site Modelo',H.onSite],['Gestion locative ('+l+' lots)',l*H.onLot],['Academy GL ('+H.onAcadGl+' sièges)',l>0?H.onAcadGl*H.onAcad:0],['Registre LCB/FT (gardé)',H.lcb],['DocuSafe',H.docuKeep]];
+  const sum=x=>x.reduce((s,r)=>s+r[1],0);
+  return {A:{lines:A,m:sum(A),shot:0},B:{lines:B,m:sum(B),shot:H.ofShot},C:{lines:C,m:sum(C),shot:H.onShot+(l>0?H.onShotGl:0)}};
+}
+function col(el,tag,name,r,base,isBase){
+  const t36=r.m*36+r.shot, b36=base.m*36+base.shot;
+  const g=base.m-r.m, g36=b36-t36;
+  let gain = isBase ? '<div class="gain">Référence</div>' :
+    `<div class="gain ${g>=0?'pos':'neg'}">${g>=0?'Tu gagnes':'Tu perds'} ${f(Math.abs(g))} par mois<br>${g36>=0?'Gain':'Perte'} sur 36 mois : ${fi(Math.abs(g36))}</div>`;
+  el.innerHTML=`<div class="tag">${tag}</div><div class="name">${name}</div><div class="big">${f(r.m)} <small>/mois</small></div>${gain}
+  <table>${r.lines.filter(x=>x[1]!==0).map(x=>`<tr><td>${x[0]}</td><td>${f(x[1])}</td></tr>`).join('')}
+  <tr class="tot"><td>Frais à payer</td><td>${fi(r.shot)}</td></tr>
+  <tr class="tot"><td>Total 36 mois</td><td>${fi(t36)}</td></tr></table>`;
+}
+function matrix(el,key,p,n0,l0){
+  const ns=[2,4,6,8,10,12,15], ls=[0,10,16,25,40,60,100];
+  let h='<table class="m"><tr><th>Lots \\ Licences</th>'+ns.map(n=>`<th>${n}</th>`).join('')+'</tr>';
+  ls.forEach(l=>{h+=`<tr><th>${l}</th>`;ns.forEach(n=>{
+    const r=calc(n,l,p), g=r.A.m-r[key].m;
+    h+=`<td class="${g>=0?'pos':'neg'}${n==n0&&l==l0?' hl':''}">${g>=0?'+':'-'}${Math.round(Math.abs(g))}</td>`;});h+='</tr>';});
+  el.innerHTML=h+'</table>';
+}
+function render(){
+  const n=+$('n').value,l=+$('l').value,p=+$('p').value;
+  $('vN').innerText=n;$('vL').innerText=l;$('hN').innerText=(n+1)+' personnes au total';
+  const r=calc(n,l,p);
+  col($('cA'),'Situation actuelle','Apimo + Lockimmo + Modelo Legal',r.A,r.A,true);
+  col($('cB'),'Contrat signé le 21/10','Modelo Office + Lockimmo',r.B,r.A,false);
+  col($('cC'),'Devis du 16/11','Modelo One (Transaction + GL)',r.C,r.A,false);
+  matrix($('mB'),'B',p,n,l);matrix($('mC'),'C',p,n,l);
+}
+function buildHyp(){
+  let h='';HL.forEach(g=>{h+=`<h3>${g[0]}</h3>`;g[1].forEach(([k,lab])=>{h+=`<div><span>${lab}</span><input type="number" step="0.01" value="${H[k]}" data-k="${k}"></div>`;});});
+  $('hyp').innerHTML=h;
+  $('hyp').querySelectorAll('input').forEach(i=>i.oninput=()=>{H[i.dataset.k]=parseFloat(i.value)||0;render();});
+}
+['n','l','p'].forEach(id=>$(id).oninput=render);
+buildHyp();render();
+</script>
+</body>
+</html>

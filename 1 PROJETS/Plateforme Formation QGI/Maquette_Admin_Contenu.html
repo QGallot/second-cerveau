@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette Admin Contenu | L'Académie QGI</title>
+<style>
+:root{--bg:#0d1a21;--panel:#12252f;--panel2:#173340;--line:#23495a;--blue:#1a5873;--gold:#fdb92e;--pink:#ff68c4;--txt:#e8f0f4;--mut:#8fa9b6;--ok:#4cd39a}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0}
+header h1 span{color:var(--gold)}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+.badge.maquette{color:var(--pink);border-color:var(--pink)}
+.app{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 53px)}
+nav{border-right:1px solid var(--line);padding:14px;background:var(--panel);overflow:auto}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:6px 8px 10px}
+.step{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.step:hover{background:var(--panel2)}
+.step.active{background:var(--panel2);border-color:var(--gold)}
+.num{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.step.active .num{background:var(--gold);color:#222}
+.step small{display:block;color:var(--mut);font-size:11px}
+main{padding:24px 28px;overflow:auto}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:14px;color:var(--gold)}
+label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{min-height:60px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.f{flex:1;min-width:180px}
+.f.s{flex:0 0 130px;min-width:120px}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(1.2)}
+button.gold{background:var(--gold);color:#222;font-weight:600}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
+button.del{background:transparent;color:var(--pink);padding:4px 8px}
+.item{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:var(--bg)}
+.item .t{flex:1}
+.item input{padding:6px 8px}
+.type{flex:0 0 120px}
+.q{border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.opt{display:flex;gap:8px;align-items:center;margin-top:6px}
+.opt input[type=radio]{width:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.top h2{margin:0 0 4px;font-size:20px}
+.ver{color:var(--ok);font-weight:600}
+.unlock{color:var(--gold)}
+.mut{color:var(--mut);font-size:12px}
+.draw{border-left:3px solid var(--pink);padding:6px 12px;margin:6px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--ok);color:#06231a;padding:10px 16px;border-radius:9px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>L'Académie <span>QGI</span> · Admin · Contenu</h1>
+  <span class="badge maquette">Maquette · contenu d'exemple, non réel</span>
+</header>
+<div class="app">
+  <nav><h2>Parcours · 9 étapes</h2><div id="steps"></div></nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='qgi_maquette_contenu_v1';
+const defaults=[
+ ['Onboarding','Tableau de bord'],
+ ['Juridique niveau 1','Apimo (CRM)'],
+ ['Deviens la REF, partie 1','La Loupe, Canva Pro'],
+ ['Estimation','Première estimation sur La Loupe'],
+ ['Juridique niveau 2 (mandat de vente)','Modelo, partie contrats (validation manuelle)'],
+ ['Juridique niveau 3 (compromis)','Prérédaction des compromis'],
+ ['Deviens la REF, partie 2','Reste de la formation'],
+ ['Gestion locative','Vente du produit gestion locative'],
+ ['Location','Prise de biens en location']
+];
+function seed(){
+  return defaults.map((d,i)=>({
+    id:i+1,title:d[0],unlock:d[1],version:1,threshold:80,attempts:3,drawCount:5,
+    lessons:[{title:'Leçon d\'exemple 1',type:'Vidéo'},{title:'Leçon d\'exemple 2',type:'Document'}],
+    questions:[
+      {text:'Question d\'exemple A (à remplacer par ton contenu)',opts:['Réponse 1','Réponse 2','Réponse 3'],ok:0},
+      {text:'Question d\'exemple B (à remplacer par ton contenu)',opts:['Réponse 1','Réponse 2','Réponse 3'],ok:1}
+    ]
+  }));
+}
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
+let cur=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+function renderNav(){
+  $('#steps').innerHTML=data.map((s,i)=>`<div class="step ${i===cur?'active':''}" onclick="go(${i})">
+    <div class="num">${s.id}</div><div>${esc(s.title)}<small>v${s.version} · ${s.lessons.length} leçons · ${s.questions.length} questions</small></div></div>`).join('');
+}
+function go(i){cur=i;render()}
+
+function render(){
+  renderNav();
+  const s=data[cur];
+  $('#main').innerHTML=`
+  <div class="top">
+    <div><h2>Étape ${s.id}</h2><div class="mut">Version actuelle : <span class="ver">v${s.version}</span> · chaque enregistrement crée une nouvelle version, tracée dans le journal des validations.</div></div>
+    <div><button class="gold" onclick="publish()">Enregistrer (v${s.version+1})</button></div>
+  </div>
+
+  <div class="card"><h3>Général</h3><div class="row">
+    <div class="f"><label>Titre de l'étape</label><input value="${esc(s.title)}" oninput="data[cur].title=this.value;renderNav()"></div>
+    <div class="f"><label>Ce que cette étape débloque</label><input value="${esc(s.unlock)}" oninput="data[cur].unlock=this.value"></div>
+  </div></div>
+
+  <div class="card"><h3>Leçons</h3>
+    <div id="lessons">${s.lessons.map((l,i)=>`<div class="item">
+      <div class="t"><input value="${esc(l.title)}" oninput="data[cur].lessons[${i}].title=this.value"></div>
+      <select class="type" onchange="data[cur].lessons[${i}].type=this.value">
+        ${['Vidéo','Document','Lien externe','Replay'].map(t=>`<option ${t===l.type?'selected':''}>${t}</option>`).join('')}
+      </select>
+      <button class="ghost" onclick="mv('lessons',${i},-1)">↑</button>
+      <button class="ghost" onclick="mv('lessons',${i},1)">↓</button>
+      <button class="del" onclick="rm('lessons',${i})">Supprimer</button></div>`).join('')}</div>
+    <button onclick="addLesson()">+ Ajouter une leçon</button>
+  </div>
+
+  <div class="card"><h3>Règles du quiz</h3><div class="row">
+    <div class="f s"><label>Seuil de réussite (%)</label><input type="number" min="0" max="100" value="${s.threshold}" oninput="data[cur].threshold=+this.value"></div>
+    <div class="f s"><label>Essais par jour</label><input type="number" min="1" value="${s.attempts}" oninput="data[cur].attempts=+this.value"></div>
+    <div class="f s"><label>Questions par tirage</label><input type="number" min="1" value="${s.drawCount}" oninput="data[cur].drawCount=+this.value"></div>
+  </div><p class="mut">Retentative immédiate autorisée dans la limite du quota quotidien, puis attente de 24 h.</p></div>
+
+  <div class="card"><h3>Banque de questions (${s.questions.length})</h3>
+    <div id="qs">${s.questions.map((q,i)=>`<div class="q">
+      <label>Question ${i+1}</label>
+      <textarea oninput="data[cur].questions[${i}].text=this.value">${esc(q.text)}</textarea>
+      ${q.opts.map((o,j)=>`<div class="opt"><input type="radio" name="q${i}" ${q.ok===j?'checked':''} onchange="data[cur].questions[${i}].ok=${j}" title="Bonne réponse">
+        <input value="${esc(o)}" oninput="data[cur].questions[${i}].opts[${j}]=this.value"></div>`).join('')}
+      <div style="margin-top:8px"><button class="ghost" onclick="addOpt(${i})">+ Réponse</button> <button class="del" onclick="rm('questions',${i})">Supprimer la question</button></div>
+    </div>`).join('')}</div>
+    <button onclick="addQ()">+ Ajouter une question</button>
+  </div>
+
+  <div class="card"><h3>Aperçu du tirage</h3>
+    <p class="mut">Ce que verrait un agent à un essai : ${Math.min(s.drawCount,s.questions.length)} question(s) tirée(s) au hasard dans la banque, différentes à chaque essai.</p>
+    <div id="draw"></div>
+    <button onclick="draw()">Simuler un tirage</button>
+  </div>`;
+  draw();
+}
+function mv(k,i,d){const a=data[cur][k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()}
+function rm(k,i){data[cur][k].splice(i,1);render()}
+function addLesson(){data[cur].lessons.push({title:'Nouvelle leçon',type:'Vidéo'});render()}
+function addQ(){data[cur].questions.push({text:'Nouvelle question',opts:['Réponse 1','Réponse 2'],ok:0});render()}
+function addOpt(i){data[cur].questions[i].opts.push('Nouvelle réponse');render()}
+function publish(){data[cur].version++;save();render();toast('Étape '+data[cur].id+' enregistrée en v'+data[cur].version)}
+function draw(){
+  const s=data[cur],pool=[...s.questions].sort(()=>Math.random()-.5).slice(0,s.drawCount);
+  $('#draw').innerHTML=pool.map((q,i)=>`<div class="draw"><b>${i+1}.</b> ${esc(q.text)}</div>`).join('')||'<p class="mut">Banque vide.</p>';
+}
+render();
+</script>
+</body>
+</html>
