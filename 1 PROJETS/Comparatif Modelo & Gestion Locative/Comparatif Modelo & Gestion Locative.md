@@ -225,4 +225,4 @@ Conclusion : Office seul coûte plus cher qu'aujourd'hui (la gestion locative re
 - [[Cockpit Financier Agence]]
 - [[Grille_Packs_et_Remuneration_QGI]]
 - [[Refonte Site Web]]
-- Simulateur interactif : `Simulateur_Comparatif_Modelo.html`
+- Simulateur interactif : `4 TOOLS/Outils/Simulateur Modelo et gestion locative.html`

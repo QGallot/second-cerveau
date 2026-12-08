@@ -47,7 +47,7 @@ Vendeurs bloqués : vérifier le mandat en cours avant toute proposition, pour r
 - [ ] Un contact de test envoyé et reçu de bout en bout
 - [ ] Catégorie « Logement » vue sur une publicité immobilière française dans la bibliothèque Meta (28/11) : vérifier dans le compte les restrictions de ciblage qu'elle impose
 - [ ] Vérifier le droit d'utiliser la mention et les images 100% Immo en publicité payante
-- [ ] Publicité montrant un bien précis : mentions du skill `annonce-bien`
+- [ ] Publicité montrant un bien précis : mentions du skill `rediger-reseaux` (fiche `bien`)
 
 ## Semaine 1 : production
 

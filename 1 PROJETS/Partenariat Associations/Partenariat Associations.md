@@ -21,12 +21,15 @@ Lancement d'un partenariat innovant et éthique avec les associations de Dunkerq
 - [x] Concevoir le projet et valider sa structure globale
 - [x] Rédiger les conventions de partenariat officielles (versions [[Convention Partenariat - Quentin & Lydie|Quentin & Lydie]] et [[Convention Partenariat - Agent Co (Modèle)|Modèle Agents Co]])
 - [x] Rédiger les textes des fiches commerciales de présentation (versions [[Fiche Commerciale - Quentin & Lydie|Quentin & Lydie]] et [[Fiche Commerciale - Modèle Agents Co|Modèle Agents Co]])
+- [x] Refondre la convention (01/12/2026), voir [[Convention de partenariat - Analyse juridique]]
+- [ ] Faire valider la convention avant la première signature
 - [ ] Dresser une liste de 15 associations locales cibles à Dunkerque et dans les Flandres
 - [ ] Lancer la prospection téléphonique / email pour obtenir des rendez-vous physiques
 - [ ] Signer les premières conventions et animer les partenariats (réunions, e-mails de l'asso)
 
 ## Key Notes
 
+- [[Convention de partenariat - Analyse juridique]]
 - [[Convention Partenariat - Quentin & Lydie]]
 - [[Convention Partenariat - Agent Co (Modèle)]]
 - [[Fiche Commerciale - Quentin & Lydie]]

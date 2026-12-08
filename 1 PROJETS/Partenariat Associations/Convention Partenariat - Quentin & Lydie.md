@@ -1,3 +1,5 @@
+> [!warning] Ancienne version (août 2026), à ne plus faire signer. Voir [[Convention de partenariat - Analyse juridique]].
+
 # Convention de Partenariat éthique & Solidaire (Version Quentin & Lydie)
 
 **ENTRE LES SOUSSIGNÉS :**

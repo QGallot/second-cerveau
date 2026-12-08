@@ -67,6 +67,6 @@ Quentin, dans l'immobilier depuis 2012
 - [ ] Ligne durées : "Quentin, dans l'immobilier depuis 2012".
 - [ ] Tester le QR sur tirage (slug dédié West-Cappel).
 - [ ] Vérifier la source et la date "1917" de la photo.
-- [ ] Confirmer le droit d'usage des logos M6 et 100% Immo sur support imprimé, et "tous les jours".
+- [x] Droit d'usage des logos M6 et 100% Immo sur support imprimé : confirmé par Quentin le 03/12/2026. "tous les jours" reste à vérifier.
 - [ ] Choisir le commerçant ou l'association de la carte n°2.
 - [ ] Carte DPE : mention Le Service de Gestion probablement obsolète (gestion en interne), à confirmer.

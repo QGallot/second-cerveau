@@ -51,7 +51,7 @@ Réutilisable pour toute mission « attirer des contacts avec de la publicité �
 - [ ] (G) Textes de consentement du formulaire (voir étape 3), politique de confidentialité
 - [ ] (Q) Droit d'utiliser 100% Immo en publicité payante
 - [ ] (Q, C) Accord écrit avec la courtière : cadre de la rémunération à valider
-- [ ] (G) Publicité montrant un bien : mentions du skill `annonce-bien`
+- [ ] (G) Publicité montrant un bien : mentions du skill `rediger-reseaux` (fiche `bien`)
 
 **Passage :** compte lisible, restrictions connues, textes validés.
 

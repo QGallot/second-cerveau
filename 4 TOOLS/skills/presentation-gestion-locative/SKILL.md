@@ -5,6 +5,9 @@ description: Créer la présentation HTML mobile et animée qui propose la mise 
 
 # Présentation gestion locative
 
+> **Socle d'abord :** charger le socle (skill `communication`, étape 1). La [[Charte éditoriale]] prime sur ce skill en cas de conflit (adresse vous ou tu, hashtags, statut légal, ancrage local, appel à l'action).
+
+
 ## Entrée et sortie
 
 - **Entrée :** l'avis de valeur locatif (PDF) du dossier

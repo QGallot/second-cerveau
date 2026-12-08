@@ -24,12 +24,16 @@ Ce document recense les marqueurs stylistiques, le vocabulaire, le rythme et les
 
 ## À l'oral (vidéos de conseil)
 Relevé sur la vidéo d'entraînement du 12/11/2026 (à enrichir à chaque nouvelle vidéo).
-- **Adresse au public** : vouvoiement dans les vidéos ("vous vendez", "vous le payez un jour ou l'autre").
+- **Adresse au public** : vouvoiement dans les vidéos ("vous vendez", "vous le payez un jour ou l'autre"). Règle générale (02/12/2026) : vouvoiement pour les clients et le public, recrutement au vouvoiement à l'écrit et au tutoiement en vidéo (décision du 03/12/2026, voir [[Charte éditoriale]]).
 - **Ouvertures** : question qui interpelle ("Saviez-vous que...", "Imaginez..."), puis "Alors pourquoi ?" pour relancer.
 - **Tournures fétiches** : "Et oui", "c'est une histoire de dingue", "clap de fin" (vidéo bien vendu du 25/11/2026), "j'en écrirais un bouquin", "c'est une statistique qui est dingue", "surligner le trait", "vous le payez un jour ou l'autre", "sérieusement d'avoir des ennuis", "la question que j'ai envie de vous poser, c'est...", "je ne vais pas vous mentir", "monts et merveilles", "pour ma part".
 - **Structure** : accroche chiffrée, objection du spectateur formulée à voix haute ("Vous allez vous dire : Quentin, t'es en train de surligner le trait"), explication par le manque d'information, chiffre de comparaison, question finale.
 - **Mots forts répétés** : particulier à particulier, contentieux, justice, ennuis, solo.
 - **Règle écrite et orale** : jamais de tiret long, accents français partout.
+- **Relevé du 01/12/2026** (vidéo « Estimation gonflée ») :
+  - Tournures fétiches : "Non, jamais de la vie", "à côté de la plaque", "la qualité du gars", "la réalité des choses".
+  - Jargon métier expliqué au public : "cramer son bien" (le bien est exposé, personne ne le visite, il reste longtemps en ligne).
+  - Structure d'une réponse à une question qui pique : réponse cash en une phrase, puis le pourquoi, le risque, les signes pour repérer, et un cas vécu chiffré pour finir.
 
 ## À l'oral, en confidence (interview)
 Relevé sur [[2026-11-27 Enfance et histoire]] (dictée). Registre intime et tutoiement : ne pas le transposer tel quel dans l'écrit professionnel, où les règles ci-dessus restent valables.

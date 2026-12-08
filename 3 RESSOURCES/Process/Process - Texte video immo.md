@@ -3,9 +3,9 @@
 **Fréquence :** À la demande (lors de chaque mise en ligne d'une vidéo immobilière)
 **Déclencheur :** Dès qu'une vidéo de présentation de bien immobilier est prête à être publiée sur les réseaux sociaux.
 **Temps estimé :** < 5 minutes (via le skill IA) au lieu de 45 minutes d'ajustements manuels.
-**Casquettes / projets :** [[Communication Réseaux Sociaux]], [[Scalabilité - Vidéos Immo]]
-**Skill lié :** `4 TOOLS/skills/texte-video-immo/SKILL.md` (exécutable via la commande `/texte-video-immo`)
-**Process voisin :** [[Process - Description video conseil]] (vidéos de conseil, sans bien ni mentions légales)
+**Casquettes / projets :** [[Communication]], [[Scalabilité - Vidéos Immo]]
+**Skill lié :** `4 TOOLS/skills/rediger-reseaux/` (fiche `formats/bien.md`). Règles communes : [[Charte éditoriale]]
+**Process voisin :** skill `rediger-reseaux`, fiche `video-conseil` (vidéos de conseil, sans bien ni mentions légales)
 
 ---
 
@@ -41,7 +41,7 @@ L'absence de ces mentions expose à des sanctions juridiques et administratives 
   > Montant estimé des dépenses annuelles d'énergie pour un usage standard : entre [Montant Min] € et [Montant Max] € par an (prix moyens des énergies indexés au 1er janvier [Année]).
   - *Si le bien est classé F ou G (passoire thermique), ajouter obligatoirement la mention : "Logement à consommation énergétique excessive".*
 - **Copropriété (si applicable) :** Préciser que le bien est soumis au statut de la copropriété, indiquer le nombre total de lots, le montant annuel de la quote-part de charges courantes du vendeur, et préciser si le syndicat fait l'objet d'une procédure en cours (sinon écrire : "Pas de procédure en cours").
-- **Carte professionnelle / Statut de l'agent :** Le statut réglementaire exact du rédacteur (ex: "La présente annonce immobilière a été rédigée sous la responsabilité éditoriale de [Nom Prénom], agent commercial mandataire en immobilier immatriculé au Registre Spécial des Agents Commerciaux (RSAC) du Tribunal de Commerce de [Ville] sous le numéro [Numéro], pour le compte de la société [Nom Réseau/Agence]").
+- **Carte professionnelle / Statut :** le statut exact du rédacteur. Pour Quentin : gérant de Quentin Gallot Immobilier, carte professionnelle n° CPI 5908 2022 000 000 003 délivrée par la CCI Littoral Hauts-de-France (texte de référence : [[Charte éditoriale]], section 7). Jamais « agent commercial mandataire » ni RSAC pour Quentin. Bien présenté par Lydie : mention à valider avec Quentin.
 
 ### 2. Pour un bien en LOCATION
 - **Loyer mensuel :** Loyer charges comprises (C.C.), en détaillant le loyer de base hors charges et le montant exact des charges récupérables mensuelles (ainsi que leur mode de règlement : "provision mensuelle avec régularisation annuelle" ou "forfait de charges").

@@ -24,6 +24,7 @@ WORKSPACE/
 
 ## Règles d'interaction
 
+- Toujours en français, sans exception : réponses, messages d'avancement, résumés de fin et listes de tâches (Quentin ne parle pas anglais)
 - Direct et concis, pas de blabla
 - Reformuler pour valider la compréhension avant d'agir
 - Toujours mettre les accents français
@@ -47,9 +48,16 @@ Le vault a deux compartiments. La liste dans `Second Cerveau/.gitignore` fait fo
 Reconnaissable à l'absence du dossier `2 CASQUETTES/Sur ma vie/Life Phases/` : seule la copie travail est présente, et la racine du dépôt correspond à `Second Cerveau/`.
 
 - Écrire les notes, tâches et journaux de session dans `0 INBOX/Nomade/AAAA-MM-JJ sujet.md` (à la place de la daily et de la weekly note), à classer ensuite sur le Mac
+- Un fichier `.md` par sujet. Avant la fin de la session, enregistrer (commit) et envoyer (push) la note : sans cela elle n'arrive jamais sur le Mac
+- Seules les notes de `0 INBOX/Nomade/` sont rapatriées automatiquement. Toute autre modification faite dans le cloud doit être signalée à Quentin pour être validée sur le Mac
 - Si Quentin dicte une information privée : ne pas l'écrire, lui proposer de le faire sur le Mac
 - Les moteurs de montage, les vidéos et les outils locaux sont indisponibles : le dire franchement
 - Ne jamais deviner le contenu d'un fichier privé absent
+
+## Synchro Mac et GitHub
+
+- Chaque jour à 8 h (et à l'ouverture de session), l'application `Synchro Cerveau` lance `bin/synchro-cerveau.py` : elle rapatrie les notes Nomade et envoie le compartiment travail. Journal : `~/Library/Logs/gerard-synchro-cerveau.log`
+- Sur le Mac, au début d'une session : regarder `0 INBOX/Nomade/` et proposer de classer ce qui s'y trouve (skill `inbox-processor`)
 
 ## Compatibilité multi-outils (Claude Code et OpenCode)
 
@@ -80,15 +88,20 @@ Tout ce qui est créé doit pouvoir être repris dans l'autre outil sans rien pe
 
 - **Famille confidentielle :** tout ce qui concerne la famille de Quentin est confidentiel, sauf s'il dit le contraire. Ne jamais le reprendre dans un contenu, un message ou un document destiné à quelqu'un d'autre ; dans le vault, l'encadrer en `> [!danger] CONFIDENTIEL`
 - **Ne jamais inventer.** Aucune info, fait, chiffre, lieu ou promesse absents de ce que Quentin a dit ou fourni. Un doute, ou un élément qui semble manquer : le lui demander avant d'écrire
+- **Relire la cohérence avant de livrer.** Quentin lit parfois en diagonale : une absurdité qui passe mène le projet dans une impasse. Avant d'envoyer, vérifier que chaque argument répond bien au problème qu'il traite, et qu'aucun élément copié d'un concurrent ou d'une source ne contredit la façon de travailler de Quentin et Lydie (exemple du 02/12/2026 : argument « financement vérifié » collé au problème « aucune nouvelle de l'agent », mention « votre agence n'est pas prévenue » reprise d'une pub Safti)
 - **Considérations juridiques :** quand Quentin a tranché, ne plus y revenir. Les aborder seulement s'il le demande ou si l'élément est nouveau, une seule fois et en une phrase
 - **Éléments manquants pour rédiger :** faire les recherches nécessaires, les lui présenter, et ne les ajouter aux process et/ou aux skills qu'après sa validation
-- **Vidéos à monter :** les renommer pour qu'il les retrouve facilement. Dossier de montage `videos/AAAA-MM-JJ-sujet-court/`, export copié sous `out/AAAA-MM-JJ Sujet court.mp4`. Jamais toucher à l'original (Téléchargements). **Un dossier par vidéo** dans `Vidéos finies/` à la racine du workspace : `Vidéos finies/AAAA-MM-JJ Sujet court/` contient l'export final (`AAAA-MM-JJ Sujet court.mp4`) ET sa `descriptions.md`, rien d'autre à la racine de `Vidéos finies/`. La description est écrite directement dans ce dossier (copie de travail possible côté moteur)
+- **Vidéos à monter :** les renommer pour qu'il les retrouve facilement. Dossier de montage `videos/AAAA-MM-JJ-sujet-court/`, export copié sous `out/AAAA-MM-JJ Sujet court.mp4`. Jamais toucher à l'original (Téléchargements). **Un dossier par vidéo** dans `Vidéos finies/` à la racine du workspace : `Vidéos finies/AAAA-MM-JJ Sujet court/` contient l'export final (`AAAA-MM-JJ Sujet court.mp4`) ET sa `descriptions.md`, rien d'autre à la racine de `Vidéos finies/`, sauf `Déjà postées/` : une fois la vidéo publiée, son dossier y est déplacé tel quel. La description est écrite directement dans ce dossier (copie de travail possible côté moteur)
 - **Notes vocales :** « l'IDI » dans une transcription désigne Lydie
 - **Statuts du CRM :** ne pas s'y fier, ne pas en tirer de ratios et ne pas demander de les corriger : un bien passé en « vendu » ne peut plus apparaître sur son site (référencement)
 - **Noms de bien et de ville dans les vidéos :** toujours écrits entièrement en MAJUSCULES (HONDSCHOOTE, THYRA), titres géants et sous-titres compris
-- **Cartes de montage (motion), vidéos de bien :** uniquement pour mettre en avant ce qui concerne l'environnement du bien (écoles, commerces, transports…), jamais pour lister les pièces (salon, cuisine). Une icône dessinée par carte, cartes blanches à texte bleu, empilées en roulette. Vidéos de conseil : panneau haut au-dessus de l'image (skill `montage-reel-conseil`), jamais sur le visage ni sur un mot géant
+- **Cartes de montage (motion), vidéos de bien :** uniquement pour mettre en avant ce qui concerne l'environnement du bien (écoles, commerces, transports…), jamais pour lister les pièces (salon, cuisine). Une icône dessinée par carte, cartes blanches à texte bleu, empilées en roulette. Vidéos de conseil : panneau haut au-dessus de l'image (skill `video-conseil`), jamais sur le visage ni sur un mot géant
 - **Documents créés :** tout document produit (présentation, proposition, courrier, convention, fiche, PDF) va dans `Documents créés/`, jamais à la racine du workspace. Sous-dossiers : `Gestion locative/<bien>/`, `Présentations/`, `Avis de valeur/<ville>/`, `Barème des honoraires/`, `Juridique/`, `Animations/`, `Fiches et checklists/`. Les vidéos restent dans `Vidéos finies/`, les factures dans `Factures/`, les notes dans le vault
+- **Outils HTML (simulateurs, cockpits, pilotage) :** dès qu'un outil sert à travailler, il va dans `Second Cerveau/4 TOOLS/Outils/`, avec un nom clair en français (« Simulateur Recrutement.html »). S'il contient la vie privée de Quentin et Lydie ou des données financières sensibles de l'agence, il va dans `4 TOOLS/Outils privés/` (exclu de GitHub). Aucune donnée réelle de candidat ou de client dans un outil de `Outils/`. La note du projet pointe vers l'outil. Toujours donner à Quentin le chemin exact de ce qui est créé
+- **Communication (socle unique) :** toute communication (réseaux sociaux, clients, prospection, publicité, recrutement) passe par le skill `communication`, qui charge d'abord le socle : `Charte éditoriale`, `Style d'Ecriture`, `Nectar appliqué`, `Identité visuelle` (casquette Communication). La charte prime sur un skill de format. Un nouveau skill de communication charge le socle et n'y recopie aucune règle ; une nouvelle règle de Quentin s'écrit dans le socle, jamais dans un skill. Projet : [[Système Communication]]. **Calendrier Communication** (seule source des idées et du planning, cible 7 publications par semaine) : tout contenu monté, créé ou déposé dans `À poster/` y est inscrit (skill `traiter-idees-contenu`)
+- **Effet miroir interdit sur toutes les vidéos :** jamais de `cam_descente` (toujours 0), jamais recopié d'un ancien plan. Détail dans [[Socle montage]]
 - **Miniature :** chaque vidéo de conseil a sa `miniature.jpg` dans son dossier de `Vidéos finies/` (skill `miniature-video`, outils dans `miniature/`)
+- **Recrutement, offre Dunkerque :** le palier secret, la communication prise en charge et les autres avantages propres à Dunkerque sont réservés aux personnes recrutées dans l'équipe de Dunkerque. Pour tout autre secteur, ne jamais les appliquer, les calculer ni les citer
 
 # Règles du vault
 

@@ -28,11 +28,11 @@ Ce projet vise à industrialiser et automatiser le processus de création de des
 - [ ] Tester le mode visite avec de vraies photos de bien.
 - [x] 18-19/11/2026 : montage conseil via La Fabrik (`~/Documents/Mes vidéos/`, skill `montage-reel-conseil`), descriptions ([[Process - Description video conseil]]), miniatures (skill `miniature-video`), skill unique `video-avant-premiere`. Exports dans `Vidéos finies/AAAA-MM-JJ Sujet/`.
 - [x] 26/11/2026 : montage conseil enrichi (panneau haut pour les cartes motion, zooms, musique gravée à départ énergique), skill `video-conseil` en point d'entrée.
-- [ ] Méthode de montage de la visite complète (`video-presentation-complete` ne couvre que le script).
+- [x] Méthode de montage de la visite complète : skill `video-presentation-complete` (validé le 23/11/2026 sur THYRA, enrichi le 27/11/2026 sur ÉRABLE : maison à l'image les trois quarts du temps, sous-titres complets, titres au-dessus de la tête, mur prolongé sans effet miroir).
 - Workflow actuel : l'agent lit la transcription et écrit `input/plan.json` (panneaux ancrés sur des mots) avant le rendu.
 
 ## Key Notes
 
 - [[Process - Texte video immo]]
-- [[Communication Réseaux Sociaux]]
+- [[Communication]]
 - `monteur-immo/monteur_immo.py` (Script de montage vidéo automatisé)

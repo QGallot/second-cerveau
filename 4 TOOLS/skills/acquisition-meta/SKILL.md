@@ -5,6 +5,9 @@ description: Piloter de bout en bout une mission d'acquisition de contacts par p
 
 # Skill : Acquisition Meta
 
+> **Socle d'abord :** charger le socle (skill `communication`, étape 1). La [[Charte éditoriale]] prime sur ce skill en cas de conflit (adresse vous ou tu, hashtags, statut légal, ancrage local, appel à l'action).
+
+
 Validé par Quentin le 29/11/2026. Pas encore éprouvé en conditions réelles : les seuils et délais sont des points de départ à corriger après chaque mission.
 
 ## Input
@@ -30,7 +33,7 @@ Phrases et objections du terrain. Bibliothèque publicitaire Meta (accessible sa
 **Passage :** offres validées.
 
 ### 2. Comptes et conformité
-Page, Instagram, portefeuille business, compte publicitaire, paiement, plafond de dépense. Connecteur `meta-ads` (`https://mcp.facebook.com/ads`), identification par Quentin, test en lecture. Restrictions de la catégorie « Logement » ([aide Meta](https://www.facebook.com/business/help/298000447747885)). Politique de confidentialité. Droit d'usage des marques citées (100% Immo). Partenaire (courtière) : accord écrit. Publicité montrant un bien : mentions du skill `annonce-bien`.
+Page, Instagram, portefeuille business, compte publicitaire, paiement, plafond de dépense. Connecteur `meta-ads` (`https://mcp.facebook.com/ads`), identification par Quentin, test en lecture. Restrictions de la catégorie « Logement » ([aide Meta](https://www.facebook.com/business/help/298000447747885)). Politique de confidentialité. Droit d'usage des marques citées (100% Immo). Partenaire (courtière) : accord écrit. Publicité montrant un bien : mentions du skill `rediger-reseaux` (fiche `bien`).
 **Passage :** compte lisible, restrictions connues, textes validés.
 
 ### 3. Parcours du contact

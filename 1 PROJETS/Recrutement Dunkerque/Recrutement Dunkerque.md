@@ -22,7 +22,7 @@ Recruter de 1 à 3 nouveaux collaborateurs pour structurer et développer l'équ
 - [x] Rédiger l'offre de recrutement (Version officielle LinkedIn prête)
 - [x] Publier l'offre de recrutement sur LinkedIn (Offre publiée avec questions de filtrage, message de refus et visuels)
 - [x] Déterminer le processus de sélection (Entretiens, crash test, questions de filtrage configurées)
-- [x] Développer le simulateur interactif de comparaison financière & Mini-CRM candidat (`Simulateur_Recrutement_Quentin_Gallot.html`)
+- [x] Développer le simulateur interactif de comparaison financière & Mini-CRM candidat (`4 TOOLS/Outils/Simulateur Recrutement.html`)
 - [ ] Publier et épingler le post de recrutement permanent (LinkedIn, Facebook, Instagram)
 - [ ] Diffuser l'offre sur les canaux gratuits (Indeed, France Travail, Leboncoin, Groupes Facebook)
 - [/] Sourcer et mener les premiers entretiens (Lancement de la chasse d'élite via InMails & premier lead Paul d'Instagram)
@@ -34,10 +34,12 @@ Recruter de 1 à 3 nouveaux collaborateurs pour structurer et développer l'équ
 - [[Processus de recrutement]]
 - [[Offre de recrutement]]
 - [[Grille_Packs_et_Remuneration_QGI]]
-- `Simulateur_Recrutement_Quentin_Gallot.html` (Simulateur interactif & Mini-CRM Vivier Candidats)
+- `4 TOOLS/Outils/Simulateur Recrutement.html` (Simulateur interactif & Mini-CRM Vivier Candidats)
 - [[Stratégie de promotion]]
 - [[Canaux de diffusion gratuits]]
-- [[Fiche Candidat - Thomas Jamrozsik]]
-- [[Fiche Candidat - Stephanie Rommelaere]]
-- [[Fiche Candidat - Marion PerformImmo]]
+- [[Fiche Candidat - Thomas J (Tourcoing)]]
+- [[Fiche Candidat - Stephanie R (Cappelle-la-Grande)]]
+- [[Fiche Candidat - Marion P (Est)]]
 - [[Fiche Candidat - Tiphanie et Jean-Michel (Bouchain)]]
+- [[Fiche Candidat - Noémie L (Halluin)]]
+- [[Fiche Candidat - Michael G (Metz)]]

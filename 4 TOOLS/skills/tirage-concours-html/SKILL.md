@@ -5,6 +5,9 @@ description: Créer un support HTML interactif et autonome pour la réalisation 
 
 # tirage-concours-html
 
+> **Socle d'abord :** charger le socle (skill `communication`, étape 1). La [[Charte éditoriale]] prime sur ce skill en cas de conflit (adresse vous ou tu, hashtags, statut légal, ancrage local, appel à l'action).
+
+
 Ce skill permet de concevoir des applications web autonomes et réactives en HTML/CSS/JS destinées à être affichées ou partagées sur écran lors d'un Live de tirage au sort de jeu concours.
 
 ## Inputs

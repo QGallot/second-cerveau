@@ -3,7 +3,7 @@
 **Fréquence :** À la demande (lors d'études stratégiques de division, de valorisation ou d'arbitrage patrimonial).
 **Déclencheur :** Préparation d'un rendez-vous client à fort enjeu (ex : Maxence PIERRE).
 **Temps estimé :** 1h à 2h (ou quelques minutes par l'IA via le skill associé).
-**Casquettes / projets :** [[Communication Réseaux Sociaux]], [[Refonte Site Web]]
+**Casquettes / projets :** [[Communication]], [[Refonte Site Web]]
 **Skill lié :** [[SKILL - presentation-client-html]]
 
 ---

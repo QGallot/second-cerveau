@@ -5,6 +5,9 @@ description: Rédiger des scripts vidéo ultra-rythmés pour tes formats courts 
 
 # Skill : Script vidéo
 
+> **Socle d'abord :** charger le socle (skill `communication`, étape 1). La [[Charte éditoriale]] prime sur ce skill en cas de conflit (adresse vous ou tu, hashtags, statut légal, ancrage local, appel à l'action).
+
+
 Crée des scripts de vidéos verticales ultra-rythmées (conseils, humour, pédagogie) conçus pour maximiser le temps de rétention, le taux de rewatch, et générer de l'interaction.
 
 ## Input
@@ -47,7 +50,7 @@ L'agent produit **3 éléments clés** :
 
 | Visuel & Montage (Ce qu'on voit) | Audio & Voix Off (Ce qu'on dit) |
 | :--- | :--- |
-| *[0-3s - ZOOM RAPIDE - Écrit en gros : NE FAITES JAMAIS ÇA]* | "Si tu visites une maison seul, ne pose..." |
+| *[0-3s - ZOOM RAPIDE - Écrit en gros : NE FAITES JAMAIS ÇA]* | "Si vous visitez une maison seul, ne posez..." |
 | *[3-10s - Plan de coupe serré sur une fissure]* | "...jamais cette question au propriétaire..." |
 
 *(Continuer la structure colonne par colonne)*
@@ -57,7 +60,7 @@ L'agent produit **3 éléments clés** :
 ## Références
 - [[4 TOOLS/PostIA_Connaissances]] : Base de connaissances sur le storytelling de terrain.
 - [[6 GARDEN/Notes/MOC - Copywriting et Storytelling]] : Tour de contrôle du copywriting.
-- [[Communication Réseaux Sociaux]] : Casquette associée.
+- [[Communication]] : Casquette associée.
 
 ## Règles
 - **Zéro blabla IA** : Pas de commentaires hors du script et de ses livrables.

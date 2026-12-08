@@ -15,6 +15,9 @@ Objectif : changer d'assistant IA sans rien perdre.
 - Les secrets : `~/.secrets/` (jamais dans le vault)
 - La liste `.mots-prives` du verrou
 
+## Synchro automatique (Mac)
+Script `bin/synchro-cerveau.py`, lancé chaque jour par `~/Library/LaunchAgents/immo.gerard.synchro-cerveau.plist` via `~/Applications/Synchro Cerveau.app`. Sur un nouveau Mac : recréer ces deux éléments, puis lancer `bin/connecter-github.command`. Indépendant de tout assistant IA.
+
 ## Connecteurs à rebrancher
 - Configurés sur le Mac : Firecrawl, Google Workspace, LeedFlow, La Loupe Immo, Meta Ads (et GitHub côté OpenCode)
 - Liés au compte Claude : Gmail, Agenda, Drive, Docs, Sheets, Slides, Canva

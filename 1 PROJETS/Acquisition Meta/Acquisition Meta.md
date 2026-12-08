@@ -27,10 +27,16 @@ Générer des contacts vendeurs et acheteurs avec des vidéos diffusées en publ
 | Campagnes | Prépare, analyse | Paie et active |
 | Rappels et rendez-vous | Suit les chiffres | Appelle |
 
+## Avancement (02/12/2026)
+
+- Étape 0 (cadrage) close : 200 € par mois, janvier à mars 2027, 28 communes, La Loupe Immo.
+- Étape 1 (offres) en cours : angles triés, vidéos de départ « vendre avant d'avoir trouvé » et « peu de visites, aucun retour ». Veille publicitaire faite le 02/12 (dans [[Offres Acquisition Meta]]). Offres validées le 02/12 : vidéo courte offerte (projet), estimation spéciale avec plan d'action oral (bloqué). Fiches d'offres rédigées, nom de l'offre « bloqué » à choisir au script. Prochaine action : étape 2, comptes et conformité.
+- Connecteur Meta ajouté, autorisation par Quentin à faire.
+
 ## À trancher
 
 - [ ] Statut de Quentin pour le financement (AGEFICE ou OPCO)
-- [x] Budget : 200 € par mois (29/11), plafond du test à valider
+- [x] Budget : 200 € par mois (29/11), test de 3 mois
 - [x] Lancement : rentrée de janvier 2027
 
 ## Notes
@@ -40,4 +46,4 @@ Générer des contacts vendeurs et acheteurs avec des vidéos diffusées en publ
 - [[Offres Acquisition Meta]]
 - [[Plan de test Meta 30 jours]]
 - [[Message à Iconik - Questions]]
-- [[Communication Réseaux Sociaux]]
+- [[Communication]]

@@ -44,4 +44,4 @@ Jordan entretient un rapport intime, pudique et profondément paradoxal avec l'i
 
 ## Liens internes
 - [[Moi]]
-- [[Communication Réseaux Sociaux]]
+- [[Communication]]

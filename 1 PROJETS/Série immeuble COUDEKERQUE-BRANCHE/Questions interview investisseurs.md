@@ -1,6 +1,6 @@
 # Série immeuble COUDEKERQUE-BRANCHE : questions pour les investisseurs
 
-Idées liées : Google Sheet « Idées de contenu », lignes préfixées « Série immeuble · ». Projet : [[Série immeuble COUDEKERQUE-BRANCHE]]. Les réponses servent de base aux scripts, jamais d'invention de ma part : tout fait ou chiffre vient d'eux.
+Idées liées : Calendrier Communication, publications préfixées « Série immeuble · » (`serie01` à `serie18`). Projet : [[Série immeuble COUDEKERQUE-BRANCHE]]. Les réponses servent de base aux scripts, jamais d'invention de ma part : tout fait ou chiffre vient d'eux.
 
 ## À récupérer avant de tourner
 

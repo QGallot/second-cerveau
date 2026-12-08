@@ -23,7 +23,7 @@ Ce projet vise à planifier, structurer et piloter la refonte et l'optimisation 
 ## Documents liés
 
 - [[Process - Texte video immo]]
-- [[Communication Réseaux Sociaux]]
+- [[Communication]]
 - `1 PROJETS/Refonte Site Web/Brief Refonte APIMO.md` *(Master Brief complet consolidé)*
 
 ## Retour APIMO (18/11/2026)
@@ -34,3 +34,11 @@ Brief envoyé, réponse de Guillaume FONT (APIMO) :
 - **JSON-LD (partie 5) :** posé sur l'accueil. Point à corriger : les liens `sameAs` (Instagram, LinkedIn, YouTube) ne correspondent pas aux vrais comptes du site, et le téléphone est celui de la page équipe (07 48 80 82 35). Adresse, coordonnées GPS et `priceRange` à valider.
 - **Reste du brief (charte, blocs accueil, nouvelles pages, piliers territoires) :** hors abonnement, **devis** à venir d'un expert APIMO. À attendre puis arbitrer.
 - **Encore en place sur le site :** titre `About us` sur `/notre-equipe`, Lydie notée « Gérant », titre générique sur `/estimation`, texte `[votre email de contact]` sur `/recrutement`.
+
+## DNS et messagerie (diagnostic du 03/12/2026)
+
+Depuis la reprise du domaine par APIMO, certains destinataires reçoivent mal les mails. Diagnostic : la configuration mail est saine (MX Google, SPF valide incluant APIMO et Whise, DKIM Google publié, DMARC `p=none`, aucune liste noire). Les mails sont acceptés puis classés en indésirables chez les destinataires aux filtres stricts (ex. hébergement OVH).
+
+- APIMO a ajouté un enregistrement générique `*` : tout sous-domaine (`mail.`, `smtp.`) pointe vers son serveur web. À garder en tête pour tout paramétrage de messagerie
+- Les mails envoyés depuis APIMO ou Whise ne portent pas de signature DKIM au nom du domaine
+- À faire : vérifier que le DKIM est « actif » dans Google Admin, puis passer le DMARC en `p=quarantine`

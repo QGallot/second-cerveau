@@ -104,6 +104,8 @@ Lequel ?
 - Si le process implique du jugement reproductible par l'IA via tes exemples : **skill**
 - Si c'est purement humain (présence physique, conversation 1-1, jugement non-textuel) : **fiche seule**
 
+**Skill de communication** (post, texte, script, vidéo, visuel, document ou message client, prospection, recrutement) : le skill commence par « Charger le socle : skill `communication`, étape 1 » et ne recopie **aucune** règle du socle (adresse, hashtags, appel à l'action, mentions légales, voix, Nectar). Il ne contient que la recette du format. Une règle générale donnée pendant la capture va dans le fichier du socle concerné. Ajouter ensuite le skill à la table de `communication` et à [[Vue d'ensemble Communication]].
+
 ### Étape 6 : Validation du nom skill
 
 Valide le nom contre la regex OpenCode + Claude Code : `^[a-z0-9]+(-[a-z0-9]+)*$`, 1-64 caractères, pas de `--` consécutifs, pas de `-` au début ou à la fin.

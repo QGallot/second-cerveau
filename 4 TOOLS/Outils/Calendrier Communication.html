@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#fdfcfd;--bleu:#1a5873;--jaune:#fdb92e;--rose:#ff68c4;--gris:#6b7c86;--ligne:#e4e9ec;--carte:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--fond);color:#1d2a31;font-size:15px}
+header{background:var(--bleu);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+h1{font-family:Shrikhand,cursive;font-weight:400;margin:0;font-size:24px;letter-spacing:.3px}
+h1 span{color:var(--jaune)}
+#sync{font-size:12px;opacity:.85}#sync.warn{color:var(--jaune);opacity:1}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{border:0;border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+nav button.on{background:var(--jaune);color:var(--bleu)}
+.btn{background:var(--bleu);color:#fff}.btn.alt{background:#eef3f5;color:var(--bleu)}.btn.rose{background:var(--rose)}.btn.petit{padding:5px 10px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;padding:16px;max-width:1560px;margin:0 auto}
+main{min-width:0}
+#ro{display:none;background:#fff4dc;border:1px solid var(--jaune);padding:10px;border-radius:10px;margin-bottom:12px}
+.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.barre .titre{font-weight:700;color:var(--bleu);font-size:18px;margin-right:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:26px;color:var(--bleu)}.kpi small{color:var(--gris)}
+.kpi.alerte b{color:var(--rose)}
+.semaine{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.semaine .tete{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f3f7f9;font-weight:600;color:var(--bleu);gap:8px;flex-wrap:wrap}
+.trou{background:var(--rose);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+.ok{background:#d9f2e3;color:#1e6b43;border-radius:999px;padding:3px 10px;font-size:12px}
+.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.jour{border-left:1px solid var(--ligne);min-height:110px;padding:6px;position:relative;transition:background .15s}
+.jour:first-child{border-left:0}
+.jour .num{font-size:12px;color:var(--gris);display:flex;justify-content:space-between}
+.jour.auj{background:#fffaf0}.jour.auj .num{color:var(--bleu);font-weight:700}
+.jour.mer{background:#f6fbfd}
+.jour .tag{font-size:10px;color:var(--bleu);font-weight:600}
+.jour .plus{border:0;background:none;color:var(--gris);cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+.jour.passe{opacity:.55}
+.survol{background:#fff1c9 !important;outline:2px dashed var(--jaune);outline-offset:-3px;opacity:1 !important}
+.pub{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c,#999);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:8px;padding:6px 7px;margin-top:6px;cursor:grab;font:500 12.5px Inter,sans-serif;color:#1d2a31;position:relative}
+.pub:active{cursor:grabbing}
+.pub.drag{opacity:.35}
+.pub .f{font-size:10.5px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.3px;display:flex;justify-content:space-between;gap:4px}
+.pub .s{font-size:10.5px;color:var(--gris);margin-top:2px}
+.pub.publie{opacity:.6}
+.pub .bulle{background:var(--rose);color:#fff;border-radius:999px;padding:0 6px;font-size:10px;margin-left:3px}
+.mois{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--carte);border:1px solid var(--ligne);border-radius:16px;overflow:hidden}
+.mois .jn{background:#f3f7f9;text-align:center;font-size:12px;font-weight:600;color:var(--bleu);padding:6px}
+.mois .jour{border-top:1px solid var(--ligne);min-height:100px}
+.mois .hors{background:#fafafa}
+.liste{display:grid;gap:10px}
+.ligne{background:var(--carte);border:1px solid var(--ligne);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.ligne h3{margin:0 0 3px;font-size:15px}.ligne p{margin:0;color:var(--gris);font-size:13px}
+.pastille{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#eef3f5;color:var(--bleu)}
+.legende{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:-4px 0 14px;color:var(--gris)}
+.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.vide{color:var(--gris);padding:20px;text-align:center}
+/* zone d'attente */
+#attente{position:sticky;top:76px;align-self:start;background:var(--carte);border:2px dashed #c9d6dc;border-radius:16px;padding:10px;min-height:160px;max-height:calc(100vh - 100px);overflow:auto;transition:background .15s}
+#attente h2{margin:0 0 2px;font-size:15px;color:var(--bleu)}
+#attente p.aide{margin:0 0 6px;font-size:11.5px;color:var(--gris)}
+#attente .pub .avant{font-size:10px;color:var(--gris)}
+/* fiche */
+dialog{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#fiche{max-width:980px;max-height:calc(100vh - 30px)}
+dialog form{padding:18px;display:grid;gap:10px}
+dialog h2{margin:0;color:var(--bleu);font-size:19px}
+.fhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid var(--ligne);position:sticky;top:0;background:#fff;z-index:2}
+.fhead .meta{font-size:12.5px;color:var(--gris);margin-top:4px}
+.fcorps{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;padding:16px 18px}
+.medias{display:grid;gap:10px;align-content:start}
+.medias video,.medias img{width:100%;border-radius:12px;background:#000;display:block}
+.medias .etiq{font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.4px}
+.slides{display:grid;gap:8px}
+.slides img{background:#eee}
+.textes{display:grid;gap:12px;align-content:start}
+.tx{border:1px solid var(--ligne);border-radius:12px;overflow:hidden}
+.tx .th{display:flex;justify-content:space-between;align-items:center;background:#f3f7f9;padding:6px 10px;font-weight:700;color:var(--bleu);font-size:13px;gap:6px}
+.tx .th small{font-weight:500;color:var(--gris)}
+.tx pre{margin:0;padding:10px;white-space:pre-wrap;font:14px/1.45 Inter,sans-serif}
+.tx .modif{background:#fff7e0;color:#8a5a00;border-radius:999px;padding:1px 8px;font-size:11px}
+.avalider{background:#fff4dc;border:1px solid var(--jaune);border-radius:12px;padding:8px 12px;font-size:13px}
+.avalider ul{margin:4px 0 0;padding-left:18px}
+.coms{border-top:1px solid var(--ligne);padding:14px 18px 18px;display:grid;gap:10px}
+.coms h3{margin:0;color:var(--bleu);font-size:16px}
+.com{border:1px solid var(--ligne);border-radius:12px;padding:8px 10px;font-size:14px}
+.com .cm{font-size:11.5px;color:var(--gris);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.com .rep{margin-top:6px;background:#eef6f9;border-radius:8px;padding:6px 8px;font-size:13px}
+.etat{border-radius:999px;padding:1px 8px;font-weight:700;font-size:11px}
+.etat.nouveau{background:#ffe1f2;color:#a0216b}.etat.encours{background:#fff1c9;color:#8a5a00}.etat.traite{background:#d9f2e3;color:#1e6b43}
+.nouvcom{display:grid;gap:8px;background:#f8fafb;border-radius:12px;padding:10px}
+.propo{border:2px solid var(--jaune);border-radius:12px;overflow:hidden}
+.propo .th{background:#fff4dc;padding:6px 10px;font-weight:700;color:#8a5a00;font-size:13px}
+.propo pre{margin:0;padding:10px;white-space:pre-wrap;font:14px/1.45 Inter,sans-serif}
+.propo .actions{padding:0 10px 10px}
+label{font-size:12px;font-weight:600;color:var(--gris);display:grid;gap:4px}
+input,select,textarea{font:15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--ligne);border-radius:10px;width:100%;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.reseaux{display:flex;flex-wrap:wrap;gap:6px}
+.reseaux label{display:flex;flex-direction:row;align-items:center;gap:4px;font-weight:500;color:#1d2a31;background:#f3f7f9;padding:5px 9px;border-radius:999px}
+.reseaux input{width:auto}
+.err{color:#b3261e;font-size:13px;min-height:1em;margin:0}
+.info{font-size:12.5px;color:var(--gris);margin:0}
+@media (max-width:1000px){
+ .page{grid-template-columns:1fr}
+ #attente{position:static;max-height:none;min-height:0;order:-1}
+ .fcorps{grid-template-columns:1fr}
+ .medias{max-width:340px;margin:0 auto;width:100%}
+}
+@media (max-width:760px){
+ .jours,.mois{grid-template-columns:1fr}
+ .mois .jn{display:none}.mois .hors{display:none}
+ .jour{border-left:0;border-top:1px solid var(--ligne);min-height:0}
+ .jour.vidj{display:none}
+ .deux{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:999;background:#f2c14e;color:#0b3c49;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center">Ce calendrier a déménagé dans le Hub QGI (module Communication) depuis le 05/12/2026. Ne plus rien saisir ici : <a href="https://claude.ai/artifact/EMVEJkfknCFdQ4sEuC6SEt" target="_blank" rel="noopener" style="color:#0b3c49">ouvrir le Hub QGI</a></div>
+<header>
+ <div><h1>Calendrier <span>Communication</span></h1><div id="sync">Connexion…</div></div>
+ <nav id="tabs"></nav>
+</header>
+<div class="page">
+ <main>
+  <div id="ro"></div>
+  <div id="app"><p class="vide">Chargement…</p></div>
+ </main>
+ <aside id="attente" data-drop="attente"></aside>
+</div>
+
+<!-- Fiche d'un contenu -->
+<dialog id="fiche"><div id="ficheIn"></div></dialog>
+
+<!-- Formulaire -->
+<dialog id="dlg"><form id="frm" method="dialog">
+ <h2 id="dlgT">Publication</h2>
+ <label>Sujet<input name="titre" required maxlength="160"></label>
+ <div class="deux">
+  <label>Date de publication<input name="date" type="date"></label>
+  <label>Format<select name="format"></select></label>
+ </div>
+ <div class="deux">
+  <label>Statut<select name="statut"></select></label>
+  <label>Catégorie<select name="categorie"></select></label>
+ </div>
+ <div class="deux">
+  <label>Priorité<select name="priorite"><option value="">Normale</option><option>Haute</option><option>Basse</option></select></label>
+  <label>Origine<select name="origine"><option>Planifié</option><option>Instinct terrain</option><option>Actualité</option><option>Série</option><option>Recyclage</option></select></label>
+ </div>
+ <label>Réseaux<div class="reseaux" id="res"></div></label>
+ <label>Livrables à produire par GÉRARD<div class="reseaux" id="liv"></div></label>
+ <label>GÉRARD doit<select name="gerard"><option value="">Rien pour l'instant</option><option>À traiter</option><option>Fait</option></select></label>
+ <label>Description<textarea name="description" maxlength="1500"></textarea></label>
+ <label>Notes<textarea name="notes" maxlength="1500"></textarea></label>
+ <div class="deux">
+  <label>Lien publié<input name="lien" type="url" placeholder="https://"></label>
+  <label>Vues<input name="vues" type="number" min="0"></label>
+ </div>
+ <p class="err" id="err"></p>
+ <div class="actions">
+  <button type="button" class="btn alt" id="del" style="margin-right:auto">Supprimer</button>
+  <button type="button" class="btn alt" id="ann">Annuler</button>
+  <button type="submit" class="btn">Enregistrer</button>
+ </div>
+</form></dialog>
+
+<script>
+const FORMATS={"Vidéo":"#1a5873","Carrousel":"#e09a00","Post photo":"#2e9d6a","Story":"#8a5cd1","Article de blog":"#d9480f","Publicité":"#ff68c4","Print / courrier":"#6b7c86"};
+const STATUTS=["Idée","Script prêt","À tourner","Tourné","Monté","Prêt","Publié","Abandonné"];
+const CATEGORIES=["Conseil","Présentation de bien","Humour","Avis tranché","Actualité","Analyse d'article","Anecdote","Recrutement","Coulisses 100% Immo","Autre"];
+const LIVRABLES=["Script","Description réseaux","Carrousel","Miniature"];
+const RESEAUX=["Instagram","TikTok","YouTube","Facebook","LinkedIn","Blog","Google Business"];
+const TABS=[["semaines","4 semaines"],["mois","Mois"],["tourner","À tourner"],["idees","Banque d'idées"]];
+const ETATS={nouveau:"Nouveau",encours:"GÉRARD s'en occupe",traite:"Traité"};
+const S={publications:{},reglages:{},medias:{},commentaires:{}};
+let BASE={},baseId=null;
+let db=null,sample=null,tab="semaines",moisRef=new Date(),editId=null,ficheId=null,ready=false,canWrite=true;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c,12)};
+const lundi=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const JOURS=["lun.","mar.","mer.","jeu.","ven.","sam.","dim."];
+const fmtD=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+const fmtH=s=>{try{return new Date(s).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const cible=()=>+(S.reglages.principal&&S.reglages.principal.cible)||0;
+const pubs=()=>Object.entries(S.publications).map(([id,p])=>Object.assign({id},p)).filter(p=>p.statut!=="Abandonné");
+const enAttente=()=>pubs().filter(p=>p.attente);
+const duJour=k=>pubs().filter(p=>p.date===k&&!p.attente).sort((a,b)=>(a.titre||"").localeCompare(b.titre||""));
+const coul=f=>FORMATS[f]||"#999";
+const blob=id=>id?"/_blob/"+encodeURIComponent(id):"";
+const media=id=>S.medias[id]||BASE[id]||null;
+const comsDe=id=>Object.entries(S.commentaires).map(([k,c])=>Object.assign({cid:k},c)).filter(c=>c.pub===id).sort((a,b)=>(a.cree||"")<(b.cree||"")?-1:1);
+const nbNouveaux=id=>comsDe(id).filter(c=>c.statut!=="traite").length;
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- Écriture (file d'attente par document) ---------- */
+const busy={},wait={};
+function send(path,op,data){
+ if(!db){fail("Pas de connexion : rien n'est enregistré.");return}
+ wait[path]={op,data};pump(path);
+}
+function pump(p){
+ if(busy[p]||!wait[p])return;const job=busy[p]=wait[p];delete wait[p];
+ const ref=db.doc(p);const pr=job.op==="del"?ref.delete():ref.set(job.data);
+ pr.catch(()=>fail("La dernière saisie n'a pas été enregistrée. Vérifie la connexion et tes droits.")).finally(()=>{delete busy[p];pump(p)});
+}
+const savePub=(id,d)=>{S.publications[id]=d;send("publications/"+id,"set",d)};
+function saveCible(v){if(!db)return;S.reglages.principal=Object.assign({},S.reglages.principal,{cible:v});send("reglages/principal","set",S.reglages.principal);render()}
+function fail(m){const s=$("#sync");s.textContent=m;s.classList.add("warn")}
+
+/* ---------- Déplacement (glisser-déposer et boutons) ---------- */
+function deplacer(id,cibleDrop){
+ const p=S.publications[id];if(!p||!canWrite)return;
+ const d=Object.assign({},p,{maj:new Date().toISOString()});
+ if(cibleDrop==="attente"){if(p.attente)return;d.attente=true;d.date_avant=p.date||"";d.date=""}
+ else{if(!p.attente&&p.date===cibleDrop)return;d.attente=false;d.date=cibleDrop;delete d.date_avant}
+ savePub(id,d);render();if(ficheId===id)renderFiche();
+}
+let dragId=null;
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".pub[data-id]");if(!c||!canWrite)return;dragId=c.dataset.id;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(_){}c.classList.add("drag")});
+document.addEventListener("dragend",e=>{dragId=null;document.querySelectorAll(".drag,.survol").forEach(x=>x.classList.remove("drag","survol"))});
+const zone=e=>e.target.closest&&e.target.closest("[data-day],[data-drop]");
+document.addEventListener("dragover",e=>{const z=zone(e);if(!z||!dragId)return;e.preventDefault();e.dataTransfer.dropEffect="move";document.querySelectorAll(".survol").forEach(x=>x!==z&&x.classList.remove("survol"));z.classList.add("survol")});
+document.addEventListener("dragleave",e=>{const z=zone(e);if(z&&!z.contains(e.relatedTarget))z.classList.remove("survol")});
+document.addEventListener("drop",e=>{const z=zone(e);if(!z||!dragId)return;e.preventDefault();z.classList.remove("survol");deplacer(dragId,z.dataset.day||"attente");dragId=null});
+
+/* ---------- Rendu ---------- */
+function carte(p,avant){
+ const n=nbNouveaux(p.id);
+ return `<button class="pub ${p.statut==="Publié"?"publie":""}" draggable="${canWrite}" style="--c:${coul(p.format)}" data-id="${esc(p.id)}">
+ <span class="f"><span>${esc(p.format||"?")}</span><span>${p.priorite==="Haute"?"🔥":""}${p.gerard==="À traiter"?"🤖":""}${p.origine==="Instinct terrain"?"⚡":""}${media(p.id)?"🎞️":""}${n?`<span class="bulle">💬 ${n}</span>`:""}</span></span>${esc(p.titre)}<div class="s">${esc(p.statut||"Idée")}${p.vues?" · "+esc(p.vues)+" vues":""}</div>${avant&&p.date_avant?`<div class="avant">était prévu le ${fmtD(parse(p.date_avant))}</div>`:""}</button>`;
+}
+function jourCase(d,cls=""){
+ const k=iso(d),auj=k===iso(new Date()),mer=d.getDay()===3,passe=k<iso(new Date());
+ const l=duJour(k);
+ return `<div class="jour ${cls} ${auj?"auj":""} ${mer?"mer":""} ${passe&&!auj?"passe":""} ${l.length?"":"vidj"}" data-day="${k}"><div class="num"><span>${JOURS[(d.getDay()+6)%7]} ${d.getDate()}${mer?' <span class="tag">· tournage</span>':""}</span>${canWrite?`<button class="plus" data-new="${k}" title="Ajouter">+</button>`:""}</div>${l.map(p=>carte(p)).join("")}</div>`;
+}
+function legende(){return `<div class="legende">${Object.entries(FORMATS).map(([f,c])=>`<span><i style="background:${c}"></i>${f}</span>`).join("")}<span>⚡ instinct</span><span>🔥 priorité</span><span>🤖 GÉRARD doit produire</span><span>🎞️ aperçu disponible</span><span>💬 commentaire en cours</span></div>`}
+function kpis(){
+ const l=lundi(new Date()),fin=iso(add(l,27)),deb=iso(l);
+ const vis=pubs().filter(p=>p.date&&!p.attente&&p.date>=deb&&p.date<=fin);
+ const trous=[0,1,2,3].filter(i=>nbSem(add(l,7*i))<Math.max(1,cible())).length;
+ const aTourner=pubs().filter(p=>p.format==="Vidéo"&&["Idée","Script prêt","À tourner"].includes(p.statut||"Idée")&&p.date&&p.date>=deb).length;
+ const coms=Object.values(S.commentaires).filter(c=>c.statut!=="traite").length;
+ return `<div class="kpis"><div class="kpi"><b>${vis.length}</b><small>publications prévues sur 4 semaines</small></div>
+ <div class="kpi ${trous?"alerte":""}"><b>${trous}</b><small>semaine${trous>1?"s":""} avec un trou${cible()?" (cible "+cible()+"/sem.)":""}</small></div>
+ <div class="kpi"><b>${aTourner}</b><small>vidéos datées encore à tourner</small></div>
+ <div class="kpi ${coms?"alerte":""}"><b>${coms}</b><small>commentaire${coms>1?"s":""} en attente de GÉRARD</small></div></div>`;
+}
+function nbSem(l){const a=iso(l),b=iso(add(l,6));return pubs().filter(p=>p.date&&!p.attente&&p.date>=a&&p.date<=b).length}
+function vueSemaines(){
+ const l0=lundi(new Date());let h="";
+ for(let i=0;i<4;i++){
+  const l=add(l0,7*i),n=nbSem(l),c=Math.max(1,cible());
+  const etat=n<c?`<span class="trou">Trou : ${c-n} à trouver</span>`:`<span class="ok">${n} prévue${n>1?"s":""}</span>`;
+  h+=`<section class="semaine"><div class="tete"><span>${i===0?"Cette semaine":i===1?"Semaine prochaine":"Semaine du "+fmtD(l)} · ${fmtD(l)} → ${fmtD(add(l,6))}</span>${etat}</div><div class="jours">${[0,1,2,3,4,5,6].map(j=>jourCase(add(l,j))).join("")}</div></section>`;
+ }
+ return h;
+}
+function vueMois(){
+ const y=moisRef.getFullYear(),m=moisRef.getMonth(),prem=new Date(y,m,1,12),deb=lundi(prem);
+ let h=`<div class="barre"><span class="titre">${prem.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</span><button class="btn alt" data-mois="-1">◀</button><button class="btn alt" data-mois="0">Aujourd'hui</button><button class="btn alt" data-mois="1">▶</button></div><div class="mois">`;
+ h+=JOURS.map(j=>`<div class="jn">${j}</div>`).join("");
+ for(let i=0;i<42;i++){const d=add(deb,i);if(i>=35&&d.getMonth()!==m)break;h+=jourCase(d,d.getMonth()!==m?"hors":"")}
+ return h+"</div>";
+}
+function ligne(p){
+ return `<div class="ligne" style="--c:${coul(p.format)}" data-id="${esc(p.id)}"><div><h3>${esc(p.titre)}</h3><p>${esc(p.description||"")}</p>${p.notes?`<p><i>${esc(p.notes)}</i></p>`:""}</div><div style="display:grid;gap:4px;justify-items:end"><span class="pastille">${esc(p.format||"?")}</span><span class="pastille">${p.attente?"en attente":p.date?fmtD(parse(p.date)):"sans date"}</span><span class="pastille">${esc(p.statut||"Idée")}</span>${p.categorie?`<span class="pastille">${esc(p.categorie)}</span>`:""}</div></div>`;
+}
+function vueTourner(){
+ const auj=iso(new Date());
+ const l=pubs().filter(p=>p.format==="Vidéo"&&["Idée","Script prêt","À tourner"].includes(p.statut||"Idée")&&(!p.date||p.date>=auj)).sort((a,b)=>(a.date||"9")<(b.date||"9")?-1:1);
+ let mer=new Date();while(mer.getDay()!==3)mer=add(mer,1);
+ return `<div class="barre"><span class="titre">À tourner · prochain mercredi matin : ${fmtD(mer)}</span></div><p style="color:var(--gris);margin-top:-6px">Vidéos pas encore tournées, de la plus urgente à la moins urgente. Passe une vidéo en « Tourné » dès qu'elle est dans la boîte.</p><div class="liste">${l.map(ligne).join("")||'<p class="vide">Rien à tourner.</p>'}</div>`;
+}
+function vueIdees(){
+ const l=pubs().filter(p=>!p.date&&!p.attente);
+ return `<div class="barre"><span class="titre">Banque d'idées (sans date)</span></div><div class="liste">${l.map(ligne).join("")||'<p class="vide">Aucune idée en attente. Donne-les à GÉRARD ou ajoute-les avec « + Nouvelle ».</p>'}</div>`;
+}
+function renderAttente(){
+ const l=enAttente();
+ $("#attente").innerHTML=`<h2>⏸ En attente (${l.length})</h2><p class="aide">Glisse ici un contenu pour le sortir du calendrier, puis glisse-le sur un autre jour.</p>${l.map(p=>carte(p,true)).join("")||'<p class="vide" style="padding:12px 4px">Vide</p>'}`;
+}
+function render(){
+ if(!ready)return;
+ $("#tabs").innerHTML=TABS.map(([k,t])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${t}</button>`).join("");
+ const bar=`<div class="barre"><span class="titre"></span>${canWrite?`<button class="btn rose" data-new="instinct">⚡ Vidéo instinct</button><button class="btn" data-new="">+ Nouvelle</button>`:""}<label style="flex-direction:row;align-items:center;gap:6px">Cible / semaine <input id="cib" type="number" min="0" max="21" value="${cible()||""}" style="width:64px" ${canWrite?"":"disabled"}></label></div>`;
+ const v=tab==="mois"?vueMois():tab==="tourner"?vueTourner():tab==="idees"?vueIdees():vueSemaines();
+ $("#app").innerHTML=bar+kpis()+legende()+v;
+ renderAttente();
+}
+
+/* ---------- Fiche : aperçu, textes, commentaires ---------- */
+let propo=null,medKey=null; // {cid, idx, texte, statut, ctrl}
+function ouvrirFiche(id){ficheId=id;propo=null;renderFiche();if(!$("#fiche").open)$("#fiche").showModal()}
+function renderFiche(){
+ const id=ficheId,p=S.publications[id];if(!p){$("#fiche").close();return}
+ const m=media(id),coms=comsDe(id);
+ let med="";
+ if(m&&m.video)med+=`<span class="etiq">Vidéo (copie d'aperçu)</span><video src="${blob(m.video)}" controls playsinline preload="metadata"${m.miniature?` poster="${blob(m.miniature)}"`:""}></video>`;
+ if(m&&m.miniature)med+=`<span class="etiq">Miniature</span><img src="${blob(m.miniature)}" alt="Miniature" loading="lazy">`;
+ if(m&&m.slides&&m.slides.length)med+=`<span class="etiq">Slides (${m.slides.length})</span><div class="slides">${m.slides.map((s,i)=>`<img src="${blob(s)}" alt="Slide ${i+1}" loading="lazy">`).join("")}</div>`;
+ if(!med)med=`<p class="info">Pas encore d'aperçu : GÉRARD l'ajoute dès que le contenu est produit.</p>`;
+ let tx="";
+ if(m&&m.textes&&m.textes.length){
+  tx=m.textes.map((t,i)=>{
+   let pr="";
+   if(propo&&propo.idx===i)pr=`<div class="propo"><div class="th">${propo.statut==="ok"?"Proposition de GÉRARD":"GÉRARD réécrit…"}</div><pre>${esc(propo.texte||"…")}</pre>${propo.statut==="ok"?`<div class="actions"><button class="btn alt petit" data-act="refuser">Refuser</button><button class="btn petit" data-act="garder">Garder ce texte</button></div>`:""}</div>`;
+   return `<div class="tx"><div class="th"><span>${esc(t.reseau)} ${t.modifie?`<span class="modif">modifié en ligne ${fmtH(t.modifie)}</span>`:""}</span><button class="btn alt petit" data-copier="${i}">Copier</button></div><pre>${esc(t.texte)}</pre>${pr}</div>`;
+  }).join("");
+  if(m.avalider&&m.avalider.length)tx+=`<div class="avalider"><b>À valider avant publication</b><ul>${m.avalider.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`;
+ }else tx=`<p class="info">${esc(p.description||"")}${p.notes?"<br><i>"+esc(p.notes)+"</i>":""}</p><p class="info">Pas encore de descriptions réseaux dans l'outil.</p>`;
+ const cibles=[["general","Général"]].concat(m&&m.video?[["video","La vidéo"]]:[],m&&m.miniature?[["miniature","La miniature"]]:[],m&&m.slides?[["slides","Les slides"]]:[],(m&&m.textes||[]).map((t,i)=>["t"+i,"Texte "+t.reseau]));
+ const lc=coms.map(c=>`<div class="com"><div class="cm"><span class="etat ${c.statut==="traite"?"traite":c.statut==="encours"?"encours":"nouveau"}">${ETATS[c.statut]||"Nouveau"}</span><span>${esc(c.cibleNom||"Général")}</span><span>${fmtH(c.cree)}</span></div><div>${esc(c.texte)}</div>${c.reponse?`<div class="rep"><b>GÉRARD :</b> ${esc(c.reponse)}</div>`:""}</div>`).join("");
+ const head=`<div><h2>${esc(p.titre)}</h2><div class="meta">${esc(p.format||"")} · ${p.attente?"en attente":p.date?parse(p.date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"sans date"} · ${esc(p.statut||"Idée")}${m&&m.source?" · "+esc(m.source):""}</div></div>
+ <div class="actions">${canWrite?`${p.attente?"":`<button class="btn alt petit" data-act="attente">⏸ Mettre en attente</button>`}<label style="flex-direction:row;align-items:center;gap:6px;font-size:12px">Placer le <input type="date" id="fdate" value="${esc(p.date||"")}" style="width:150px;padding:5px 8px;font-size:13px"></label><button class="btn alt petit" data-act="infos">Modifier les infos</button>`:""}<button class="btn petit" data-act="fermer">Fermer</button></div>`;
+ const form=canWrite?`<div class="nouvcom"><label>Sur quoi porte ton commentaire ?<select id="ccible">${cibles.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join("")}</select></label>
+ <label>Ton commentaire<textarea id="ctexte" maxlength="1500" placeholder="Ex. : plus court, enlève l'emoji, accroche plus directe…"></textarea></label>
+ <p class="info" id="caide"></p><p class="err" id="cerr"></p>
+ <div class="actions"><button class="btn" data-act="commenter">Envoyer à GÉRARD</button></div></div>`:"";
+ if(!$("#fHead")||$("#ficheIn").dataset.id!==id){
+  $("#ficheIn").dataset.id=id;medKey=null;
+  $("#ficheIn").innerHTML=`<div class="fhead" id="fHead"></div><div class="fcorps"><div class="medias" id="fMed"></div><div class="textes" id="fTx"></div></div><div class="coms"><h3>💬 Commentaires pour GÉRARD</h3><div id="fComs" style="display:grid;gap:10px"></div><div id="fForm"></div></div>`;
+ }
+ const k=JSON.stringify(m?[m.video,m.miniature,m.slides]:null);
+ if(k!==medKey){medKey=k;$("#fMed").innerHTML=med}
+ $("#fHead").innerHTML=head;$("#fTx").innerHTML=tx;
+ $("#fComs").innerHTML=lc||'<p class="info">Aucun commentaire pour l\'instant.</p>';
+ const ck=JSON.stringify(cibles)+canWrite;
+ if($("#fForm").dataset.k!==ck){const v=$("#ctexte")?$("#ctexte").value:"",c=$("#ccible")?$("#ccible").value:"";$("#fForm").dataset.k=ck;$("#fForm").innerHTML=form;if($("#ctexte"))$("#ctexte").value=v;if(c&&$("#ccible")&&[...$("#ccible").options].some(o=>o.value===c))$("#ccible").value=c}
+ majAide();
+}
+function majAide(){
+ const s=$("#ccible");if(!s)return;
+ $("#caide").textContent=s.value.startsWith("t")?(sample?"Sur un texte, GÉRARD propose une réécriture tout de suite, ici même. Tu la gardes ou tu la refuses.":"La réécriture immédiate n'est pas disponible sur cet écran : GÉRARD traitera le commentaire dans l'heure."):"GÉRARD le traite dans l'heure, de 8 h à 20 h, quand le Mac est allumé, et te répond ici.";
+}
+document.addEventListener("change",e=>{if(e.target.id==="ccible")majAide();if(e.target.id==="fdate"&&e.target.value)deplacer(ficheId,e.target.value);if(e.target.id==="cib")saveCible(Math.max(0,Math.min(21,+e.target.value||0)))});
+
+const REGLES=`Tu réécris un texte de publication pour les réseaux sociaux de Quentin Gallot, gérant de l'agence Quentin Gallot Immobilier (Flandres dunkerquoises), chroniqueur dans l'émission 100% Immo (groupe M6).
+Règles obligatoires :
+- Applique exactement la demande de Quentin, rien de plus. Garde tout le reste du texte (faits, appel à l'action, hashtags) sauf si la demande dit le contraire.
+- Ne rien inventer : aucun fait, chiffre, lieu, date, promesse ou anecdote absent du texte d'origine ou de la demande.
+- Vouvoiement du public. Voix de Quentin : directe, concrète, phrases courtes (11 mots en moyenne), paragraphes courts séparés par une ligne vide.
+- Mots interdits : « En effet », « De plus », « Par ailleurs », « Néanmoins », « Cependant », « Toutefois », « En outre ». Aucun superlatif sans fait (« magnifique », « exceptionnel », « rare »).
+- Jamais de tiret long (—) ni de tiret moyen comme ponctuation. Accents français partout. Noms de ville en MAJUSCULES s'ils l'étaient.
+- Un seul appel à l'action, identique à celui du texte d'origine.
+- Hashtags : garder #quentingallotimmobilier et #100pour100immo ; au plus 5 sur Instagram et TikTok, 3 sur LinkedIn.
+- Longueurs : Instagram 100 à 250 mots ; TikTok moins de 100 caractères ; titre YouTube 100 caractères maximum ; Facebook moins de 2 500 caractères, ton chaleureux ; LinkedIn 150 à 250 mots, angle pro et pédagogique.
+- Émojis professionnels, sans surcharge.
+Réponds uniquement par le nouveau texte, prêt à copier-coller, sans guillemets, sans titre, sans commentaire.`;
+async function reecrire(cid,idx){
+ const m=media(ficheId),c=S.commentaires[cid];if(!m||!c||!sample)return;
+ const t=m.textes[idx],autres=m.textes.filter((_,i)=>i!==idx).map(x=>"["+x.reseau+"]\n"+x.texte).join("\n\n").slice(0,6000);
+ const p=S.publications[ficheId]||{};
+ const input=`${REGLES}\n\nContenu : ${p.titre||""}\n\nTextes des autres réseaux pour ce contenu (pour garder le même appel à l'action, ne pas les réécrire) :\n${autres}\n\nTexte à réécrire, réseau ${t.reseau} :\n<<<\n${t.texte}\n>>>\n\nDemande de Quentin :\n<<<\n${c.texte}\n>>>`;
+ if(propo&&propo.ctrl)propo.ctrl.abort();
+ const ctrl=new AbortController();propo={cid,idx,texte:"",statut:"enc",ctrl};renderFiche();
+ try{
+  const r=await sample(input,{modelTier:"default",signal:ctrl.signal,cache:false,onText:({text})=>{if(propo&&propo.ctrl===ctrl){propo.texte=text;const pre=document.querySelector(".propo pre");if(pre)pre.textContent=text}}});
+  if(!propo||propo.ctrl!==ctrl)return;
+  propo.texte=(r.text||"").trim().replace(/\s*[—–]\s*/g,", ");propo.statut="ok";renderFiche();
+ }catch(err){
+  if(err&&err.name==="AbortError")return;
+  propo=null;
+  majCom(cid,{statut:"nouveau",reponse:err&&err.code==="rate_limited"?"Réécriture immédiate saturée : GÉRARD s'en occupe dans l'heure.":"Réécriture immédiate impossible : GÉRARD s'en occupe dans l'heure."});
+  renderFiche();
+ }
+}
+function majCom(cid,ch){const c=Object.assign({},S.commentaires[cid],ch,{maj:new Date().toISOString()});S.commentaires[cid]=c;send("commentaires/"+cid,"set",c)}
+function garder(){
+ if(!propo||propo.statut!=="ok")return;
+ const m=JSON.parse(JSON.stringify(media(ficheId))),now=new Date().toISOString();
+ const t=m.textes[propo.idx];t.avant=t.avant||t.texte;t.texte=propo.texte;t.modifie=now;m.maj=now;m.a_reporter=true;
+ S.medias[ficheId]=m;send("medias/"+ficheId,"set",m);
+ majCom(propo.cid,{statut:"traite",reponse:"Texte réécrit en direct sur le site et gardé par Quentin. GÉRARD le reporte dans le dossier du Mac.",traite:now});
+ propo=null;renderFiche();render();
+}
+function commenter(){
+ const sel=$("#ccible"),tx=$("#ctexte").value.trim();if(!tx){$("#cerr").textContent="Écris ton commentaire.";return}
+ const cid=nid("c"),k=sel.value,now=new Date().toISOString();
+ const c={pub:ficheId,titre:(S.publications[ficheId]||{}).titre||"",cible:k,cibleNom:sel.options[sel.selectedIndex].text,texte:tx,statut:"nouveau",reponse:"",cree:now,maj:now};
+S.commentaires[cid]=c;send("commentaires/"+cid,"set",c);$("#ctexte").value="";$("#cerr").textContent="";
+ if(k.startsWith("t")&&sample){majCom(cid,{statut:"encours",reponse:""});reecrire(cid,+k.slice(1))}else renderFiche();
+ render();
+}
+
+/* ---------- Formulaire ---------- */
+const frm=$("#frm");
+frm.format.innerHTML=Object.keys(FORMATS).map(f=>`<option>${f}</option>`).join("");
+frm.statut.innerHTML=STATUTS.map(s=>`<option>${s}</option>`).join("");
+frm.categorie.innerHTML='<option value="">À préciser</option>'+CATEGORIES.map(s=>`<option>${s}</option>`).join("");
+$("#liv").innerHTML=LIVRABLES.map(r=>`<label><input type="checkbox" value="${r}">${r}</label>`).join("");
+$("#res").innerHTML=RESEAUX.map(r=>`<label><input type="checkbox" value="${r}">${r}</label>`).join("");
+function ouvrir(id,preset){
+ editId=id;const p=id?S.publications[id]:Object.assign({statut:"Idée",format:"Vidéo",origine:"Planifié",reseaux:[]},preset);
+ $("#dlgT").textContent=id?"Modifier":"Nouvelle publication";$("#err").textContent="";
+ for(const k of["titre","date","format","statut","categorie","priorite","gerard","origine","description","notes","lien","vues"])frm[k].value=p[k]==null?"":p[k];
+ [...$("#res").querySelectorAll("input")].forEach(c=>c.checked=(p.reseaux||[]).includes(c.value));
+ [...$("#liv").querySelectorAll("input")].forEach(c=>c.checked=(p.livrables||[]).includes(c.value));
+ $("#del").style.display=id&&canWrite?"":"none";
+ frm.querySelector('[type=submit]').style.display=canWrite?"":"none";
+ $("#dlg").showModal();
+}
+frm.addEventListener("submit",e=>{
+ e.preventDefault();if(!canWrite)return;
+ const t=frm.titre.value.trim();if(!t){$("#err").textContent="Donne un sujet.";return}
+ const lien=frm.lien.value.trim();if(lien&&!lien.startsWith("https://")){$("#err").textContent="Le lien doit commencer par https://";return}
+ let d={titre:t,date:frm.date.value||"",format:frm.format.value,statut:frm.statut.value,origine:frm.origine.value,description:frm.description.value.trim(),notes:frm.notes.value.trim(),lien,vues:frm.vues.value===""?null:+frm.vues.value,reseaux:[...$("#res").querySelectorAll("input:checked")].map(c=>c.value),livrables:[...$("#liv").querySelectorAll("input:checked")].map(c=>c.value),categorie:frm.categorie.value,priorite:frm.priorite.value,gerard:frm.gerard.value,maj:new Date().toISOString()};
+ const id=editId||nid("p");
+ if(editId&&S.publications[editId].cree)d.cree=S.publications[editId].cree;else if(!editId)d.cree=d.maj;
+ if(editId)d=Object.assign({},S.publications[editId],d);
+ if(d.date)d.attente=false;
+ savePub(id,d);$("#dlg").close();render();if(ficheId===id&&$("#fiche").open)renderFiche();
+});
+$("#ann").onclick=()=>$("#dlg").close();
+let confirmDel=false;
+$("#del").onclick=()=>{
+ if(!confirmDel){confirmDel=true;$("#del").textContent="Confirmer la suppression";setTimeout(()=>{confirmDel=false;$("#del").textContent="Supprimer"},4000);return}
+ confirmDel=false;$("#del").textContent="Supprimer";delete S.publications[editId];send("publications/"+editId,"del");$("#dlg").close();if($("#fiche").open)$("#fiche").close();render();
+};
+$("#fiche").addEventListener("close",()=>{$("#ficheIn").dataset.id="";if(propo&&propo.ctrl)propo.ctrl.abort();propo=null;ficheId=null});
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-tab],[data-new],[data-id],[data-mois],[data-act],[data-copier]");if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;history.replaceState(null,"","#"+tab);render()}
+ else if(b.dataset.mois!==undefined){const n=+b.dataset.mois;moisRef=n?new Date(moisRef.getFullYear(),moisRef.getMonth()+n,1):new Date();render()}
+ else if(b.dataset.new!==undefined){const v=b.dataset.new;ouvrir(null,v==="instinct"?{origine:"Instinct terrain",format:"Vidéo",statut:"Tourné",date:iso(new Date())}:/^\d{4}-/.test(v)?{date:v}:{})}
+ else if(b.dataset.copier!==undefined){const m=media(ficheId),t=m&&m.textes[+b.dataset.copier];if(t&&navigator.clipboard)navigator.clipboard.writeText(t.texte).then(()=>{b.textContent="Copié ✓";setTimeout(()=>b.textContent="Copier",1500)}).catch(()=>{b.textContent="Copie impossible"})}
+ else if(b.dataset.act){const a=b.dataset.act;
+  if(a==="fermer")$("#fiche").close();
+  else if(a==="attente")deplacer(ficheId,"attente");
+  else if(a==="infos")ouvrir(ficheId);
+  else if(a==="commenter")commenter();
+  else if(a==="garder")garder();
+  else if(a==="refuser"){if(propo){majCom(propo.cid,{statut:"nouveau",reponse:"Proposition refusée sur le site : GÉRARD reprend le commentaire dans l'heure."});propo=null;renderFiche()}}
+ }
+ else if(b.dataset.id)ouvrirFiche(b.dataset.id);
+});
+
+/* ---------- Démarrage ---------- */
+async function chargerBase(){
+ const r=S.reglages.medias;const id=r&&r.asset;if(!id||id===baseId)return;baseId=id;
+ try{const res=await fetch(blob(id));if(res.ok){const j=await res.json();if(j&&typeof j==="object")BASE=j;render();if(ficheId)renderFiche()}}catch(e){}
+}
+(async function(){
+ const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;
+ if(!window.claude||!window.claude.use){$("#sync").textContent="Ouvre ce calendrier depuis Claude pour voir le calendrier.";$("#sync").classList.add("warn");$("#app").innerHTML='<p class="vide">Le calendrier vit en ligne. Ouvre la page depuis son lien Claude.</p>';return}
+ try{db=await window.claude.use("db")}catch(e){db=null}
+ if(!db){fail("Connexion impossible");$("#app").innerHTML='<p class="vide">Connecte-toi à ton compte Claude, puis recharge.</p>';return}
+ window.claude.use("sample").then(s=>{sample=s||null;if(ficheId)renderFiche()}).catch(()=>{});
+ window.claude.use("user").then(u=>u&&u.can("data.write")).then(w=>{if(w===false){canWrite=false;const n=$("#ro");n.textContent="Lecture seule : tu peux consulter le calendrier sans le modifier.";n.style.display="block";render()}}).catch(()=>{});
+ const got=new Set(),cols=Object.keys(S);
+ const timer=setTimeout(()=>{if(!ready)$("#app").innerHTML='<p class="vide">Les données ne répondent pas encore. La page continue d\'essayer.</p>'},10000);
+ cols.forEach(col=>db.collection(col).onSnapshot(snap=>{
+  const o={};snap.docs.forEach(d=>o[d.id]=d.data());
+  const pre=col+"/";
+  for(const q of[busy,wait])for(const p in q){if(!p.startsWith(pre))continue;const i=p.slice(pre.length),j=q[p];if(j.op==="del")delete o[i];else o[i]=j.data}
+  S[col]=o;if(!snap.metadata.fromCache)got.add(col);
+  if(col==="reglages")chargerBase();
+  if(!ready&&got.size===cols.length){clearTimeout(timer);ready=true;$("#sync").textContent="Synchronisé";render()}else render();
+  if(ficheId&&(col==="commentaires"||col==="medias"||col==="publications")&&!(propo&&propo.statut==="enc"))renderFiche();
+ },()=>fail("Synchronisation interrompue. Recharge la page.")));
+})();
+</script>
+</body>
+</html>

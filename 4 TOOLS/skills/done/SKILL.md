@@ -83,6 +83,8 @@ Si une **contradiction** est détectée : résous-la en faveur de ce qui a été
 
 Cherche dans les notes du vault (weekly notes, notes de projet) les todos qui ont été réalisés pendant cette session. Coche-les (`- [x]`).
 
+**Feuille de route :** si la session a fait avancer un projet, appliquer l'étape 7 du skill `feuille-de-route` (proposer les tâches de la feuille de route à cocher, cocher après accord, proposer les idées nouvelles à placer).
+
 ### Étape 6 : Mise à jour contexte personnel (NIVEAU 4, avec validation)
 
 Si des extractions de type Préférence, des infos personnelles importantes ou des nouveautés sur ton style d'écriture ont émergé :

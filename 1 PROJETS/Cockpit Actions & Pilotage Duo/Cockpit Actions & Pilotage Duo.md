@@ -7,6 +7,8 @@ deadline: 2026-12-31
 
 # Cockpit Actions & Pilotage Duo
 
+> [!info] Depuis le 05/12/2026, Pilotage vit dans le [[Hub QGI]] (données copiées, sauvegarde de 9 h 30 rebranchée). L'ancien Pilotage QGI ne reçoit plus de saisies.
+
 ## V2 (27/11/2026) : Pilotage QGI
 
 Version en cours. La V1 ci-dessous est conservée pour mémoire.
@@ -21,7 +23,7 @@ Version en cours. La V1 ci-dessous est conservée pour mémoire.
 
 ### L'outil
 
-- Source : `Pilotage_QGI_V2.html`. En ligne (privé) : https://claude.ai/artifact/3gX2qgMHH59CgU4Yhj8NT1
+- Source : `4 TOOLS/Outils/Pilotage QGI.html`. En ligne (privé) : https://claude.ai/artifact/3gX2qgMHH59CgU4Yhj8NT1
 - 6 écrans depuis le 30/11 au soir : Saisir, Biens, À faire, Suivi, Objectifs, Candidats. Données dans la base de la page (synchronisées, saisie à deux en même temps) ; repli sur l'appareil si le fichier est ouvert en local.
 
 ### Décisions du 27/11/2026 (2e échange)
@@ -83,8 +85,9 @@ Version en cours. La V1 ci-dessous est conservée pour mémoire.
 ### Synchroniser La Loupe (quand Quentin dit « synchronise La Loupe »)
 
 1. Lire les avis de valeur de transaction de La Loupe, « les miens seulement », du plus récemment modifié au plus ancien, jusqu'à la date de dernière synchronisation (document `reglages/loupe` de la base de la page, artefact `15b6cac3-c914-409f-92db-8da0163174d0`).
-2. Pour chaque avis **créé à partir du 01/12/2026** et absent de la collection `estimations` : créer `estimations/loupe-<id>` avec `nom` (adresse), `ville`, `date` (création), `prov` vide, `vraie` vide, `avant` faux, `src` « loupe », `loupeId`, `cree`.
-3. Ne jamais écraser une fiche existante (provenance et qualification saisies par eux). Signaler les doublons avec une fiche ajoutée à la main.
+2. Pour chaque avis **créé à partir du 30/11/2026** et absent de la collection `estimations` : créer `estimations/loupe-<id>` avec `nom` (adresse), `ville`, `date` (création), `prov` vide, `vraie` vide, `avant` faux, `src` « loupe », `loupeId`, `cree`.
+   La date reprise de La Loupe est celle de la création de l'avis : la signaler à Quentin pour la remplacer par le jour de l'appel.
+3. Ne jamais écraser une fiche existante (provenance et qualification saisies par eux). Avant de créer, comparer l'adresse aux fiches ajoutées à la main : si le bien y est déjà (saisi dès l'appel, avis créé plus tard dans La Loupe), ne pas créer de seconde fiche et le signaler.
 4. Mettre à jour `reglages/loupe` : `{sync: "AAAA-MM-JJ"}`.
 
 Import de départ le 30/11 : 14 estimations avec prix, créées entre le 06/10 et le 24/11, classées « avant décembre » (brouillon vide écarté).
@@ -98,6 +101,9 @@ Import de départ le 30/11 : 14 estimations avec prix, créées entre le 06/10 e
 | Contacts pour 1 estimation | 35 | Disrupteur |
 | Mandats pour 1 vente | à mesurer | Saisies de l'outil |
 
+Repère donné par Quentin le 03/12/2026 : la vente de QUAEDYPRE (Faubourg de Cassel) est la **22e vente signée de l'année du duo Lydie et Quentin** (les 26 dossiers du CRM sont pour la plupart au stade offre).
+Mise à jour du 03/12/2026 : la maison du Vieux-Coudekerque, à COUDEKERQUE-BRANCHE, est la **23e vente de l'année** (acheteur, primo-accédant, trouvé en trois semaines ; vidéo « 2026-12-03 Vendu 23e vente »).
+
 Résultat : 33 ventes, **72 vraies estimations** (1,6 par semaine), environ **57 contacts** par semaine. Plan saisi : 62. Cartes : 600 par semaine, soit environ 6 scans.
 
 ### Croisement avec le cockpit financier (proposition du 30/11, à valider)
@@ -106,14 +112,32 @@ Résultat : 33 ventes, **72 vraies estimations** (1,6 par semaine), environ **57
 - Proposition : un registre des dossiers dans l'outil (référence, honoraires HT, porté par, date de compromis, acte prévu, acte signé ou annulé), saisi une fois, qui alimente les compteurs ; puis transfert vers le cockpit par GÉRARD à la revue mensuelle (entité « pipeline » prévue dans [[Spécification]], absente du moteur).
 - Limites relevées : cotisations de gérant à 0 % par défaut dans le cockpit ; honoraire moyen de 8 535 € contre 7 400 € dans l'outil ; les ventes du duo ne couvrent pas le CA des autres conseillers.
 
+### Départ du suivi avancé au 30/11 (01/12, à la demande de Quentin)
+
+- Tout ce qui est fait à partir du lundi 30/11 compte. Une saisie datée du 30/11 est rattachée à décembre dans les vues mois, trimestre et au-delà.
+- Les biens antérieurs au 30/11 restent hors statistiques (case « Vient d'avant le 30/11 »). Cette règle remplace les mentions du 01/12 plus haut.
+- Premier cas : appel reçu le 30/11, rendez-vous la semaine suivante, estimation comptée au 30/11.
+- **Règle (décision de Quentin, 01/12) : une estimation compte le jour de l'appel**, même si le rendez-vous a lieu plus tard. Rendez-vous annulé : passer l'estimation sur « Non » (recommandation de GÉRARD).
+
+### Sauvegarder (quand Quentin dit « sauvegarde le pilotage »)
+
+- Process : skill `sauvegarde-pilotage` (`4 TOOLS/skills/`).
+- Résultat dans `2 CASQUETTES/Chef d'entreprise & Management/Sauvegardes Pilotage QGI/` : une note lisible et une copie complète `.json`, datées. Dossier privé (hors GitHub).
+- Automatique chaque jour à 9 h 30 (demande de Quentin, 01/12) : tâche planifiée de l'application Claude sur le Mac, nommée `sauvegarde-pilotage-qgi`. Elle tourne quand l'application est ouverte, sinon au lancement suivant.
+- Restauration : réécrire les documents du `.json` dans la base, sur demande explicite uniquement (jamais testée).
+
+Première sauvegarde : 01/12/2026.
+
 ### À définir
 
 - [ ] Mettre à jour la primo liste
 - [ ] Objectif hebdomadaire de relances d'estimation
 - [ ] Volumes : nouvelles rencontres, réseaux sociaux, clients VIP
 - [ ] Réseau pro et actions de visibilité à trier
-- [ ] Partager l'outil avec Lydie et vérifier qu'elle peut enregistrer
+- [ ] Partager l'outil avec Lydie et vérifier qu'elle peut enregistrer (reporté le 01/12 : Quentin gère seul la saisie pour l'instant)
 - [ ] Synchronisation automatique de La Loupe chaque matin (proposée, à décider)
+- [ ] Tri automatique des appels, SMS, messages vocaux et mails (LeedFlow, Gmail) en actions placées dans Google Agenda à créneaux fixes par type (proposé le 24/11). Commencer par un essai à blanc sur 48 h, sans rien écrire, pour fixer catégories et créneaux. LeedFlow est en lecture seule ; cases à cocher : Loupe, agenda ou vault (à choisir)
+- [ ] Projet Claude « Prospection terrain » sur téléphone : dictée sur place, saisie dans La Loupe (contact, note, affaire) et estimation pré-rédigée avec l'outil La Loupe et DVF (proposé le 24/11)
 - [ ] Vérifier les étapes des candidats
 - [ ] Tester la page en ligne sur téléphone
 
@@ -158,7 +182,7 @@ Application interactive autonome de pilotage stratégique et opérationnel pour 
 
 ## Fichiers Associés
 
-- `Cockpit_Actions_Pilotage_Duo.html` : application interactive autonome.
+- `Cockpit_Actions_Pilotage_Duo.html` : application interactive autonome (archivée le 05/12/2026 dans `5 ARCHIVE/Anciens outils/`).
 - Note de synthèse liée : [[Moi]], [[Cockpit Financier Agence]].
 
 ## Prochaines Étapes

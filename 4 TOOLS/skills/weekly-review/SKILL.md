@@ -30,6 +30,14 @@ find . -type f -name "*.md" -mtime -7 2>/dev/null | grep -v ".git" | head -50
 ```
 Scanner en particulier les dossiers `Second Cerveau/1 PROJETS/`, `Second Cerveau/2 CASQUETTES/`, `Second Cerveau/0 INBOX/`. Présenter un résumé rapide de ce qui a bougé cette semaine.
 
+### Étape 4 bis : La Feuille de route
+Avec le skill `feuille-de-route` :
+0. Traiter les commentaires 💬 et les propositions de cochage restées en attente (étapes 8 et 9 du skill).
+1. Faire le point (étape 5 du skill) et le présenter : projets en cours, ce qui a été coché, débloqué, ce qui est en retard. Si un projet en cours n'a pas avancé de la semaine, le dire franchement et demander : on le pousse, ou on le met en pause ?
+2. Placer les idées en attente (étape 2 du skill), une par une, avec l'accord de Quentin.
+3. Première weekly du mois : chercher les trous dans la raquette (étape 3 du skill).
+4. Mettre les prochaines actions des 3 projets en cours dans le plan de la semaine (étape 6).
+
 ### Étape 5 : Brain dump
 Poser la question :
 > Comment s'est passée ta semaine ? Qu'est-ce qui a avancé, qu'est-ce qui a bloqué, qu'est-ce qui a émergé ?

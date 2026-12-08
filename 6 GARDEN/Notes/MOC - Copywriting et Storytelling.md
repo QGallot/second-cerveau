@@ -12,14 +12,10 @@ Cette Map of Content (MOC) est la tour de contrôle de toutes les méthodes, con
 
 ## Écosystème de production (Outils & Skills)
 
-- 🛠️ **[[4 TOOLS/skills/annonce-bien/SKILL|Skill - Annonce de bien]]** : Notre standard conforme loi ALUR pour la promotion de tes mandats sur tous les réseaux.
-- 🛠️ **[[4 TOOLS/skills/video-avant-premiere/SKILL|Skill - Vidéo Avant-Première]]** : Notre teaser ultra-viral (15-30s) avec boucle Comment-to-DM pour faire exploser la portée.
-- 🛠️ **[[4 TOOLS/skills/video-presentation-complete/SKILL|Skill - Vidéo Présentation Complète]]** : Notre visite guidée officielle (45-90s) valorisante pour le vendeur et sans mention de prix dans la vidéo.
-- 🛠️ **[[4 TOOLS/skills/instant-terrain/SKILL|Skill - Instant terrain]]** : Notre moteur d'écriture de marque personnelle basé sur la psychologie Cashvertising et le storytelling de terrain.
+- 🛠️ **[[4 TOOLS/skills/rediger-reseaux/SKILL|Skill - Rédiger pour les réseaux]]** : le skill unique de rédaction (bien ALUR, post photo, chroniqueur 100% Immo, recrutement, description de vidéo, carrousel), qui part du socle [[Charte éditoriale]] et [[Nectar appliqué]]. Fusion du 03/12/2026.
+- 🛠️ **[[4 TOOLS/skills/video-bien/SKILL|Skill - Vidéo d'un bien, avant-première]]** : Notre teaser ultra-viral (15-30s) avec boucle Comment-to-DM pour faire exploser la portée.
+- 🛠️ **[[4 TOOLS/skills/video-bien/SKILL|Skill - Vidéo d'un bien, visite complète]]** : Notre visite guidée officielle (45-90s) valorisante pour le vendeur et sans mention de prix dans la vidéo.
 - 🛠️ **[[4 TOOLS/skills/script-video/SKILL|Skill - Script vidéo]]** : Notre canevas pour rédiger des vidéos verticales à haute rétention avec boucles infinies.
-- 🛠️ **[[4 TOOLS/skills/recrutement/SKILL|Skill - Recrutement d'élite]]** : Notre approche d'édu-recrutement pour attirer les performeurs sans ego sur Dunkerque.
-- 🛠️ **[[4 TOOLS/skills/100percent-immo-expert/SKILL|Skill - Chroniqueur M6 - Expert]]** : Ton positionnement de chroniqueur d'autorité décryptant les sujets de société débattus à la télé.
-- 🛠️ **[[4 TOOLS/skills/100percent-immo-experience/SKILL|Skill - Chroniqueur M6 - Expérience]]** : Ton storytelling humain sur ton aventure, tes ressentis, et la puissance de visibilité offerte à tes clients.
 - ⚙️ **[[3 RESSOURCES/Process/Process - Texte video immo|Process - Texte vidéo immobilier]]** : Notre référentiel de conformité juridique d'affichage et de mentions obligatoires.
 
 ## Nectars de livres (Matière Grise)

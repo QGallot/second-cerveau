@@ -50,4 +50,4 @@ created: 2026-11-11
 5. QR code ou code distinct par tournée de flyers pour mesurer ce qui répond
 
 ## Suivi
-- Agenda Google : Quentin le modifie lui-même, ne rien écrire dedans. Blocs existants à thématiser : voir [[Communication Réseaux Sociaux]] pour le mercredi matin.
+- Agenda Google : Quentin le modifie lui-même, ne rien écrire dedans. Blocs existants à thématiser : voir [[Communication]] pour le mercredi matin.

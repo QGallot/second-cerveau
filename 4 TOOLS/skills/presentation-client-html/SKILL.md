@@ -5,6 +5,9 @@ description: Générer ou modifier une présentation interactive client autonome
 
 # presentation-client-html
 
+> **Socle d'abord :** charger le socle (skill `communication`, étape 1). La [[Charte éditoriale]] prime sur ce skill en cas de conflit (adresse vous ou tu, hashtags, statut légal, ancrage local, appel à l'action).
+
+
 Ce skill permet de concevoir des documents d'arbitrage patrimonial et d'études immobilières interactifs au format HTML/CSS autonome, prêts à être envoyés au client ou imprimés.
 
 ## Input

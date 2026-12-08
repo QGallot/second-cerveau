@@ -1,13 +1,13 @@
 ---
 name: video-storytelling-100immo
-description: Vidéo storytelling 100% Immo. Monter un reel vertical des coulisses d'un tournage de Quentin pour l'émission 100% Immo (M6), à partir de rushs sans parole, en musique, avec des cuts calés sur le rythme et un récit écrit à l'écran qui tient en haleine jusqu'à la fin. À utiliser pour "vidéo story telling 100% immo", "storytelling 100%immo", "coulisses 100% Immo", "programme court", "monte les coulisses du tournage M6". Validé le 27/11/2026. Pour une vidéo face cam parlée, voir video-conseil ; pour la visite d'un bien, voir video-presentation-complete.
+description: Vidéo storytelling 100% Immo. Monter un reel vertical des coulisses d'un tournage de Quentin pour l'émission 100% Immo (M6), à partir de rushs sans parole, en musique, avec des cuts calés sur le rythme et un récit écrit à l'écran qui tient en haleine jusqu'à la fin. À utiliser pour "vidéo story telling 100% immo", "storytelling 100%immo", "coulisses 100% Immo", "programme court", "monte les coulisses du tournage M6". Validé le 27/11/2026. Pour une vidéo face cam parlée, voir video-conseil ; pour la vidéo d'un bien, voir video-bien.
 ---
 
 # Skill : Vidéo storytelling 100% Immo
 
 Les rushs montrent Quentin en train d'être filmé pour 100% Immo (programme court : un bien qu'il a vendu, diffusé sur les chaînes du groupe M6). Aucune parole : la musique porte le rythme, le texte raconte l'histoire. Montage avec La Fabrik (`~/Documents/Mes vidéos/`).
 
-Référence validée : `Vidéos finies/2026-11-26 Coulisses 100% Immo v2/` (26 s, 19 plans, 9 écrans de texte). Son récit complet : `recit-exemple.json`, à côté de ce fichier.
+Référence validée : `Vidéos finies/Déjà postées/2026-11-26 Coulisses 100% Immo v2/` (26 s, 19 plans, 9 écrans de texte). Son récit complet : `recit-exemple.json`, à côté de ce fichier.
 
 ## Entrées à réunir (demander ce qui manque, ne rien inventer)
 
@@ -42,7 +42,7 @@ Une phrase par écran, coupée en `haut` (fine ligne), `gros` (1 à 3 mots géan
 
 - Dynamique. La première version, sur l'introduction calme, a été jugée pas assez dynamique.
 - Retenue : « Modern Tech » de The_Mountain, à partir de 24 s (`sons/the-mountain-modern-tech.mp3`, `temps_recherche` `[0.455, 0.475]`).
-- Pour une nouvelle vidéo, proposer ce titre ou 2 ou 3 titres Pixabay avec lien. Téléchargement seulement après accord de Quentin (règles : section « Musique de fond » de `video-presentation-complete`).
+- Pour une nouvelle vidéo, proposer ce titre ou 2 ou 3 titres Pixabay avec lien. Téléchargement seulement après accord de Quentin (règles : [[Socle montage]], section 6).
 
 ## Parcours
 
@@ -56,7 +56,7 @@ Une phrase par écran, coupée en `haut` (fine ligne), `gros` (1 à 3 mots géan
 5. **Contrôle** (depuis `~/Documents/Mes vidéos/`) : `node montage/monter.mjs videos/<nom> verifier`, puis `stills` aux temps donnés par le script. Regarder la planche : texte lisible, récit complet, carte de fin sans coupure.
 6. **Rendu** : `node montage/monter.mjs videos/<nom> rendu`, puis dans le dossier de la vidéo :
    `~/Desktop/GÉRARD/bin/ffmpeg -i out/video.mp4 -c:v libx264 -preset slow -crf 18 -r 30 -profile:v high -level 4.1 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "out/AAAA-MM-JJ Sujet court.mp4"`
-7. **Livraison** : copier dans `GÉRARD/Vidéos finies/AAAA-MM-JJ Sujet court/`, avec `descriptions.md` (style de `description-video-conseil`, à partir du texte à l'écran et des faits confirmés, un seul appel à l'action identique à la fin de la vidéo). Miniature : skill `miniature-video`, à proposer.
+7. **Livraison** : copier dans `GÉRARD/Vidéos finies/AAAA-MM-JJ Sujet court/`, avec `descriptions.md` (skill `rediger-reseaux`, fiche `video-conseil`, à partir du texte à l'écran et des faits confirmés, un seul appel à l'action identique à la fin de la vidéo). Miniature : skill `miniature-video`, à proposer.
 8. **Retour à Quentin** : durée, récit écran par écran, ce qui n'a pas été vu ou écouté en entier.
 
 ## Pièges

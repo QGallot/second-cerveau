@@ -47,6 +47,16 @@ Structure : **Parcours → Étapes → Leçons → Quiz**, plus **Accès** (outi
 - **Phasage** : V1 = tableau d'onboarding, parcours, quiz, accès verrouillés, journal. V2 = replays, calculateurs (frais d'agence, gestion locative, location), cours IA et prompts. V3 = tableau de bord d'objectifs (actions jour, semaine, mois, trimestre, année).
 - **À traiter à part, après la V1** : certification des formations pour valider les heures des agents (Qualiopi, confirmé par Quentin le 13/11). Lourd pour moins de 10 agents, à vérifier avant toute promesse.
 
+## Module Mandat de vente et reconnaissance des heures (08/12/2026)
+
+Premier module produit entièrement par GÉRARD (cours, fiches de rappel, checklists de pièces, quiz), pour l'étape 5. Conçu dès le départ aux exigences de reconnaissance, la bascule se fera plus tard.
+
+- Recherche juridique : [[Recherche juridique - Mandat de vente]] (brouillon, références notées selon leur fiabilité, à faire relire par un avocat ou la garantie financière avant diffusion)
+- Cadre de reconnaissance : [[Cadre Qualiopi et loi Alur]] (brouillon)
+- Constat clé (à confirmer) : une formation purement interne ne valide aucune heure Alur (art. 4 décret 2016-173). Le numéro de déclaration d'activité (NDA) suffit, **Qualiopi n'est pas exigé** pour l'Alur. Qualiopi seulement si l'agence vend ses formations à l'extérieur
+- À vérifier avant décision : DREETS Hauts-de-France (NDA via conventions avec les agents commerciaux), CCI, avocat (risque de requalification), OPCO EP pour les salariés
+- Formation actuelle de Quentin : Google Classroom, accès en attente de connexion
+
 ## Architecture et navigation (13/11/2026)
 
 - **Espace agent** : Mon tableau (accueil : progression, prochaine étape, grille d'outils actifs ou verrouillés), Mon parcours (9 étapes), Mon journal (export). V2 : Replays, Outils (calculateurs, cours IA, prompts). V3 : Mes objectifs.

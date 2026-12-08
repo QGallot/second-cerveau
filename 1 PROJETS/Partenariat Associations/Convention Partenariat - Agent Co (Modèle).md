@@ -1,3 +1,5 @@
+> [!warning] À mettre à jour avant signature. Voir [[Convention de partenariat - Analyse juridique]].
+
 # Convention de Partenariat éthique & Solidaire (Modèle Agents Co)
 
 **ENTRE LES SOUSSIGNÉS :**
