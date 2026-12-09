@@ -34,7 +34,7 @@ Recruter de 1 à 3 nouveaux collaborateurs pour structurer et développer l'équ
 - [[Processus de recrutement]]
 - [[Offre de recrutement]]
 - [[Grille_Packs_et_Remuneration_QGI]]
-- `4 TOOLS/Outils/Simulateur Recrutement.html` (Simulateur interactif & Mini-CRM Vivier Candidats)
+- Candidats et simulateur : dans le [[Hub QGI]] (menu « Candidats », bouton « Présenter l'offre »), depuis le 08/12/2026. L'ancien `4 TOOLS/Outils/Simulateur Recrutement.html` ne sert plus
 - [[Stratégie de promotion]]
 - [[Canaux de diffusion gratuits]]
 - [[Fiche Candidat - Thomas J (Tourcoing)]]

@@ -55,6 +55,8 @@ Premier module produit entièrement par GÉRARD (cours, fiches de rappel, checkl
 - Cadre de reconnaissance : [[Cadre Qualiopi et loi Alur]] (brouillon)
 - Constat clé (à confirmer) : une formation purement interne ne valide aucune heure Alur (art. 4 décret 2016-173). Le numéro de déclaration d'activité (NDA) suffit, **Qualiopi n'est pas exigé** pour l'Alur. Qualiopi seulement si l'agence vend ses formations à l'extérieur
 - À vérifier avant décision : DREETS Hauts-de-France (NDA via conventions avec les agents commerciaux), CCI, avocat (risque de requalification), OPCO EP pour les salariés
+- Atout (dit par Quentin le 08/12/2026) : l'objet social des statuts de la société inclut déjà la formation, utile pour la déclaration d'activité
+- IAD et Safti valident des heures Alur via leur propre organisme de formation déclaré (Safti : formations certifiées Qualiopi), ce qui confirme le scénario déclaration d'activité
 - Formation actuelle de Quentin : Google Classroom, accès en attente de connexion
 
 ## Architecture et navigation (13/11/2026)

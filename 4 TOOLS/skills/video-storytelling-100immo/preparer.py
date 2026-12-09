@@ -47,8 +47,9 @@ def ajoute(txt, debut, pas):
 for ec in R["ecrans"]:
     haut, gros, bas, coul = ec.get("haut"), ec["gros"], ec.get("bas"), ec["couleur"]
     t0 = T
-    for f, s, nb in ec["cuts"]:
-        cuts.append((f, s, T, T+nb*B)); T += nb*B
+    for c in ec["cuts"]:
+        f, s, nb = c[:3]; cadre = c[3] if len(c) > 3 else None
+        cuts.append((f, s, T, T+nb*B, cadre)); T += nb*B
     ft = {"couleur": coul, "devant": True, "y": 1290, "taille": 230, "garde": 6, "entree": "zoom" if coul == "accent" else "bas"}
     nh = len(haut.split()) if haut else 0
     if haut:
@@ -62,12 +63,17 @@ for ec in R["ecrans"]:
 # Découpe des rushs (4K vertical ramené en 1080x1920, 30 i/s)
 vf = "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,format=yuv420p"
 files = []
-for i, (f, s, a0, a1) in enumerate(cuts):
+for i, (f, s, a0, a1, cadre) in enumerate(cuts):
     nf = round(a1*30)-round(a0*30); out = f"{W}/c{i:02d}.mp4"; files.append(out)
-    sig = f"{rush(f)}-{s}-{nf}"
+    sig = f"{rush(f)}-{s}-{nf}-{cadre}"
+    # Cadrage facultatif : {"zoom": 2, "x": 1, "y": 0.5} (x, y de 0 = gauche/haut à 1 = droite/bas)
+    pre = ""
+    if cadre:
+        z = cadre.get("zoom", 1); cx = cadre.get("x", 0.5); cy = cadre.get("y", 0.5)
+        pre = f"crop=iw/{z}:ih/{z}:(iw-iw/{z})*{cx}:(ih-ih/{z})*{cy},"
     if os.path.exists(out) and os.path.exists(out+".sig") and open(out+".sig").read() == sig:
         continue
-    subprocess.run([FF, "-v", "error", "-y", "-ss", str(s), "-i", rush(f), "-an", "-vf", vf+",tpad=stop_mode=clone:stop_duration=1",
+    subprocess.run([FF, "-v", "error", "-y", "-ss", str(s), "-i", rush(f), "-an", "-vf", pre+vf+",tpad=stop_mode=clone:stop_duration=1",
                     "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "15", out], check=True)
     open(out+".sig", "w").write(sig)
 open(W+"/list.txt", "w").write("".join("file '%s'\n" % x.replace("'", "'\\''") for x in files))
@@ -75,7 +81,7 @@ DUREE = round(T*30)/30
 subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", W+"/list.txt", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
                 "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-t", f"{DUREE:.4f}", D+"/derush/reel.mp4"], check=True)
 json.dump({"titre": R["titre"], "vitesse": 1, "fps": 30, "duree": DUREE,
-           "segments": [{"rush": f, "src0": s, "src1": round(s+a1-a0, 3), "t0": round(a0, 3), "t1": round(a1, 3)} for f, s, a0, a1 in cuts],
+           "segments": [{"rush": f, "src0": s, "src1": round(s+a1-a0, 3), "t0": round(a0, 3), "t1": round(a1, 3)} for f, s, a0, a1, _ in cuts],
            "mots": mots}, open(D+"/derush/reel.json", "w"), ensure_ascii=False, indent=1)
 
 # Logos de la carte de fin (100% Immo + M6)

@@ -33,6 +33,7 @@ Une phrase par écran, coupée en `haut` (fine ligne), `gros` (1 à 3 mots géan
 
 - Écriture des vidéos de présentation de bien (`edito-quentin`) : mots géants en minuscules, couleurs `accent` (jaune) et `blanc` en alternance, petites lignes en italique.
 - Plans de 2 ou 3 temps musicaux (environ 0,9 à 1,4 s), jamais deux fois le même passage. Varier les valeurs : caméraman de dos, Quentin face à l'objectif, gestes, déplacements.
+- Exception, récit chargé (plus de 9 écrans, format « heure par heure ») : un seul plan de 6 à 8 temps (environ 3 s) par écran, deux plans au maximum pour un moment long. Sinon la vidéo est trop speed pour lire et comprendre (retour de Quentin du 08/12/2026, « Journée de tournage » remontée de 26 à 38 s).
 - Chaque plan doit illustrer la phrase affichée quand un rush le permet.
 - Fin (3,8 s) : logos 100% immo et M6, mention obligatoire « Retrouvez Quentin dans l'émission 100% Immo » (contractuelle, écrite par le script), question ouverte et faux commentaire court.
 - Jamais de façade ni d'adresse à l'écran.
@@ -49,7 +50,7 @@ Une phrase par écran, coupée en `haut` (fine ligne), `gros` (1 à 3 mots géan
 1. **Dossier** `~/Documents/Mes vidéos/videos/AAAA-MM-JJ-sujet-court/`.
 2. **Repérage** : une planche d'images horodatées par rush, la regarder, noter les bons moments.
    `~/Desktop/GÉRARD/bin/ffmpeg -i IMG_xxxx.MOV -vf "fps=1,scale=180:-2,tile=8x4" -frames:v 1 planche.jpg`
-3. **Récit** : écrire `recit.json` dans le dossier (modèle : `recit-exemple.json`). Chaque `cuts` : `[fichier, début en secondes, nombre de temps]`. Pour un nouveau morceau, retirer `temps_recherche`.
+3. **Récit** : écrire `recit.json` dans le dossier (modèle : `recit-exemple.json`). Chaque `cuts` : `[fichier, début en secondes, nombre de temps]`, plus un cadrage facultatif `{"zoom": 2, "x": 1, "y": 0.5}` pour zoomer sur une partie de l'image (x et y de 0, gauche ou haut, à 1, droite ou bas), par exemple pour sortir quelqu'un du champ. Pour un nouveau morceau, retirer `temps_recherche`.
 4. **Préparation** (depuis la racine du workspace GÉRARD) :
    `venv/bin/python -I "Second Cerveau/4 TOOLS/skills/video-storytelling-100immo/preparer.py" "$HOME/Documents/Mes vidéos/videos/<nom>"`
    Vérifier le tempo affiché (une valeur double ou moitié se corrige avec `temps_recherche`).

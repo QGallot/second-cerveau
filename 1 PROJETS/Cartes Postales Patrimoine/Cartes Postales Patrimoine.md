@@ -54,6 +54,21 @@ Quentin, dans l'immobilier depuis 2012
 - Deux colonnes : gauche bleu pétrole (message, titres et passages clés en jaune), droite orange (badge 100% Immo en vert officiel, titre QR en blanc avec contour bleu, QR, téléphone).
 - Bas gauche : bulle étoiles "5/5 en avis Google", photo Lydie et Quentin, logo Quentin Gallot Immobilier, tampon "Basée à Killem".
 
+## Carte concours Rexpoëde : « L'Ancre de la Maison » (verso)
+- Jeu : lettres mêlées F-I-M-L-L-A-E (mot mystère FAMILLE), à garder pour le grand tirage de fin d'année. Commerçant à l'honneur : boulangerie FERRER (installée cette année à Rexpoëde), une brioche offerte par foyer sur présentation de la carte.
+- Maquette de Lydie faite sur Google Gemini (image). Brouillon texte : page 39 du design Canva « Carte postale prospection ».
+- Version Canva modifiable, fidèle à l'image (01/12/2026) : design séparé « Verso carte concours Rexpoëde » (https://canva.link/v40814he2ch9lir), textes éditables, vrai logo remis. Pas encore enregistrée ni copiée dans « Carte postale prospection ». La page 40 de ce document est une copie du brouillon page 39, à remplacer ou supprimer.
+- Méthode qui marche : envoyer l'image dans Canva puis « séparer en calques » ; une reconstruction à la main était trop éloignée du visuel.
+
+### À régler avant impression
+- [ ] QR code : celui de Gemini est illisible, fournir le lien d'inscription.
+- [ ] Le mot « famille » apparaît en toutes lettres dans le slogan à droite : la réponse du jeu est donnée.
+- [ ] Remettre la mention légale (SIREN, « ne pas jeter sur la voie publique »).
+- [ ] Adapter le format (image moins allongée que le A6).
+- [ ] Photo retouchée par Gemini : remettre l'original (IMG_9068) ?
+- [ ] Date de l'offre (31/12/2027) à confirmer avec la boulangerie FERRER.
+- [ ] Téléphone : 07 66 16 50 81 (carte) ou 07 48 80 82 35 (cartes West-Cappel et DPE) ?
+
 ## Règles de la collection
 - Aucun fait historique ou chiffre sans source validée par Quentin.
 - Commerçant à l'honneur : accord préalable, pas de contrepartie financière ambiguë.

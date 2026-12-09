@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hub QGI</title>
+<meta name="claude:search" content="Tableau de pilotage d'une agence immobilière : actions de la semaine, tâches, biens, objectifs, calendrier de publications et suivi des candidats au recrutement. Interface sombre ou claire avec menu latéral, cartes et graphiques. Comparable à un cockpit ou un tableau de bord personnel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&family=Shrikhand&display=swap" rel="stylesheet">
@@ -28,6 +29,12 @@ a.b{display:inline-block;text-decoration:none;font:600 14px var(--body);border:1
 a.b:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .tool{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .tool .hint{flex:1 1 220px}
+#pres{position:fixed;inset:0;z-index:1000;background:#0f172a}#pres[hidden]{display:none}
+#presF{width:100%;height:100%;border:0;display:block}
+#presX{position:absolute;top:8px;left:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);font-size:14px;cursor:pointer}
+#presX:hover{background:rgba(255,255,255,.25);color:#fff}
+.cdet{margin-top:8px}.cdet summary{cursor:pointer;font-size:13px;color:var(--mut);font-weight:600}
+.fields input[type=number]{width:120px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 #sync{font-size:12px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.14)}
 #sync.warn{background:var(--gold);color:#102a36}
@@ -971,23 +978,58 @@ function vOutils(){
  const outil=(nom,txt,lien)=>`<div class="row tool"><div><b>${nom}</b><p class="hint">${txt}</p></div>${lien?`<a class="b" href="${lien}" target="_blank" rel="noopener">Ouvrir</a>`:`<span class="tag">Sur le Mac</span>`}</div>`;
  return `<section class="card"><h2>Boîte à outils</h2>
  ${outil("La Feuille de route","Tes projets, la règle des 3 en cours. Reste à part : elle contient tes projets privés.",FEUILLE)}
- ${outil("Simulateur Recrutement","Rémunération d'un candidat selon son pack. Arrive dans « Candidats » à l'étape Recrutement.")}
+ <div class="row tool"><div><b>Simulateur Recrutement</b><p class="hint">Rémunération et présentation de l'offre, en plein écran. Depuis la fiche d'un candidat (« Présenter l'offre »), ses chiffres sont repris et peuvent être enregistrés.</p></div><button class="b" data-pres="">Ouvrir</button></div>
  ${outil("Simulateur Modelo et gestion locative","Coût de Modelo selon les licences et les lots. Arrive ici en ligne bientôt.")}
  ${outil("Guide formation gestion locative","Support de formation en 11 chapitres. Arrive ici en ligne bientôt.")}
  <p class="hint" style="margin-top:10px">Les outils marqués « Sur le Mac » s'ouvrent depuis le dossier 4 TOOLS/Outils.</p></section>`;
 }
 
-/* ---------- Écran : candidats ---------- */
+/* ---------- Écran : candidats (fiche unique, lot 3) ---------- */
+const PROFILS=[["","Profil ?"],["salarie_reconversion","Reconversion (salarié hors immo)"],["salarie","Salarié ou VRP d'agence"],["agence_vitrine","Négociateur d'agence"],["gerant_agence","Gérant d'agence"],["mandataire","Mandataire d'un réseau"]];
+const PACKS=[["","Pack ?"],["demarrage","Pack Démarrage"],["croissance","Pack Croissance"],["premium","Pack Premium"]];
+const candOuvert=new Set();
+const eur=n=>n||n===0?Math.round(n).toLocaleString("fr-FR")+" €":"";
 function vRecrutement(){
  const list=Object.entries(S.candidats).sort((a,b)=>ETAPES.indexOf(b[1].e)-ETAPES.indexOf(a[1].e)||a[1].n.localeCompare(b[1].n));
  const auj=today(),off=["Signé","En pause","Écarté"];
- return `<section class="card"><h2>Mes candidats</h2><p class="hint">Chaque candidat actif doit avoir une prochaine action et une date.</p>
- ${list.length?list.map(([id,k])=>`<div class="row"><div class="top"><div class="name">${esc(k.n)} ${off.includes(k.e)?"":!k.a||!k.d?`<span class="tag g">à planifier</span>`:k.d<auj?`<span class="tag g">en retard</span>`:""}</div>
+ const opt=(arr,v)=>arr.map(([k,l])=>`<option value="${k}" ${k===(v||"")?"selected":""}>${l}</option>`).join("");
+ return `<section class="card"><h2>Mes candidats</h2><p class="hint">Chaque candidat actif doit avoir une prochaine action et une date. Coordonnées et notes d'entretien : dans sa fiche du vault, sur le Mac.</p>
+ ${list.length?list.map(([id,k])=>{
+  const packs=k.dk?[...PACKS.slice(0,1),["dunkirk_special","Offre Dunkerque"],...PACKS.slice(1)]:PACKS;
+  const resume=[k.s,k.dk?"équipe de Dunkerque":"",k.ca?eur(k.ca)+" visés":"",k.net?eur(k.net)+" net par mois":""].filter(Boolean).join(" · ");
+  return `<div class="row"><div class="top"><div class="name">${esc(k.n)} ${off.includes(k.e)?"":!k.a||!k.d?`<span class="tag g">à planifier</span>`:k.d<auj?`<span class="tag g">en retard</span>`:""}</div>
  <select id="e_${esc(id)}" data-cand="${esc(id)}" data-f="e" aria-label="Étape">${ETAPES.map(e=>`<option ${e===k.e?"selected":""}>${e}</option>`).join("")}</select></div>
+ ${resume?`<p class="hint" style="margin-top:4px">${esc(resume)}</p>`:""}
  <div class="fields"><input type="text" id="a_${esc(id)}" data-cand="${esc(id)}" data-f="a" value="${esc(k.a||"")}" placeholder="Prochaine action" aria-label="Prochaine action"><input type="date" id="d_${esc(id)}" data-cand="${esc(id)}" data-f="d" value="${esc(k.d||"")}" aria-label="Date"></div>
- <div class="fields">${k.a?`<button class="b" data-candtask="${esc(id)}">Mettre dans mes tâches</button>`:""}${delBtn("candidats",id)}</div></div>`).join(""):`<p class="hint" style="margin-top:8px">Aucun candidat enregistré.</p>`}
- <form class="add" data-form="cand"><input id="newcand" type="text" placeholder="Nom du candidat" aria-label="Nom du candidat"><button class="b">Ajouter</button></form></section>`;
+ <details class="cdet" data-cdet="${esc(id)}" ${candOuvert.has(id)?"open":""}><summary>Fiche et chiffres</summary>
+ <div class="fields"><input type="text" id="s_${esc(id)}" data-cand="${esc(id)}" data-f="s" value="${esc(k.s||"")}" placeholder="Secteur" aria-label="Secteur"><label><input type="checkbox" data-cand="${esc(id)}" data-f="dk" ${k.dk?"checked":""}> Équipe de Dunkerque</label></div>
+ <div class="fields"><select data-cand="${esc(id)}" data-f="p" aria-label="Profil">${opt(PROFILS,k.p)}</select><select data-cand="${esc(id)}" data-f="pk" aria-label="Pack">${opt(packs,k.pk)}</select></div>
+ <div class="fields"><label class="d">CA visé <input type="number" min="0" step="5000" data-cand="${esc(id)}" data-f="ca" value="${k.ca??""}" aria-label="Chiffre d'affaires visé"></label><label class="d">Net par mois <input type="number" min="0" step="100" data-cand="${esc(id)}" data-f="net" value="${k.net??""}" aria-label="Net par mois"></label></div>
+ <div class="fields"><input type="text" data-cand="${esc(id)}" data-f="f" value="${esc(k.f||"")}" placeholder="Nom de sa fiche dans le vault" aria-label="Fiche du vault"></div>
+ </details>
+ <div class="fields"><button class="b" data-pres="${esc(id)}">Présenter l'offre</button>${k.a?`<button class="b" data-candtask="${esc(id)}">Mettre dans mes tâches</button>`:""}${delBtn("candidats",id)}</div></div>`}).join(""):`<p class="hint" style="margin-top:8px">Aucun candidat enregistré.</p>`}
+ <form class="add" data-form="cand"><input id="newcand" type="text" placeholder="Prénom et initiale du candidat" aria-label="Nom du candidat"><button class="b">Ajouter</button></form></section>`;
 }
+
+/* ---------- Mode présentation (simulateur en plein écran) ---------- */
+let presId=null;
+function presenter(id){
+ presId=id||null;const k=id?S.candidats[id]:null;
+ const ov=$("#pres"),fr=$("#presF");
+ fr.onload=()=>fr.contentWindow.postMessage({type:"qgi-init",cand:k?{id,p:k.p||"",pk:k.pk||"",ca:k.ca||null,dk:k.dk===true}:null},"*");
+ fr.src="recrutement.html";ov.hidden=false;document.body.style.overflow="hidden";
+}
+function quitterPres(){const ov=$("#pres");ov.hidden=true;$("#presF").src="about:blank";document.body.style.overflow="";presId=null}
+window.addEventListener("message",e=>{
+ const fr=$("#presF");if(!fr||e.source!==fr.contentWindow)return;const m=e.data||{};
+ if(m.type!=="qgi-save"||!m.id||m.id!==presId||!S.candidats[m.id])return;
+ const d={};if(m.p)d.p=m.p;
+ if(m.pk&&(m.pk!=="dunkirk_special"||S.candidats[m.id].dk===true))d.pk=m.pk;
+ if(Number.isFinite(m.ca))d.ca=Math.round(m.ca);if(Number.isFinite(m.net))d.net=Math.round(m.net);
+ patch("candidats",m.id,d);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pres").hidden)quitterPres()});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.cdet){d.open?candOuvert.add(d.dataset.cdet):candOuvert.delete(d.dataset.cdet)}},true);
 
 /* ---------- Rendu et saisie ---------- */
 let pending=false,down=false;
@@ -1044,7 +1086,7 @@ document.addEventListener("change",e=>{
  else if(ds.o){const date=el.type==="date";if(date&&!el.value)return schedule();saveCfg(c=>c.obj[ds.o]=date?el.value:(ds.o==="semaines"?Math.min(52,v||52):v||0))}
  else if(ds.canal){saveCfg(c=>c.canaux[ds.canal].vol=v>0?v:null)}
  else if(ds.rc){saveCfg(c=>c.recCible[ds.rc]=v>0?v:null)}
- else if(ds.cand){patch("candidats",ds.cand,{[ds.f]:el.value})}
+ else if(ds.cand){const f=ds.f;let val=el.type==="checkbox"?el.checked:el.type==="number"?(el.value===""?null:Math.max(0,Math.round(Number(el.value)))):el.value;const d={[f]:val};if(f==="dk"&&!val&&S.candidats[ds.cand]?.pk==="dunkirk_special")d.pk="";patch("candidats",ds.cand,d)}
 });
 document.addEventListener("focusout",()=>setTimeout(flush,0));
 document.addEventListener("submit",e=>{
@@ -1059,6 +1101,7 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-bar]");if(g&&ready){const i=+g.dataset.bar;barre=barre===i?null:i;return schedule()}
  const b=e.target.closest("button");if(!b||!ready)return;const ds=b.dataset;
+ if(ds.pres!==undefined){presenter(ds.pres);return}
  if(ds.tab){document.activeElement?.blur();tab=ds.tab;armed=null;edit=null;history.replaceState(null,"","#"+tab);scrollTo(0,0);schedule()}
  else if(ds.week!==undefined){cur=+ds.week?iso(addDays(parse(cur),+ds.week)):iso(monday(new Date()));schedule()}
  else if(ds.inc){patch("semaines",cur,{c:{[ds.inc]:Math.max(0,(weekDoc(cur).c[ds.inc]||0)+ +ds.n)}})}
@@ -1411,5 +1454,6 @@ async function chargerBase(){
 
 })();
 </script>
+<div id="pres" hidden><button id="presX" type="button" onclick="quitterPres()" aria-label="Quitter la présentation">✕</button><iframe id="presF" title="Simulateur et présentation Recrutement"></iframe></div>
 </body>
 </html>
