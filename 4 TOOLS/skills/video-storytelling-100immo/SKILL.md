@@ -20,6 +20,7 @@ Référence validée : `Vidéos finies/Déjà postées/2026-11-26 Coulisses 100%
 
 Quentin refuse les infos clés lâchées au hasard : le texte raconte une histoire continue, pensée pour le watch time.
 
+0. **Triple hook obligatoire** ([[Nectar appliqué]] section 2) avant la 8e seconde, voix et écran.
 1. **Accroche intrigante** : un fait fort ("cette maison est **vendue**").
 2. **Question ouverte** aussitôt ("alors pourquoi je la **présente** encore ?"), sans réponse immédiate.
 3. **La scène** : qui est là, ce que Quentin fait, les coulisses.

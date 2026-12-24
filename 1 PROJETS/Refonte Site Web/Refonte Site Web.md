@@ -42,3 +42,9 @@ Depuis la reprise du domaine par APIMO, certains destinataires reçoivent mal le
 - APIMO a ajouté un enregistrement générique `*` : tout sous-domaine (`mail.`, `smtp.`) pointe vers son serveur web. À garder en tête pour tout paramétrage de messagerie
 - Les mails envoyés depuis APIMO ou Whise ne portent pas de signature DKIM au nom du domaine
 - À faire : vérifier que le DKIM est « actif » dans Google Admin, puis passer le DMARC en `p=quarantine`
+
+## Panne du domaine (16/12/2026)
+
+- Site et mails hors service : domaine suspendu par Gandi (`clientHold`) à 11 h 03, l'adresse du contact propriétaire (Gmail personnel de Quentin, mise en place par APIMO le 16/11) n'ayant pas été validée
+- Réglé par le lien de validation reçu sur ce Gmail (expéditeur `noreply@domainnameverification.net`) : suspension levée à 13 h 18, service rétabli à 15 h 26
+- À retenir : après tout changement de contact ou transfert du domaine, valider aussitôt le mail de Gandi

@@ -1,7 +1,7 @@
 ---
 type: nectar
 status: en cours
-source: "[[Dotcom Secrets]] - Russell Brunson"
+source: "Dotcom Secrets - Russell Brunson"
 next: "[[MOC - Copywriting et Storytelling]]"
 ---
 

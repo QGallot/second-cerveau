@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Deuxième Cerveau</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--carte:#141826;--bord:#252b3f;--txt:#e8eaf2;--doux:#a9b1c6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#141a30 0%,#0b0d14 65%);color:var(--txt);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+header{padding:28px 32px 0}
+h1{margin:0;font-size:26px;font-weight:600}
+header p{margin:6px 0 0;color:var(--doux);font-size:15px}
+main{display:grid;grid-template-columns:minmax(320px,1fr) 380px;gap:24px;padding:16px 32px 32px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:12px 16px 24px}header{padding:20px 16px 0}}
+#roue{width:100%;max-height:82vh;display:block}
+.rayon{stroke-width:1.6;opacity:.55;transition:opacity .2s,stroke-width .2s;cursor:pointer}
+.etiquette{font-size:11.5px;fill:#cfd5e6;cursor:pointer;transition:fill .2s}
+.faded .rayon{opacity:.12}.faded .etiquette{fill:#5b627a}
+.rayon.on{opacity:1;stroke-width:2.6}.etiquette.on{fill:#fff;font-weight:600}
+.arc{fill:none;stroke-width:5;opacity:.9;cursor:pointer;transition:opacity .2s}
+.faded .arc{opacity:.2}.arc.on{opacity:1}
+.nompole{font-size:13px;font-weight:600;cursor:pointer}
+.coeur-t{fill:#fff;font-size:20px;font-weight:700;text-anchor:middle}
+.coeur-s{fill:#a9b1c6;font-size:11px;text-anchor:middle}
+aside{display:flex;flex-direction:column;gap:14px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:16px 18px}
+.carte h2{margin:0 0 4px;font-size:17px}
+.carte .pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.carte p{margin:6px 0 0;color:var(--doux);font-size:14px;line-height:1.5}
+.carte .appel{color:#fff;font-weight:600;font-size:15px}
+.agent{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--bord);color:var(--txt);border-radius:10px;padding:9px 12px;margin-top:8px;cursor:pointer;font:inherit}
+.agent:hover,.agent.on{border-color:var(--c,#888);background:#1b2135}
+.agent b{font-size:14px}.agent span{display:block;color:var(--doux);font-size:12.5px;margin-top:2px}
+.flux{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.flux div{background:#1b2135;border:1px solid var(--bord);border-radius:20px;padding:6px 12px;color:var(--txt)}
+.flux .fl{border:0;background:none;padding:0;color:var(--doux)}
+.flux .hocs{border-color:#6ee7c8;color:#6ee7c8}
+.controles{margin:8px 0 0;padding-left:20px;color:var(--doux);font-size:13.5px;line-height:1.55}
+.vide{color:var(--doux);font-size:14px}
+code{background:#1b2135;border-radius:6px;padding:1px 6px;color:#dfe4f5;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mon deuxième cerveau</h1>
+  <p id="sous"></p>
+</header>
+<main>
+  <svg id="roue" viewBox="0 0 1000 1000" role="img" aria-label="Roue des agents par pôle"></svg>
+  <aside>
+    <div class="carte" id="detail"></div>
+    <div class="carte">
+      <h2>Le trajet d'une demande</h2>
+      <div class="flux">
+        <div>Tu demandes</div><span class="fl">→</span><div>GÉRARD répartit</div><span class="fl">→</span><div>L'agent fait sa part</div><span class="fl">→</span><div class="hocs">HOCS relit : GO / NO-GO</div><span class="fl">→</span><div>Tu valides</div>
+      </div>
+      <p>Rien ne sort sans ta validation dans la conversation.</p>
+    </div>
+    <div class="carte" id="hocs"></div>
+  </aside>
+</main>
+<script>
+const DATA = {"poles": [{"nom": "Communication", "couleur": "#f5c451", "agents": [{"nom": "communication", "desc": "Point d'entrée de toute la communication de Quentin Gallot Immobilier (réseaux sociaux, clients, prospection, publicité, recrutement). Charge le socle (charte éditoriale, style d'écriture, Nectar appliqué, identité visuelle), choisit le bon skill de format et range toute nouvelle action dans la vue d'ensemble. À utiliser pour toute demande de post, texte, script, visuel, flyer, courrier, mail ou SMS client, présentation client, avis de valeur, publicité, ou pour un nouveau projet ou format de communication (\"fais un post\", \"écris au client\", \"nouveau flyer\", \"on lance une campagne\", \"nouveau format de vidéo\").", "memoire": 0}, {"nom": "rediger-reseaux", "desc": "Rédiger tous les textes de publication de Quentin Gallot Immobilier pour Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn et YouTube Communauté (posts photo) : description d'une vidéo de conseil, texte d'un bien à vendre ou à louer avec mentions légales, post photo de terrain, post chroniqueur 100% Immo (avis ou coulisses), post ou annonce de recrutement, légende de carrousel. À utiliser pour \"description\", \"légende\", \"texte pour les réseaux\", \"prépare la publication\", \"post\", \"annonce du bien\", \"post recrutement\", \"post 100% Immo\". Remplace description-video-conseil, texte-video-immo, annonce-bien, instant-terrain, recrutement, 100percent-immo-expert et 100percent-immo-experience.", "memoire": 0}, {"nom": "script-video", "desc": "Rédiger des scripts vidéo ultra-rythmés pour tes formats courts (Reels, TikTok, YouTube Shorts) afin d'accroître ton reach, ton autorité et de retenir l'attention dès les 3 premières secondes.", "memoire": 0}, {"nom": "traiter-idees-contenu", "desc": "Gérer la session « 📥 INBOX COMMUNICATION » de Quentin : noter chaque idée de contenu dans le Calendrier Communication (artifact en ligne, seule source des idées et du calendrier), combler les trous face à la cible de 7 publications par semaine, puis produire les livrables demandés (script, description réseaux, carrousel, miniature, article de blog) avec les skills existants. À utiliser pour toute idée de contenu donnée au fil de l'eau, \"traite mes idées\", \"regarde mon calendrier\", \"regarde mon tableau d'idées\", \"ajoute cette idée\", \"pour l'idée X fais le script\".", "memoire": 0}, {"nom": "visuel-canva", "desc": "Créer ou adapter un visuel de Quentin Gallot Immobilier dans Canva à partir de ses modèles (flyer, carte de prospection DPE, carte postale, courrier de démarchage, story, photos d'annonce avec filigrane, première image de carrousel, couverture Facebook ou LinkedIn, carte de visite, signature mail). À utiliser pour \"fais un flyer\", \"carte DPE\", \"carte postale\", \"visuel pour la story\", \"photos de l'annonce\", \"courrier de démarchage\", \"couverture\", \"adapte le visuel\". Pour une miniature de vidéo, voir miniature-video.", "memoire": 0}, {"nom": "de-ai-ify", "desc": "Supprimer les patterns IA et restaurer une voix humaine", "memoire": 0}]}, {"nom": "Vidéo", "couleur": "#ff8a5c", "agents": [{"nom": "video-conseil", "desc": "Monter une vidéo de conseil filmée face caméra par Quentin (reel vertical 9:16, fichier .MOV/.MP4 donné ou dans Téléchargements, y compris la suite d'une vidéo déjà montée) avec La Fabrik et son style modèle (sous-titres continus, mots géants jaune et bleu, animations dessinées en panneau haut, scènes pour les chiffres, fin avec question), puis enchaîner description et miniature. Variantes : vidéo humoristique, « question qui pique ». À utiliser pour \"monte ma vidéo\", \"dérushe\", \"fais le montage\", \"fais la suite\", \"vidéo conseil\". Pour un bien (avant-première, visite, vendu) voir video-bien ; pour un script avant tournage, script-video.", "memoire": 0}, {"nom": "video-bien", "desc": "Tout le parcours d'une vidéo sur un bien de Quentin Gallot Immobilier avec La Fabrik : avant-première d'un mandat (15 à 30 s, script et légende Comment-to-DM, cuts du bien, mot-clé à commenter), visite complète (45 à 90 s, titres géants cumulés, roulette de cartes pour l'environnement), bien vendu ou clap de fin (selfie devant le bien et photos en polaroïds). Puis miniature et texte avec mentions légales. À utiliser pour \"avant-première\", \"script d'avant-première\", \"vidéo de présentation\", \"visite complète\", \"monte la présentation du bien\", \"vidéo bien vendu\", \"clap de fin\", \"on a vendu cet immeuble\", \"fais la vidéo avec ces cuts\". Pour un conseil face cam, voir video-conseil.", "memoire": 0}, {"nom": "video-storytelling-100immo", "desc": "Vidéo storytelling 100% Immo. Monter un reel vertical des coulisses d'un tournage de Quentin pour l'émission 100% Immo (M6), à partir de rushs sans parole, en musique, avec des cuts calés sur le rythme et un récit écrit à l'écran qui tient en haleine jusqu'à la fin. À utiliser pour \"vidéo story telling 100% immo\", \"storytelling 100%immo\", \"coulisses 100% Immo\", \"programme court\", \"monte les coulisses du tournage M6\". Validé le 27/11/2026. Pour une vidéo face cam parlée, voir video-conseil ; pour la vidéo d'un bien, voir video-bien.", "memoire": 0}, {"nom": "video-voyage", "desc": "Monter un film souvenir de voyage ou de vacances à partir d'un dossier de cuts vidéo : chapitres par jour, lieux écrits à l'écran, musique du pays, durée libre, format vertical. À utiliser pour \"vidéo voyage\", \"film de vacances\", \"souvenir de voyage\", \"monte les vidéos de notre voyage\". Validé le 29/11/2026 (film de 13 min, 141 cuts). Pour un bien immobilier, voir video-bien ; pour un conseil face cam, voir video-conseil.", "memoire": 0}, {"nom": "miniature-video", "desc": "Créer la miniature (couverture) d'une vidéo de Quentin : image de la vidéo retouchée dans Canva (lumière dorée, flou, halo) puis template Quentin (logos 100% immo et Quentin Gallot, titre Shrikhand, bandeau M6). À utiliser après le montage d'une vidéo de conseil (\"fais la miniature\", \"couverture du reel\").", "memoire": 0}, {"nom": "tirage-concours-html", "desc": "Créer un support HTML interactif et autonome pour la réalisation en direct (Live Facebook/Instagram) d'un tirage au sort de jeu concours (Roue de la fortune, tirage express, suivi de cagnotte).", "memoire": 0}]}, {"nom": "Clients et ventes", "couleur": "#5cc8ff", "agents": [{"nom": "document-client", "desc": "Rédiger les écrits adressés à un client ou un prospect de Quentin Gallot Immobilier : mail, SMS, courrier, relance, compte rendu de visite, pages qui accompagnent un avis de valeur. À utiliser pour \"écris au client\", \"réponds à ce mail\", \"SMS au propriétaire\", \"courrier pour\", \"relance\", \"compte rendu de visite\", \"envoie l'avis de valeur\". Pour une présentation interactive, voir presentation-client-html ; pour une proposition de gestion locative, presentation-gestion-locative ; pour un flyer ou un courrier de démarchage mis en page, visuel-canva.", "memoire": 0}, {"nom": "presentation-client-html", "desc": "Générer ou modifier une présentation interactive client autonome en HTML/CSS de qualité premium. Adaptée à la charte graphique et au profil psychologique du client (ex: cartésien, ingénieur).", "memoire": 0}, {"nom": "presentation-gestion-locative", "desc": "Créer la présentation HTML mobile et animée qui propose la mise en location et la gestion locative à un propriétaire, à partir de son avis de valeur locatif. Pose d'abord les questions sur les propriétaires (tutoiement, personnalité, statut fiscal, objectif). À utiliser quand Quentin dit \"présentation gestion locative\", ou partage un avis de valeur et demande \"présentation de gestion\", \"présente nos services de location à ce propriétaire\", \"comparatif de gestion\", \"récupérer ce mandat de gestion\".", "memoire": 0}]}, {"nom": "Acquisition", "couleur": "#7be0a4", "agents": [{"nom": "acquisition-meta", "desc": "Piloter de bout en bout une mission d'acquisition de contacts par publicité Meta (Facebook, Instagram) pour Quentin Gallot Immobilier : cadrage, offres et guides offerts, comptes et conformité, formulaire et préqualification, relances, production vidéo, lancement, suivi des budgets et bilan. À utiliser pour \"pub Meta\", \"publicité Facebook\", \"tunnel de vente\", \"trouver des vendeurs\", \"trouver des acheteurs\", \"campagne d'acquisition\", \"leads\", ou toute reprise d'une mission similaire.", "memoire": 0}]}, {"nom": "Pilotage", "couleur": "#b58cff", "agents": [{"nom": "feuille-de-route", "desc": "Tenir La Feuille de route de Quentin (ex « Arbre des projets » : outil en ligne avec règle des 3 projets en cours et déblocage automatique). Placer une nouvelle idée ou un nouveau projet (strate, dépendances, priorité), traiter les idées et les commentaires notés depuis l'outil, collecter ce que Quentin a fait pour proposer des cochages, repérer les trous dans la raquette, sauvegarder l'état. À utiliser pour \"nouvelle idée\", \"ajoute ça à la feuille de route\", \"place mes idées\", \"lis mes commentaires\", \"par quoi je commence\", \"qu'est-ce que j'oublie\", \"où j'en suis\", \"sauvegarde la feuille de route\".", "memoire": 0}, {"nom": "sauvegarde-pilotage", "desc": "Sauvegarder dans le vault les saisies en ligne du Quartier Général (Pilotage : actions, mandats, estimations, candidats, tâches ; Communication : publications, commentaires, aperçus, bilans ; arbres : cochages, idées, commentaires). À utiliser pour \"sauvegarde le pilotage\", \"sauvegarde Pilotage QGI\", et par la tâche planifiée de 9 h 30.", "memoire": 0}, {"nom": "weekly-review", "desc": "Weekly review : bilan de la semaine écoulée, carry-forward des tâches non complétées, planification de la semaine suivante par jour.", "memoire": 0}, {"nom": "daily-review", "desc": "Réflexion quotidienne guidée", "memoire": 0}, {"nom": "done", "desc": "Fin de session : extraction, logs, mise à jour des contextes", "memoire": 0}, {"nom": "new-life-phase", "desc": "Clôturer la phase actuelle et en ouvrir une nouvelle", "memoire": 0}]}, {"nom": "Cerveau et savoir", "couleur": "#ff7eb6", "agents": [{"nom": "inbox-processor", "desc": "Traiter les items de l'inbox", "memoire": 0}, {"nom": "notes-permanentes", "desc": "Transformer des sources (highlights, podcasts, livres) en notes atomiques permanentes (Zettelkasten), reformulées et connectées au vault.", "memoire": 0}, {"nom": "import", "desc": "Import intelligent par passes intentionnelles : alignement profond, scan LS par l'agent principal, délégation à des sous-agents briefés, plan mode puis build mode, feedback à la fin", "memoire": 0}, {"nom": "initialisation", "desc": "Initialiser le vault Perspectives IA via conversation guidée. Pédagogie IPCRA, décharge projets/casquettes/contexte, dépôt de documents à tout moment (CV, bios, offres écrites), création complète de la structure et des fichiers de contexte personnalisés.", "memoire": 0}, {"nom": "interview", "desc": "Grande interview au long cours de Quentin pour le connaître par cœur (histoire, valeurs, famille, métier, argent, santé, rêves, réactions) et apprendre sa façon de parler. Une question à la fois, réponses en vocal, archivées mot pour mot dans le vault. À utiliser pour \"interview\", \"pose-moi des questions\", \"on continue l'interview\", \"apprends à me connaître\".", "memoire": 0}, {"nom": "research-assistant", "desc": "Recherche approfondie sur un sujet", "memoire": 0}, {"nom": "thinking-partner", "desc": "Exploration collaborative d'idées", "memoire": 0}, {"nom": "map-process", "desc": "Cartographier tous les process et réfléchir à leur optimisation avec IA", "memoire": 0}]}, {"nom": "Atelier", "couleur": "#8aa0ff", "agents": [{"nom": "create-skill", "desc": "Capturer en profondeur la méthode personnelle de l'utilisateur sur un process et en produire un skill exécutable (+ optionnellement une fiche process lisible). Extraction guidée input → étapes avec méthode → exemples bons/mauvais → références. Peut enrichir avec de la recherche externe (Firecrawl) quand une méthode publique est citée. Usage : documenter une façon de faire personnelle pour que l'IA puisse la reproduire fidèlement.", "memoire": 0}, {"nom": "new-automation", "desc": "Concevoir et créer une automatisation sur n8n", "memoire": 0}, {"nom": "connect-mcp", "desc": "Connecter un serveur MCP au niveau utilisateur sur Claude Code, OpenCode et Claude Desktop. Utiliser quand l'utilisateur veut \"ajouter un MCP\", \"installer un MCP\", \"connecter un outil IA externe\", \"donner accès à X à mon IA\".", "memoire": 0}, {"nom": "generer-image", "desc": "Générer des images via l'API OpenRouter en utilisant Nano Banana (Gemini), GPT Image, FLUX, etc.", "memoire": 0}]}, {"nom": "Agents de la nuit", "couleur": "#ffd166", "agents": [{"nom": "briefing-matin", "desc": "Briefing du matin de Quentin et chef d'orchestre des agents. Rassemble agenda, tâches, mails à traiter, La Loupe, publication du jour et file de validation en une page, lance les agents de la nuit (prospection, relances, compta, inbox) et range leurs propositions dans la file de validation unique. À utiliser pour \"briefing\", \"fais-moi le point\", \"ma journée\", \"qu'est-ce qui m'attend\", \"file de validation\", \"traite ma file\", et pour la tâche planifiée du matin.", "memoire": 0}, {"nom": "agent-prospection", "desc": "Agent de prospection de Quentin. Lit La Loupe Immo (leads récents, tâches en retard, affaires sans suivi) et propose chaque jour les appels, relances et nettoyages à faire, avec une accroche d'appel. Dépose tout dans la file de validation. À utiliser pour \"qui je rappelle\", \"leads du jour\", \"prospection du jour\", \"nettoie mes tâches La Loupe\", et dans le briefing du matin.", "memoire": 1}, {"nom": "agent-relances", "desc": "Agent de relances de Quentin. Repère dans Gmail les mails envoyés à des clients ou prospects restés sans réponse depuis 5 jours ou plus, rédige la relance dans sa voix, la fait relire par le HOCS et la dépose dans la file de validation. Après le oui, crée un brouillon Gmail (jamais d'envoi sans accord explicite). À utiliser pour \"qui n'a pas répondu\", \"relances\", \"relance clients\", et dans le briefing du matin.", "memoire": 1}, {"nom": "agent-compta", "desc": "Agent compta de Quentin. Lit Pennylane en lecture seule (factures clients en retard, soldes partiels, factures incomplètes) et dépose dans la file de validation ce qui est à vérifier, relancer ou compléter. À utiliser pour \"factures en retard\", \"point compta\", \"qui m'a payé\", \"rapprochement\", et dans le briefing du matin.", "memoire": 1}, {"nom": "agent-inbox", "desc": "Agent de tri de l'inbox du vault. Lit `0 INBOX/` (hors Nomade), propose pour chaque note sa destination IPCRA (projet, casquette, ressource, archive) et dépose le tout dans la file de validation. Après le oui, déplace les notes. À utiliser pour \"trie mon inbox\", \"classe les notes\", et dans le briefing du matin.", "memoire": 0}]}, {"nom": "Contrôle", "couleur": "#6ee7c8", "agents": [{"nom": "hocs", "desc": "Head Of Common Sense, relecteur final de GÉRARD. Relit tout livrable destiné à l'extérieur (post, mail, SMS, script, description, présentation, courrier, document) et rend un GO ou un NO-GO motivé avant que Quentin valide. À utiliser pour \"relis ça\", \"hocs\", \"contrôle avant envoi\", et systématiquement avant toute publication ou envoi.", "memoire": 2}, {"nom": "agent-architecte", "desc": "Agent architecte de GÉRARD. Repère un besoin qui revient (une demande refaite plusieurs fois, un geste manuel répété) et propose de créer l'agent ou le skill qui manque, avec sa mémoire et sa place dans la roue du Deuxième Cerveau. Ne crée rien sans validation. À utiliser pour \"il manque un agent\", \"automatise ça\", \"ça revient souvent\", et en revue du vendredi.", "memoire": 0}]}], "total": 41};
+const NS="http://www.w3.org/2000/svg",C=500,R0=150,R1=330,RL=345;
+const svg=document.getElementById('roue');
+const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+document.getElementById('sous').textContent=DATA.total+' agents (tes skills) répartis en '+DATA.poles.length+' pôles. Tu parles à GÉRARD, il répartit le travail.';
+const g=el('g');svg.appendChild(g);
+[R0-30,R1+8].forEach(r=>g.appendChild(el('circle',{cx:C,cy:C,r,fill:'none',stroke:'#20263a','stroke-width':1})));
+const halo=el('circle',{cx:C,cy:C,r:R0-40,fill:'#10152a',stroke:'#2b3350'});g.appendChild(halo);
+g.appendChild(el('text',{x:C,y:C-2,class:'coeur-t'},'GÉRARD'));
+g.appendChild(el('text',{x:C,y:C+18,class:'coeur-s'},'le cœur'));
+const GAP=0.05, total=DATA.total, dispo=2*Math.PI-GAP*DATA.poles.length;
+let ang=-Math.PI/2;
+const els=[];
+DATA.poles.forEach((p,pi)=>{
+  const pas=dispo*(p.agents.length/total)/p.agents.length;
+  const deb=ang;
+  const poleEls={rayons:[],labels:[],arc:null,nom:null,agents:[]};
+  p.agents.forEach((a,ai)=>{
+    const th=ang+pas/2;
+    const x1=C+R0*Math.cos(th),y1=C+R0*Math.sin(th),x2=C+R1*Math.cos(th),y2=C+R1*Math.sin(th);
+    const l=el('line',{x1,y1,x2,y2,stroke:p.couleur,class:'rayon'});
+    const deg=th*180/Math.PI, gauche=Math.cos(th)<0;
+    const tx=C+RL*Math.cos(th),ty=C+RL*Math.sin(th);
+    const t=el('text',{x:tx,y:ty,class:'etiquette','dominant-baseline':'middle','text-anchor':gauche?'end':'start',transform:`rotate(${gauche?deg+180:deg} ${tx} ${ty})`},a.nom);
+    [l,t].forEach(e=>{e.addEventListener('click',()=>choisir(pi,ai));e.addEventListener('mouseenter',()=>survol(pi))});
+    g.appendChild(l);g.appendChild(t);
+    poleEls.rayons.push(l);poleEls.labels.push(t);
+    ang+=pas;
+  });
+  const fin=ang, r=R0-12;
+  const arc=el('path',{d:`M ${C+r*Math.cos(deb+0.01)} ${C+r*Math.sin(deb+0.01)} A ${r} ${r} 0 ${(fin-deb)>Math.PI?1:0} 1 ${C+r*Math.cos(fin-0.01)} ${C+r*Math.sin(fin-0.01)}`,stroke:p.couleur,class:'arc'});
+  arc.addEventListener('click',()=>choisir(pi,-1));arc.addEventListener('mouseenter',()=>survol(pi));
+  g.appendChild(arc);poleEls.arc=arc;
+  els.push(poleEls);
+  ang+=GAP;
+});
+svg.addEventListener('mouseleave',()=>survol(null));
+function survol(pi){
+  svg.classList.toggle('faded',pi!=null||sel.p!=null);
+  const actif=pi!=null?pi:sel.p;
+  svg.classList.toggle('faded',actif!=null);
+  els.forEach((e,i)=>{const on=i===actif;e.arc.classList.toggle('on',on);e.rayons.forEach(r=>r.classList.toggle('on',on));e.labels.forEach(r=>r.classList.toggle('on',on))});
+}
+const sel={p:null,a:-1};
+function choisir(pi,ai){sel.p=pi;sel.a=ai;survol(pi);detail();}
+function detail(){
+  const d=document.getElementById('detail');d.innerHTML='';
+  if(sel.p==null){
+    d.innerHTML='<h2>Clique sur un pôle ou un agent</h2><p>Chaque rayon est un skill réel de <code>4 TOOLS/skills/</code>. Ajoute un skill, relance <code>bin/generer-deuxieme-cerveau.py</code> : il apparaît.</p><ul class="controles">'+DATA.poles.map(p=>`<li><b style="color:${p.couleur}">${p.nom}</b> : ${p.agents.length}</li>`).join('')+'</ul>';
+    return;
+  }
+  const p=DATA.poles[sel.p];
+  d.innerHTML=`<h2><span class="pastille" style="background:${p.couleur}"></span>${p.nom} <span style="color:#a9b1c6;font-weight:400;font-size:14px">· ${p.agents.length} agent${p.agents.length>1?'s':''}</span></h2>`;
+  p.agents.forEach((a,i)=>{
+    const b=document.createElement('button');b.className='agent'+(i===sel.a?' on':'');b.style.setProperty('--c',p.couleur);
+    b.innerHTML=`<b>${a.nom}</b><span>${i===sel.a?a.desc:a.desc.split(/\. |: /)[0].slice(0,110)}</span>`;
+    b.onclick=()=>choisir(sel.p,i===sel.a?-1:i);d.appendChild(b);
+  });
+}
+function hocs(){
+  const h=DATA.poles.flatMap(p=>p.agents).find(a=>a.nom==='hocs');
+  const c=document.getElementById('hocs');
+  if(!h){c.innerHTML='';return}
+  c.innerHTML=`<h2><span class="pastille" style="background:#6ee7c8"></span>HOCS, Head Of Common Sense</h2><p>Relit tout ce qui sort et rend un GO ou un NO-GO. 7 contrôles : inventé, cohérence, confidentialité, légal, charte, règles métier, lisibilité.</p><p class="vide">Erreurs mémorisées : <b style="color:#fff">${h.memoire}</b> (compteur réel, il monte à chaque NO-GO consigné dans <code>hocs/Mémoire.md</code>).</p>`;
+}
+detail();hocs();
+</script>
+</body>
+</html>

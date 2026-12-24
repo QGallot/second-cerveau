@@ -7,7 +7,7 @@ deadline: 2026-12-31
 
 # Cockpit Actions & Pilotage Duo
 
-> [!info] Depuis le 05/12/2026, Pilotage vit dans le [[Hub QGI]] (données copiées, sauvegarde de 9 h 30 rebranchée). L'ancien Pilotage QGI ne reçoit plus de saisies.
+> [!info] Depuis le 05/12/2026, Pilotage vit dans [[Mon Bureau]] (données copiées, sauvegarde de 9 h 30 rebranchée). L'ancien Pilotage QGI ne reçoit plus de saisies.
 
 ## V2 (27/11/2026) : Pilotage QGI
 
@@ -128,10 +128,15 @@ Résultat : 33 ventes, **72 vraies estimations** (1,6 par semaine), environ **57
 
 Première sauvegarde : 01/12/2026.
 
+### Relances d'estimation (décision de Quentin, 14/12/2026)
+
+- Objectif : **3 par semaine**.
+- Une relance compte quand les clients ont répondu.
+
 ### À définir
 
 - [ ] Mettre à jour la primo liste
-- [ ] Objectif hebdomadaire de relances d'estimation
+- [x] Objectif hebdomadaire de relances d'estimation : 3 (14/12)
 - [ ] Volumes : nouvelles rencontres, réseaux sociaux, clients VIP
 - [ ] Réseau pro et actions de visibilité à trier
 - [ ] Partager l'outil avec Lydie et vérifier qu'elle peut enregistrer (reporté le 01/12 : Quentin gère seul la saisie pour l'instant)

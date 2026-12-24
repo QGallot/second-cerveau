@@ -4,7 +4,7 @@
 **Déclencheur :** Préparation d'un rendez-vous client à fort enjeu (ex : Maxence PIERRE).
 **Temps estimé :** 1h à 2h (ou quelques minutes par l'IA via le skill associé).
 **Casquettes / projets :** [[Communication]], [[Refonte Site Web]]
-**Skill lié :** [[SKILL - presentation-client-html]]
+**Skill lié :** [[4 TOOLS/skills/presentation-client-html/SKILL|SKILL - presentation-client-html]]
 
 ---
 

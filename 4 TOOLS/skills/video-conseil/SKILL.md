@@ -1,6 +1,6 @@
 ---
 name: video-conseil
-description: Monter une vidéo de conseil filmée face caméra par Quentin (reel vertical 9:16, fichier .MOV/.MP4 donné ou dans Téléchargements, y compris la suite d'une vidéo déjà montée) avec La Fabrik et son style modèle (sous-titres continus, mots géants jaune et bleu, cartes motion en panneau haut, scènes pour les chiffres, fin avec question), puis enchaîner description et miniature. Variantes : vidéo humoristique, « question qui pique ». À utiliser pour "monte ma vidéo", "dérushe", "fais le montage", "fais la suite", "vidéo conseil". Pour un bien (avant-première, visite, vendu) voir video-bien ; pour un script avant tournage, script-video.
+description: Monter une vidéo de conseil filmée face caméra par Quentin (reel vertical 9:16, fichier .MOV/.MP4 donné ou dans Téléchargements, y compris la suite d'une vidéo déjà montée) avec La Fabrik et son style modèle (sous-titres continus, mots géants jaune et bleu, animations dessinées en panneau haut, scènes pour les chiffres, fin avec question), puis enchaîner description et miniature. Variantes : vidéo humoristique, « question qui pique ». À utiliser pour "monte ma vidéo", "dérushe", "fais le montage", "fais la suite", "vidéo conseil". Pour un bien (avant-première, visite, vendu) voir video-bien ; pour un script avant tournage, script-video.
 ---
 
 # Skill : Vidéo de conseil
@@ -50,14 +50,25 @@ Quand Quentin dit "fais la suite" ou "qui fait suite à la précédente" :
 ## Dynamisme et motion design (validé le 26/11/2026)
 
 - **Panneau haut** : chaque carte motion porte `"panneau": true`. L'image descend (rognée en haut) et la carte occupe toute la largeur au-dessus. Une carte ne couvre jamais le visage ni un mot géant. Réglages facultatifs : `panneau_dy` (190), `panneau_crop` (430), `panneau_h` (462 pour laisser le visage entier) ; vérifier sur images fixes que les cheveux et les mains levées ne sont pas coupés.
-- **Cartes** : aux moments clés (énumération, argument, parcours), une à la fois, uniquement les mots de Quentin. Environ 5 pour 1 min 45. Éviter le panneau presque vide : au moins 2 éléments qui arrivent vite. Carte avec `"question"` et `"immediat": true` : affichée dès la première image.
+- **Animations dessinées, jamais de listes à puces** (refusées le 16/12/2026, « barbant ») : voir la section suivante. Carte avec `"question"` et `"immediat": true` : affichée dès la première image.
 - **Zooms et dézooms** : `cadrage` = `[{ "a": index du mot, "z": 1.0 à 1.17 }]`. Montée sur les moments forts, retour à 1,0 dans les passages calmes et pendant les cartes. Mouvement d'environ 0,7 s. Au-delà de 1,17 l'image devient floue.
 - **Briques du 01/12/2026** : `remplacements` `[{ "de", "a", "texte" }]` affiche « 300 000 € » à la place de « trois cent mille euros » ; scène `"type": "prix"` (prix empilés, `barre_a` barre un prix au mot voulu, `"style": "vrai"` pour le prix final en jaune, `"icone": "maison"` pour un prix seul) ; scène `"type": "barres"` (comparaison d'estimations, `badge` pour l'écart, `tampon` pour une question en tampon rouge).
+
+## Animations du panneau haut (validé le 16/12/2026, « Je préfère largement ! »)
+
+Chaque moment clé est raconté par une **scène dessinée qui bouge** (personnages, objets, jauges), presque sans texte : une étiquette courte reprise des mots de Quentin au plus. Référence : [[2026-11-27 Trois offres pour le même bien]] (essai `videos/2026-12-16-trois-offres-motion`, 8 scènes pour 2 min 11).
+
+- **Dans le plan** : `{ "de", "a", "panneau": true, "motion": "<nom>", "titre": "<nom>", "items": [{ "a": mot, "texte": "" }] }`. Chaque item déclenche une étape de la scène et son bruitage.
+- **Code** : `~/Documents/Mes vidéos/montage/animations.js`, chargé après le moteur. Bruitages par étape : table `SONS_MOTION` de `montage/monter.mjs`.
+- **Scènes disponibles** (étapes dans l'ordre des items) : `bagarre` (dispute, coups, jauge, bon prix, hausse barrée), `balance` (vendeur, acheteur, équilibre), `surenchere` (montée des prix, rétractation, plans B et C, écroulement), `adorent` (maison, cœurs, liens, « € ? »), `montant` (prix estimé, enveloppes), `regle` (étape 0 libre, plus élevée, garanties, couronne), `offres` (une dépasse, garanties), `resultat` (étape 0 libre, compris, vendeurs, ravis).
+- **Nouveau sujet** : dessiner les scènes qui manquent dans `animations.js` et ajouter leur ligne dans `SONS_MOTION`, puis les lister ici. Réutiliser une scène seulement si elle colle à la phrase dite.
+- **Contrôle** : une image fixe par étape, avant le rendu.
 
 ## Variante : vidéo humoristique (validé le 02/12/2026)
 
 Anecdote drôle, autodérision, coulisses (exemple : [[2026-12-02 Pantalon clair]], relevé de compteur) :
 - **Peu de mots géants** : 2 au plus (le hook et la chute).
+- **Triple hook obligatoire** ([[Nectar appliqué]] section 2) avant la 8e seconde, voix et écran.
 - **Émojis géants** à la place : un par image forte de l'histoire, `"couleur": "emoji"`, `taille` 400, `y` 1350, `devant: true`, sans ligne haut ni bas.
 - **Pas de motion design** (ni carte, ni scène) : seule la carte de fin reste.
 - Contrôler que l'émoji se voit sur les vêtements : un émoji sombre sur un pull gris disparaît (🕳️ et 🐾 refusés), le remplacer.
@@ -78,7 +89,7 @@ Quand Quentin répond face caméra à une question posée (série « sujets sens
 
 Règles générales et volume : [[Socle montage]] section 6. Propre au conseil :
 - **Départ énergique** : sauter l'introduction qui monte en crescendo. Mesurer le volume par tranches (`volumedetect`), couper à partir du passage plein avec un fondu d'entrée de 0,8 s, enregistrer sous `sons/<titre>-energique.mp3`.
-- Titre retenu : « Modern Tech » de The_Mountain (Pixabay 171580), départ à 24 s.
+- Piocher dans `sons/musiques/` : `energique-vlog-the-mountain.mp3` (retenu) ou `energique-indie-rock-bombinsound.mp3`. « Modern Tech » est abandonné (Content ID).
 
 ## Pièges propres au conseil
 

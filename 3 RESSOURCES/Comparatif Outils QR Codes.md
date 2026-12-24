@@ -9,7 +9,7 @@ Cette note synthétise les recherches et analyses pour le choix d'un générateu
 
 ---
 
-## 1. Solution Recommandée : [[Dub.co]] (ou [[Short.io]])
+## 1. Solution Recommandée : Dub.co (ou Short.io)
 
 Plutôt qu'un générateur de QR codes classique, l'approche moderne consiste à utiliser un réducteur de liens professionnel. Chaque lien généré dispose automatiquement d'un QR code dynamique haute résolution (SVG/PNG/PDF).
 

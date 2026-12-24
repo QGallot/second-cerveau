@@ -10,6 +10,8 @@ Visite guidée officielle, à la parution du bien sur tous les canaux. Elle alli
 3. Les prestations techniques remarquables (cheminée, rénovation, rangements).
 4. Qui présente : Quentin Gallot ou Lydie Sabiaux.
 
+**Triple hook obligatoire** ([[Nectar appliqué]] section 2) avant la 8e seconde, voix et écran.
+
 **Livrable** : script en double colonne (45 à 90 s) : hook immersif et émotionnel, parcours de visite scénarisé (séquences parlées et coupes de pièces), Quentin en guide expert (Slippery Connectors), appel chaleureux à programmer une visite privée. Style valorisant et élégant pour le vendeur.
 
 ## Partie 2 : Montage (après le tournage)

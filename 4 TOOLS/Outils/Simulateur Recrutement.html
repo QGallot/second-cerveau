@@ -2721,7 +2721,23 @@
                 note: "Annoncé « 80 % + cap » (maformationimmo). Pack et plafond non publiés pour la France : 80 % sans pack chargé, à ajuster."
             }
         });
-        const COMPETITOR_PRESET_ORDER = ['iad','safti','bsk','proprietes','human','efficity','capi','optimhome','exp','megagence'];
+        COMPETITOR_PRESETS.safti2014 = {
+            label: "SAFTI 2014",
+            name: "SAFTI (ancienne grille 2014)",
+            packMonthly: 199,
+            fraisCom: 1500,
+            tiers: [
+                { max: 38000, rate: 70 },
+                { max: 58000, rate: 75 },
+                { max: 73000, rate: 80 },
+                { max: 89000, rate: 85 },
+                { max: 140000, rate: 90 },
+                { max: 190000, rate: 95 },
+                { max: Infinity, rate: 99 }
+            ],
+            note: "Grille officielle du document de base SAFTI enregistré par l'AMF le 18/09/2014 (n° I.14-057, p. 54), par tranche et par année civile. Pack 99 € HT les 3 premiers mois puis 199 € HT, offert 1 mois si plus de 9 000 € TTC d'honoraires le mois précédent (non simulé : à déduire à la main). Grille possiblement modifiée entre 2014 et la grille actuelle : vérifier avec le candidat."
+        };
+        const COMPETITOR_PRESET_ORDER = ['iad','safti','safti2014','bsk','proprietes','human','efficity','capi','optimhome','exp','megagence'];
         // Notes et promotions en cours (relevé du 14/11/2026)
         COMPETITOR_PRESETS.iad.note = "Relevé 14/11/2026 : pack 166,58 € (packs 99 € et 19,90 € aussi cités), 69 / 75 / 80 / 85 %, frais 190 / 240 / 290 € par vente. Promo : Starter+ 99 €/mois pendant 6 mois (valable jusqu'au 30/06/2027).";
         COMPETITOR_PRESETS.safti.note = "Paliers confirmés sur le site SAFTI. Pack 159 € non publié officiellement. Aucune promo confirmée.";

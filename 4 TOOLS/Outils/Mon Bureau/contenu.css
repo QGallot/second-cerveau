@@ -1,0 +1,39 @@
+#absApp{color:var(--ink);padding:14px 12px}
+#absApp h2{color:var(--blue);font-size:22px;margin:0}
+#absApp h3{font:700 16px var(--display);margin:26px 0 4px}
+#absApp .sous{color:var(--mut);font-size:14px;margin:0 0 10px}
+#absApp .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#absApp .carre{aspect-ratio:1;border:0;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;font:700 15px/1.25 var(--display);overflow:hidden}
+#absApp .carre b{font:400 30px/1 var(--brand)}
+#absApp .carre small{font:600 12px/1.3 var(--body)}
+#absApp .carre.on{outline:4px solid var(--ink);outline-offset:2px}
+#absApp .carre:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+/* chaque couleur impose sa couleur de texte, en clair comme en sombre */
+#absApp .c0{background:#1a5873;color:#fff}
+#absApp .c1{background:#fdb92e;color:#102a36}
+#absApp .c2{background:#ff68c4;color:#102a36}
+#absApp .c3{background:#1f7a4d;color:#fff}
+#absApp .c4{background:#6b4bb8;color:#fff}
+#absApp .c5{background:#c4472a;color:#fff}
+#absApp .c6{background:#8fd3ee;color:#102a36}
+#absApp .c7{background:#102a36;color:#fff}
+#absApp .detail{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+#absApp .detail h4{font:700 16px var(--display);margin-bottom:6px}
+#absApp .detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+#absApp .detail dt{color:var(--mut);font-weight:700}
+#absApp textarea{display:block;width:100%;min-height:80px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px var(--body)}
+#absApp .etat{font-size:13px;color:var(--mut);margin-top:6px}
+#absApp .jauge{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+#absApp input[type=range]{width:100%;margin:10px 0;accent-color:#ff68c4}
+#absApp .chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#absApp .chiffres div{border-radius:14px;padding:10px;font:600 12px/1.3 var(--body)}
+#absApp .chiffres b{display:block;font:400 30px/1.1 var(--brand)}
+#absApp .top5{list-style:none;font-size:14px}
+#absApp .top5 li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+/* maquettes carrées des styles */
+#absApp .maq{aspect-ratio:1;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font:700 14px/1.25 var(--display)}
+#absApp .maq em{font-style:normal;font:400 44px/1 var(--brand)}
+#absApp .maq .carte{background:#fff;color:#1a5873;border-radius:10px;padding:7px 10px;font-size:12px}
+#absApp .maq .src{font:600 10px var(--body)}
+#absApp .legende{font-size:13px;margin-top:6px}
+@media(max-width:480px){#absApp .grille{grid-template-columns:repeat(2,1fr)}}

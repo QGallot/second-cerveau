@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette accueil, Le Quartier Général</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e2a37;--mut:#45606d;--blue:#1a5873;--gold:#fdb92e;--pink:#e0489f;--ok:#17704a;--track:rgba(26,88,115,.14);
+--glass:rgba(255,255,255,.66);--edge:rgba(255,255,255,.9);--shadow:0 14px 34px -18px rgba(14,58,78,.45);
+--fond:radial-gradient(60rem 42rem at 100% 0%,#ffe2a4 0,transparent 60%),radial-gradient(60rem 48rem at 0% 100%,#8fd0d6 0,transparent 65%),linear-gradient(135deg,#a9d3e0,#e8f3f5 55%,#cfe7e6);
+--side:linear-gradient(180deg,#14495f,#0d2f3f)}
+:root[data-theme="dark"]{--ink:#eef6f9;--mut:#a9c3ce;--blue:#7cc4e0;--pink:#ff8fd3;--ok:#6fe0a6;--track:rgba(255,255,255,.12);
+--glass:rgba(20,48,62,.62);--edge:rgba(255,255,255,.12);--shadow:0 16px 36px -18px rgba(0,0,0,.8);
+--fond:radial-gradient(60rem 42rem at 100% 0%,#4a3c17 0,transparent 60%),radial-gradient(60rem 48rem at 0% 100%,#12555f 0,transparent 65%),linear-gradient(135deg,#0d2a37,#0b1b23 55%,#0e2b30);
+--side:linear-gradient(180deg,#0f3647,#08202c);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 "Open Sans",sans-serif;color:var(--ink);background:var(--fond) fixed;min-height:100vh;display:flex}
+nav{width:212px;flex:none;background:var(--side);color:#fff;padding:20px 12px;position:sticky;top:0;height:100vh}
+.logo{font:400 23px Shrikhand,cursive;color:var(--gold);line-height:1.1;padding:0 8px 22px}
+.logo b{display:block;font:700 15px Poppins,sans-serif;color:#fff}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;color:#d3e6ee;margin-bottom:4px}
+nav a.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+nav svg,.ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-width:0;padding:22px 26px 40px;max-width:1500px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font:700 26px Poppins,sans-serif}
+.sub{color:var(--mut)}
+button{font:600 13px "Open Sans",sans-serif;border:1px solid var(--edge);background:var(--glass);color:var(--ink);border-radius:12px;padding:9px 14px;cursor:pointer}
+button.main{background:#1a5873;border-color:#1a5873;color:#fff}
+.tag{display:inline-block;background:#fdb92e;color:#2b1d00;font:700 12px "Open Sans";border-radius:20px;padding:4px 11px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);padding:18px;min-width:0;animation:in .5s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card:nth-child(n+5){animation-delay:.12s}
+.card:nth-child(n+7){animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.k{grid-column:span 3}.g{grid-column:span 8}.d{grid-column:span 4}.t{grid-column:span 4}
+h2{font:700 15px Poppins,sans-serif;margin-bottom:12px}
+.ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--track);color:var(--blue)}
+.lab{color:var(--mut);font-weight:600;margin-top:12px}
+.num{font:700 36px/1.15 Poppins,sans-serif}
+.num small{font:600 15px "Open Sans";color:var(--mut)}
+.jauge{height:8px;border-radius:8px;background:var(--track);margin-top:10px;overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.delta{font:700 12px "Open Sans";color:var(--ok)}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg text{fill:var(--mut);font:600 11px "Open Sans"}
+svg text.v{fill:var(--ink)}
+.bar{fill:var(--blue)}
+.hit{fill:transparent;cursor:default}
+g:hover .bar{opacity:.75}
+.tip{opacity:0;pointer-events:none}
+g:hover .tip{opacity:1}
+.donut{position:relative;width:170px;margin:4px auto 10px}
+.donut div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 30px Poppins}
+.donut div small{font:600 12px "Open Sans";color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--track)}
+.row:first-of-type{border-top:0}
+.row input{width:17px;height:17px;accent-color:#1a5873;flex:none}
+.row .sp{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.visu{border-radius:14px;height:120px;background:linear-gradient(135deg,#1a5873,#2f8c99 60%,#fdb92e);color:#fff;display:flex;align-items:flex-end;padding:12px;font:700 16px Poppins;margin-bottom:12px}
+@media (max-width:1100px){.k{grid-column:span 6}.g,.d{grid-column:span 12}.t{grid-column:span 6}}
+@media (max-width:700px){body{display:block}nav{display:none}main{padding:16px}.k{grid-column:span 6}.t{grid-column:span 12}.num{font-size:28px}.card{padding:14px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+ <div class="logo">Le Quartier<b>Général</b></div>
+ <a class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>Aujourd'hui</a>
+ <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Productivité</a>
+ <a><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l8 5V5L7 10H4a1 1 0 0 0-1 1ZM19 9a4 4 0 0 1 0 6"/></svg>Communication</a>
+ <a><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 0 5 5l-9 9a2.8 2.8 0 0 1-4-4l9-9"/></svg>Outils</a>
+</nav>
+<main>
+ <div class="top">
+  <div><h1>Bonjour Quentin</h1><div class="sub">Mercredi 23 décembre 2026, semaine 52</div></div>
+  <div class="line"><span class="tag">Maquette : chiffres d'exemple</span><button id="th">Thème sombre</button><button class="main">Saisir mes chiffres</button></div>
+ </div>
+ <div class="grid">
+  <section class="card k"><div class="line"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M19 15a7 7 0 0 1 3 6"/></svg></span><span class="delta">▲ 6 sur la semaine 51</span></div><div class="lab">Contacts</div><div class="num">38 <small>sur 57</small></div><div class="jauge"><i style="width:67%"></i></div></section>
+  <section class="card k"><div class="line"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span></div><div class="lab">Cartes distribuées</div><div class="num">420 <small>sur 600</small></div><div class="jauge"><i style="width:70%"></i></div></section>
+  <section class="card k"><div class="line"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></svg></span></div><div class="lab">Vraies estimations</div><div class="num">1 <small>sur 1,6</small></div><div class="jauge"><i style="width:62%"></i></div></section>
+  <section class="card k"><div class="line"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg></span></div><div class="lab">Relances d'estimation</div><div class="num">7 <small>sans objectif</small></div></section>
+
+  <section class="card g"><h2>Contacts par semaine</h2><svg class="chart" id="bars" viewBox="0 0 720 230" role="img" aria-label="Contacts par semaine, objectif 57"></svg></section>
+  <section class="card d"><h2>Publications de la semaine</h2>
+   <div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="5 publications sur 7"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="224.4 314.2" transform="rotate(-90 60 60)"/></svg><div>5/7<small>publiées</small></div></div>
+   <p class="sub" style="text-align:center">Encore 2 à sortir avant dimanche</p>
+  </section>
+
+  <section class="card t"><h2>Publication du jour</h2><div class="visu">Exemple de publication</div><div class="line"><span class="sub">Prévue à 18 h</span><button class="main">Ouvrir la fiche</button></div></section>
+  <section class="card t"><h2>Ma routine du jour</h2>
+   <p class="sub">Rien de prévu ce mercredi.</p>
+   <label class="row" style="margin-top:8px"><input type="checkbox">Demain : distribution des cartes génériques à deux, 2 h 30</label>
+  </section>
+  <section class="card t"><h2>Candidats à suivre</h2>
+   <div class="row">Candidat A<span class="sp">Entretien, jeudi</span></div>
+   <div class="row">Candidat B<span class="sp">Flash call, vendredi</span></div>
+   <div class="row">Candidat C<span class="sp">Contacté, lundi</span></div>
+  </section>
+ </div>
+</main>
+<script>
+(()=>{
+const data=[["S49",29],["S50",44],["S51",32],["S52",38]],but=57,max=65,H=190,x0=34,W=680,pas=W/data.length,y=v=>H-v/max*H+10;
+let s="";
+[0,20,40,60].forEach(v=>s+=`<line x1="${x0}" x2="720" y1="${y(v)}" y2="${y(v)}" stroke="var(--track)"/><text x="0" y="${y(v)+4}">${v}</text>`);
+data.forEach(([n,v],i)=>{const cx=x0+pas*i+pas/2,l=cx-28,t=y(v),b=y(0);
+ s+=`<g><rect class="hit" x="${x0+pas*i}" y="0" width="${pas}" height="${b}"/><path class="bar" d="M${l} ${b}V${t+6}q0-6 6-6h44q6 0 6 6V${b}Z"/><text class="v" x="${cx}" y="${t-7}" text-anchor="middle">${v}</text><text x="${cx}" y="220" text-anchor="middle">${n}</text><text class="tip v" x="${cx}" y="${t-22}" text-anchor="middle">${Math.round(v/but*100)} % de l'objectif</text></g>`});
+s+=`<line x1="${x0}" x2="720" y1="${y(but)}" y2="${y(but)}" stroke="var(--pink)" stroke-width="2" stroke-dasharray="6 5"/><text x="720" y="${y(but)-6}" text-anchor="end">Objectif 57</text>`;
+document.getElementById("bars").innerHTML=s;
+const th=document.getElementById("th"),r=document.documentElement;
+const set=d=>{r.dataset.theme=d?"dark":"light";th.textContent=d?"Thème clair":"Thème sombre"};
+th.onclick=()=>set(r.dataset.theme!=="dark");
+set(location.hash==="#sombre");
+})();
+</script>
+</body>
+</html>

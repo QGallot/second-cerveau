@@ -71,7 +71,9 @@ L'IA doit adapter le style, l'aération et la longueur de la description selon c
 
 Pour garantir une esthétique agréable, aérée et homogène (adaptée de tes meilleurs exemples), la structure doit suivre ce schéma précis :
 
-1. **Le Header (Tête de publication) :**
+0. **Triple hook** ([[Nectar appliqué]] section 2) : trois lignes en tête, avant le header.
+
+1. **Le Header (après le triple hook) :**
    - Émojis de maison encadrant le titre de l'agence (ou de l'exclusivité uniquement si mandat exclusif) : `🏠 Quentin Gallot Immobilier 🏠` ou `🏠 Exclusivité Quentin Gallot Immobilier 🏠`.
    - Titre du type de bien en majuscules (ex : `MAISON SEMI-PLAIN-PIED`).
 2. **L'Accroche :**

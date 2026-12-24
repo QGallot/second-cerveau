@@ -1,7 +1,7 @@
 ---
 type: nectar
 status: en cours
-source: "[[The Adweek Copywriting Handbook]] - Joseph Sugarman"
+source: "The Adweek Copywriting Handbook - Joseph Sugarman"
 next: "[[MOC - Copywriting et Storytelling]]"
 ---
 

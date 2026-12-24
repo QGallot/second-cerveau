@@ -1,0 +1,27 @@
+#projetsApp{color:var(--ink)}
+#projetsApp .ptete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+#projetsApp .ptete h2{margin:0;color:var(--blue)}
+#projetsApp .card{margin-bottom:12px}
+#projetsApp .pcarte{display:block;width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inherit;border:1px solid var(--line)}
+#projetsApp .pcarte p{margin:6px 0 0}
+#projetsApp label{display:block;margin:8px 0;font-size:13px;color:var(--mut)}
+#projetsApp input:not([type=checkbox]),#projetsApp select,#projetsApp textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px var(--body,inherit)}
+#projetsApp textarea{min-height:76px;resize:vertical}
+#projetsApp .pactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#projetsApp .pinline{display:flex;gap:6px;align-items:center;margin:0}
+#projetsApp .pinline select{width:auto;margin:0}
+#projetsApp .pajout{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#projetsApp .pajout input:not([type=checkbox]){flex:1 1 220px;width:auto;margin:0}
+#projetsApp .pajout select{width:auto;margin:0}
+#projetsApp .petape{display:flex;gap:10px;align-items:center}
+#projetsApp .petape .check{flex:1;margin:0;font-size:15px;color:var(--ink)}
+.pq{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap;border:1px solid var(--line)}
+.pq.t{background:var(--goldbg);color:var(--ink)}
+.pq.g{background:var(--blue2);color:var(--ink)}
+#projetsApp .ppub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;cursor:pointer}
+#projetsApp .pmsg{border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#projetsApp .pmsg.q{background:var(--blue2);margin-right:32px}
+#projetsApp .pmsg.g{margin-left:32px;border-left:4px solid var(--blue)}
+#projetsApp .pmsg small{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
+#projetsApp .perr{color:var(--bad);margin:0 0 8px}
+#projetsApp .perr:empty{display:none}

@@ -1,7 +1,7 @@
 ---
 type: nectar
 status: en cours
-source: "[[Jab, Jab, Jab, Right Hook]] - Gary Vaynerchuk"
+source: "Jab, Jab, Jab, Right Hook - Gary Vaynerchuk"
 next: "[[MOC - Copywriting et Storytelling]]"
 ---
 

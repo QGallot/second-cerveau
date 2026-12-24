@@ -57,7 +57,19 @@ Premier module produit entièrement par GÉRARD (cours, fiches de rappel, checkl
 - À vérifier avant décision : DREETS Hauts-de-France (NDA via conventions avec les agents commerciaux), CCI, avocat (risque de requalification), OPCO EP pour les salariés
 - Atout (dit par Quentin le 08/12/2026) : l'objet social des statuts de la société inclut déjà la formation, utile pour la déclaration d'activité
 - IAD et Safti valident des heures Alur via leur propre organisme de formation déclaré (Safti : formations certifiées Qualiopi), ce qui confirme le scénario déclaration d'activité
-- Formation actuelle de Quentin : Google Classroom, accès en attente de connexion
+- **Nouvelle formation produite le 09/12/2026** : 8 modules (cours, fiches de rappel, checklists, quiz de 137 questions, sources), brouillon à relire par un juriste. Plan et décisions attendues : [[00 Programme et conventions]]. Contenu : `Module Mandat de vente/Contenu/`
+- Formation actuelle de Quentin : Google Classroom, thème « Le mandat de vente », 10 vidéos YouTube non répertoriées (environ 105 min). Transcrites en local le 09/12/2026. Transcriptions **privées** (elles contiennent des biens réels) : `3 RESSOURCES/Transcriptions formation mandat de vente/`
+- Audit des 10 leçons : [[Audit de la formation actuelle]] (11 erreurs critiques, lacunes, points Modelo à revérifier). Anonymiser les biens réels montrés dans les leçons 1.03, 1.05 et 1.10 dans la nouvelle version
+
+## État au 21/12/2026 : formation complète et application construites
+
+Verdict de l'audit : prête pour relecture juridique et essai fermé en démo, pas prête pour de vrais agents. Détail : [[Audit final 2026-12-21]].
+
+- **Contenu** : 53 modules, 9 étapes, 984 questions, 274 000 mots de cours. Lint : 0 erreur. Dossiers : `Parcours/E1 à E9` et `Module Mandat de vente/Contenu/`. Documents socles : `Parcours/Documents socles/`. Cahier des charges : [[00 Cahier des charges contenu]]. Conformité ALUR et NDA : [[01 Grille de conformité ALUR et NDA]]. Décisions à trancher : [[Décisions et hypothèses]]
+- **Application** : `Académie QGI/` (espaces agent et administrateur, adaptateur démo et adaptateur Supabase, 48 fonctions serveur). 128 tests, 78 tests SQL, contraste 0 défaut. Guide : `Académie QGI/docs/` (ARCHITECTURE, DEPLOIEMENT, ECRANS-AGENT, ECRANS-ADMIN)
+- **Contrôle** : équipe de contrôleurs (skills `formation-controleur-*`, `formation-correcteur`, `formation-audit-final`), 12 rapports et 3 revérifications dans `Parcours/Contrôles/`. 17 Bloquants trouvés, tous corrigés. Il reste des Majeurs ouverts (voir l'audit)
+- **Ce que seul Quentin peut débloquer** : [[Registre des apports de Quentin]] (à fournir, à valider, à vérifier, captures), avec en tête : déclaration du NDA (sans lui, aucune heure ne vaut ALUR), création des comptes Supabase et Resend, hébergement, relecture juridique sur Légifrance, décisions de conception
+- **Limite connue** : Légifrance inaccessible pendant tout le travail, donc aucun texte de niveau A relu. Tout le droit est à reconfirmer par un juriste
 
 ## Architecture et navigation (13/11/2026)
 
@@ -97,4 +109,5 @@ Risque : domaine, DNS et e-mails dépendent d'APIMO. À sécuriser avant le dép
    - **Messagerie, correction** : le SPF contient déjà Google, APIMO et mailingwhise (le « Attention » de la console venait d'un format non standard, pas d'un manque). DMARC existe en `p=none` (surveillance). Seul le DKIM manque vraiment.
    - **Réponses d'APIMO (16/11/2026)** : adresse de contact du domaine modifiée, enregistrement DKIM `google._domainkey` ajouté et visible dans le DNS public (vérifié). Restitution : APIMO peut transmettre un **code Auth** (code de transfert) sur demande à corporate@apimo.com, pour lancer le transfert chez le futur prestataire. Code pas encore demandé : à faire au moment de quitter APIMO, après avoir choisi où héberger le domaine.
    - **À faire (statut)** : DKIM à activer dans la console Google (« Lancer l'authentification »). Les points ci-dessous sont traités sauf le transfert. Avant : faire mettre à jour l'adresse de contact du domaine vers une vraie boîte de Quentin, obtenir par écrit la procédure et le délai de restitution avant mai 2027, faire ajouter le DKIM. Pour l'académie : sous-domaine dédié à Resend, à faire ajouter par APIMO.
+   - **16/12/2026** : domaine suspendu quelques heures (adresse du contact propriétaire non validée), réglé. Au moment du transfert hors APIMO, valider aussitôt le mail de Gandi ou du nouveau prestataire. Détail : [[Refonte Site Web]].
 4. Ne pas lier l'académie au DNS d'APIMO tant que ce n'est pas fait.

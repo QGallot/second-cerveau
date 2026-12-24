@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'équipe de GÉRARD</title>
+<meta name="claude:search" content="Tableau de contrôle visuel de la boucle de communication : une équipe d'agents reliés en cercle. On clique sur un agent pour changer son rythme ou sa mission, ou sur un + pour proposer un nouvel agent. Les demandes sont enregistrées et lues par GÉRARD.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--encre:#141522;--gris:#565a6e;--ligne:#e4e6ef;--fond:#f6f7fb;--bleu:#2f4bd8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--fond);color:var(--encre);padding:24px 14px 60px}
+.page{max-width:1120px;margin:0 auto}
+h1{text-align:center;font-size:clamp(24px,4vw,38px);font-weight:800;line-height:1.15}
+h1 span{color:var(--bleu)}
+.sous{text-align:center;color:var(--gris);font-weight:600;font-size:14px;margin:8px 0 14px}
+.bandeau{max-width:760px;margin:0 auto 10px;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;text-align:center}
+.alerte{background:#fff1df;color:#7a3d00;border:1px solid #f3c27c}
+.info{background:#e9edff;color:#1f2f8f;border:1px solid #b9c4f8}
+.boucle{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b c" "j h d" "i h e" "g2 g f";gap:54px 46px;margin-top:22px}
+svg.liens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.carte{display:flex;flex-direction:column;justify-content:flex-start;position:relative;z-index:2;background:#fff;color:var(--encre);border:2px solid var(--c);border-radius:16px;padding:12px;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(20,21,34,.07);transition:transform .15s}
+.carte:hover{transform:translateY(-3px)}
+.carte:focus-visible,button:focus-visible{outline:3px solid var(--encre);outline-offset:2px}
+.carte.pause{filter:grayscale(1);opacity:.7}
+.carte.vide{border-style:dashed;background:#fdfdff}
+.tete{display:flex;align-items:center;gap:8px}
+.pastille{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.nom{font-size:19px;font-weight:800;flex:1}
+.num{font-size:12px;color:var(--c);font-weight:700}
+.role{color:var(--c);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:2px 0 8px}
+.pas{list-style:none;display:flex;flex-direction:column;gap:5px}
+.pas li{display:flex;align-items:center;gap:8px;border:1px solid var(--ligne);border-radius:9px;padding:6px 8px;font-size:12px;font-weight:600}
+.pas svg{width:16px;height:16px;flex:none;color:var(--c)}
+.rythme{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+.puce{font-size:11px;font-weight:700;background:#f0f1f7;color:var(--encre);border-radius:99px;padding:4px 9px}
+.puce.attente{background:#ffe8c2;color:#6d3900}
+.centre{grid-area:h;z-index:1;align-self:center;text-align:center;padding:10px}
+.centre>svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+.centre p{font-size:12px;color:var(--gris);font-weight:600;margin-top:8px;line-height:1.5}
+.plus{position:absolute;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--encre);background:#fff;color:var(--encre);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.plus:hover{background:var(--encre);color:#fff}
+h2{font-size:17px;font-weight:800;margin:36px 0 10px}
+.demande{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px;line-height:1.55}
+.demande b{font-weight:800}
+.demande .rep{margin-top:6px;border-left:3px solid var(--bleu);padding-left:9px;color:#1f2f8f;font-weight:600}
+.lien{background:none;border:0;color:#a3232f;font:600 12px Montserrat,sans-serif;cursor:pointer;text-decoration:underline;margin-top:6px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:#fff;color:var(--encre);margin:auto}
+dialog::backdrop{background:rgba(20,21,34,.55)}
+form{padding:20px;display:flex;flex-direction:column;gap:12px}
+form h3{font-size:21px;font-weight:800}
+label{font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:5px}
+select,input,textarea{font:500 14px Montserrat,system-ui,sans-serif;color:var(--encre);background:#fff;border:1.5px solid #c6c9d8;border-radius:10px;padding:9px}
+textarea{min-height:80px;resize:vertical}
+ol{padding-left:20px;font-size:13px;line-height:1.6;font-weight:500}
+.boutons{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{font:700 13px Montserrat,sans-serif;border-radius:10px;padding:10px 16px;border:1.5px solid var(--encre);background:#fff;color:var(--encre);cursor:pointer}
+.btn.fort{background:var(--encre);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{font-size:12px;font-weight:700;color:#a3232f}
+@media(max-width:820px){.boucle{grid-template-columns:1fr;grid-template-areas:none;gap:46px}.boucle>.carte{grid-area:auto!important}.centre{grid-area:auto;order:-1}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>L'équipe de <span>GÉRARD</span><br>ta boucle de communication</h1>
+  <p class="sous">Touche un agent pour le modifier. Touche un + pour ajouter un agent entre deux étapes.</p>
+  <div class="bandeau alerte" id="alerte"></div>
+  <div class="bandeau info" id="etatbase">Connexion à l'enregistrement…</div>
+  <main class="boucle" id="boucle">
+    <svg class="liens" id="liens" aria-hidden="true"></svg>
+    <div class="centre" id="centre"></div>
+  </main>
+  <h2>Contacts repérés par Nora</h2>
+  <div id="contacts"><p class="demande">Les contacts s'affichent sur la version en ligne.</p></div>
+  <h2>Tes demandes</h2>
+  <div id="demandes"><p class="demande">Aucune demande pour l'instant.</p></div>
+</div>
+
+<dialog id="fiche"><form id="form">
+  <h3 id="f-titre"></h3>
+  <div id="f-corps" style="display:flex;flex-direction:column;gap:12px"></div>
+  <p class="msg" id="f-msg" role="status"></p>
+  <div class="boutons">
+    <button type="button" class="btn" id="f-fermer">Fermer</button>
+    <button type="submit" class="btn fort" id="f-envoyer">Enregistrer ma demande</button>
+  </div>
+</form></dialog>
+
+<script type="module">
+const I={
+ loupe:'<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+ barres:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
+ liste:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ plume:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/>',
+ pouce:'<path d="M7 11v9H4v-9zM7 11l4-7c2 0 2 2 1.5 5H19c1 0 2 1 1.7 2.3l-1.5 7c-.2 1-1 1.7-2 1.7H7"/>',
+ camera:'<rect x="3" y="7" width="12" height="11" rx="2"/><path d="M15 11l6-3v9l-6-3"/>',
+ ciseaux:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 9L20 18M8.5 15L20 6"/>',
+ bouclier:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ avion:'<path d="M21 3L3 11l7 3 3 7z"/><path d="M10 14L21 3"/>',
+ agenda:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+ bulle:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+ image:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||I.liste}</svg>`;
+
+/* Ordre = sens de la boucle. area = place sur la grille. */
+const AGENTS=[
+ {id:'leon',area:'a',c:'#d6246e',nom:'Léon',role:'Veille',rythme:'Le lundi à 9 h 15',tache:'Tâche du lundi (partagée avec Margot, Jules et Célestin)',pas:[['loupe','Surveiller 87 comptes immo'],['barres','Repérer les vidéos qui percent'],['liste','Lister celles à disséquer']],mission:"Surveiller les comptes immobiliers suivis, mesurer ceux pas vus depuis 6 jours et lister les vidéos qui dépassent largement leur moyenne."},
+ {id:'margot',area:'b',c:'#d9730d',nom:'Margot',role:'Analyse',rythme:'Le lundi à 9 h 15',tache:'Tâche du lundi',pas:[['loupe','Disséquer les 5 meilleures'],['plume','Comprendre pourquoi ça marche'],['liste','Ranger le modèle (M1, M2…)']],mission:"Disséquer les 5 meilleures vidéos repérées, dont au moins 2 de conseil, expliquer leur mécanique et l'ajouter à la Bibliothèque de modèles."},
+ {id:'jules',area:'c',c:'#0d8a63',nom:'Jules',role:'Écriture',rythme:'Le lundi à 9 h 15',tache:'Tâche du lundi',pas:[['plume','Écrire 3 scripts à notre sauce'],['bouclier','Les noter sur 10 (8 minimum)'],['avion','Les déposer dans « Idées à noter »']],mission:"Écrire jusqu'à 3 scripts adaptés à Quentin et aux Flandres dunkerquoises à partir des vidéos analysées, sans reprendre leurs chiffres."},
+ {id:'quentin',area:'d',c:'#141522',nom:'Toi',role:'Décision et tournage',rythme:'Quand tu veux (tournage le mercredi)',tache:'Toi',pas:[['pouce','Noter : ça me va, à améliorer, à oublier'],['camera','Filmer tes vidéos'],['image','Déposer dans « À poster »']],mission:"Noter les idées, filmer, déposer les fichiers dans « À poster » et dire combien de messages ou d'appels ont cité un contenu."},
+ {id:'gaspard',area:'e',c:'#6b34d1',nom:'Gaspard',role:'Montage',rythme:'Toutes les 30 min, de 8 h à 21 h',tache:'Tâche montage automatique',pas:[['liste','Voir si un dossier est complet'],['ciseaux','Monter la vidéo'],['image','Faire miniature et texte']],mission:"Monter la publication la plus urgente dont les fichiers sont déposés, puis la mettre dans « À valider » du Calendrier. Il ne publie rien."},
+ {id:'hortense',area:'f',c:'#b3232f',nom:'Hortense',role:'Contrôle qualité',rythme:'Avant chaque publication',tache:'Skill hocs (relecteur final)',pas:[['loupe','Relire le texte et la vidéo'],['bouclier','Vérifier la charte et les chiffres'],['pouce','Dire GO ou NO-GO']],mission:"Relire tout ce qui part à l'extérieur et bloquer ce qui est incohérent, inventé ou contraire à la charte."},
+ {id:'suzanne',area:'g',c:'#1763c9',nom:'Suzanne',role:'Publication',rythme:'Chaque jour à 8 h',tache:'Tâche publication quotidienne',pas:[['agenda','Choisir le contenu du jour'],['bouclier','Passer chez Hortense'],['avion','Programmer sur les réseaux']],mission:"Faire publier au moins une vidéo par jour sur les 5 réseaux, avec ta voix, à partir d'un contenu prêt ou d'une idée approuvée."},
+ {id:'celestin',area:'g2',c:'#0a7c8c',nom:'Célestin',role:'Mesure et bilan',rythme:'Le lundi à 9 h 15 (et J+7 chaque jour si possible)',tache:'Tâche du lundi',pas:[['barres','Relever vues et contacts'],['liste','Comparer à nos habitudes'],['plume','Dire quoi rejouer ou arrêter']],mission:"Mesurer nos publications à 7 jours, écrire un bilan honnête, rejouer les modèles qui marchent et abandonner les autres."},
+ {id:'nora',area:'i',c:'#c2185b',nom:'Nora',role:'Contacts',rythme:'Pas encore programmée',tache:'Skill agent-contacts : se lance quand tu le demandes',pas:[['bulle','Lire les commentaires du public'],['liste','Repérer un vendeur ou un acheteur'],['plume','Te préparer la réponse']],mission:"Lire les commentaires sur tes publications, repérer les pistes, préparer la réponse que tu envoies toi-même et créer la tâche de rappel. Elle ne publie rien et n'ouvre pas tes messages privés."},
+ {id:'achille',area:'j',c:'#8a5a00',nom:'Achille',role:'Calendrier',rythme:'Toutes les heures, de 8 h à 20 h',tache:'Tâche Calendrier Communication',pas:[['agenda','Placer les dates'],['camera','Préparer tes tournages'],['liste','Ranger tes idées dictées']],mission:"Tenir le Calendrier : placer les idées et les dates, préparer les tournages avec un script, relever les publications Instagram."}
+];
+const OSCAR={id:'oscar',c:'#2f4bd8',nom:'Oscar',role:'Ton oreille',rythme:'Toutes les 15 min, de 8 h à 20 h',tache:'Tâche lecture des commentaires',pas:[['bulle','Lire tes commentaires'],['liste','Lire les demandes de cette page'],['avion','Appliquer et te répondre']],mission:"Lire tes commentaires, tes dépôts et les demandes de ce tableau, puis te répondre."};
+const RYTHMES=['Garder le rythme actuel','Toutes les 15 min','Toutes les 30 min','Toutes les heures','Une fois par jour','Deux fois par jour','Du lundi au vendredi','Une fois par semaine','Une fois par mois','Seulement quand je le demande'];
+const ALERTE="Au 23/12 : il reste 6 lectures Instagram (HIKER). La veille de Léon est presque à l'arrêt tant que tu n'as pas rechargé sur hikerapi.com. La boucle du lundi n'a encore jamais tourné en entier.";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let db=null, demandes=[], officiels={}, courant=null;
+const agent=id=>{const base=id==='oscar'?OSCAR:AGENTS.find(a=>a.id===id);return {...base,...(officiels[id]||{})}};
+
+function carte(a){
+  const n=AGENTS.findIndex(x=>x.id===a.id)+1;
+  const att=demandes.filter(d=>d.agent===a.id&&d.statut==='a_traiter').length;
+  return `<span class="tete"><span class="pastille"></span><span class="nom">${esc(a.nom)}</span><span class="num">${String(n).padStart(2,'0')}</span></span>
+  <span class="role" style="display:block">${esc(a.role)}</span>
+  <ul class="pas">${a.pas.map(p=>`<li>${ic(p[0])}<span>${esc(p[1])}</span></li>`).join('')}</ul>
+  <span class="rythme"><span class="puce">${esc(a.rythme)}</span>${a.pause?'<span class="puce">En pause</span>':''}${att?`<span class="puce attente">${att} demande${att>1?'s':''} en attente</span>`:''}</span>`;
+}
+function dessinerCentre(){
+  const o=agent('oscar');
+  let pts='';
+  AGENTS.forEach((a,i)=>{const t=i/AGENTS.length*Math.PI*2-Math.PI*.75;
+    for(let k=-3;k<=3;k++){const x=120+Math.cos(t+k*.07)*(105-Math.abs(k)*7),y=120+Math.sin(t+k*.07)*(105-Math.abs(k)*7);
+      pts+=`<line x1="${120+Math.cos(t)*62}" y1="${120+Math.sin(t)*62}" x2="${x}" y2="${y}" stroke="${a.c}" stroke-opacity=".35"/><circle cx="${x}" cy="${y}" r="2.4" fill="${a.c}"/>`;}
+    pts+=`<circle cx="${120+Math.cos(t)*62}" cy="${120+Math.sin(t)*62}" r="10" fill="#fff" stroke="${a.c}" stroke-width="2"/><text x="${120+Math.cos(t)*62}" y="${123+Math.sin(t)*62}" text-anchor="middle" font-size="8" font-weight="700" fill="#141522">${String(i+1).padStart(2,'0')}</text>`;});
+  $('centre').innerHTML=`<svg viewBox="0 0 240 240" role="img" aria-label="GÉRARD au centre de la boucle">${pts}<circle cx="120" cy="120" r="38" fill="#141522"/><text x="120" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">GÉRARD</text></svg>
+  <button class="carte" data-id="oscar" style="--c:${o.c};margin-top:10px;width:100%">${carte(o).replace('<span class="num">00</span>','')}</button>`;
+}
+function dessiner(){
+  const b=$('boucle');
+  b.querySelectorAll(':scope>.carte,:scope>.plus').forEach(e=>e.remove());
+  AGENTS.forEach(base=>{const a=agent(base.id);const el=document.createElement('button');
+    el.type='button';el.className='carte'+(a.vide?' vide':'')+(a.pause?' pause':'');el.dataset.id=a.id;
+    el.style.setProperty('--c',a.c);el.style.gridArea=a.area;el.innerHTML=carte(a);b.appendChild(el);});
+  dessinerCentre();
+  requestAnimationFrame(relier);
+}
+function relier(){
+  const b=$('boucle'),svg=$('liens'),R=b.getBoundingClientRect();
+  const cartes=[...b.querySelectorAll(':scope>.carte')];
+  b.querySelectorAll(':scope>.plus').forEach(e=>e.remove());
+  const mobile=matchMedia('(max-width:820px)').matches;
+  let h='<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b90a6"/></marker></defs>';
+  cartes.forEach((c,i)=>{
+    const d=cartes[(i+1)%cartes.length];
+    if(mobile&&i===cartes.length-1)return;
+    const A=c.getBoundingClientRect(),B=d.getBoundingClientRect();
+    const ax=A.left+A.width/2-R.left,ay=A.top+A.height/2-R.top,bx=B.left+B.width/2-R.left,by=B.top+B.height/2-R.top;
+    let x1,y1,x2,y2;
+    if(Math.abs(bx-ax)>A.width/2){const s=bx>ax?1:-1;x1=ax+s*A.width/2;x2=bx-s*B.width/2;y1=y2=(ay+by)/2;}
+    else{const s=by>ay?1:-1;y1=ay+s*A.height/2;y2=by-s*B.height/2;x1=x2=(ax+bx)/2;}
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8b90a6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f)"/>`;
+    const p=document.createElement('button');p.type='button';p.className='plus';p.textContent='+';
+    p.dataset.apres=c.dataset.id;p.dataset.avant=d.dataset.id;
+    p.setAttribute('aria-label',`Ajouter un agent entre ${agent(c.dataset.id).nom} et ${agent(d.dataset.id).nom}`);
+    p.style.left=(x1+x2)/2+'px';p.style.top=(y1+y2)/2+'px';b.appendChild(p);
+  });
+  svg.innerHTML=h;
+}
+function listeDemandes(){
+  const l=[...demandes].sort((a,b)=>String(b.le).localeCompare(String(a.le)));
+  const etat={a_traiter:'En attente de GÉRARD',fait:'Appliquée',question:'GÉRARD a une question',refus:'Non appliquée'};
+  $('demandes').innerHTML=l.length?l.map(d=>`<div class="demande"><b>${esc(d.titre)}</b> · ${esc(new Date(d.le).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · ${esc(etat[d.statut]||d.statut)}<br>${d.rythme?`Rythme : ${esc(d.rythme)}<br>`:''}${d.etat?`État : ${esc(d.etat)}<br>`:''}${d.mission?`Mission : ${esc(d.mission)}<br>`:''}${d.note?`${esc(d.note)}`:''}${d.reponse?`<div class="rep">${esc(d.reponse)}</div>`:''}${d.statut==='a_traiter'?`<button type="button" class="lien" data-suppr="${esc(d.id)}">Retirer cette demande</button>`:''}</div>`).join(''):'<p class="demande">Aucune demande pour l\'instant.</p>';
+}
+let contacts=[];
+function listeContacts(){
+  const genres={piste:'Piste',soutien:'Soutien',demarchage:'Démarchage',autre:'Autre'};
+  const carteContact=c=>`<div class="demande"><b>${esc(c.nom)}</b> · ${esc(c.reseau)} · ${esc(genres[c.genre]||c.genre)}${c.statut==='fait'?' · Fait':''}<br>« ${esc(c.texte)} »<br><span style="color:#565a6e">${esc(c.publication)}${c.pourquoi?' : '+esc(c.pourquoi):''}</span>${c.action?`<br><b>À faire :</b> ${esc(c.action)}`:''}${c.brouillon?`<div class="rep">${esc(c.brouillon)}</div>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${/^https:\/\//.test(c.lien||'')?`<a class="btn" style="text-decoration:none" href="${esc(c.lien)}" target="_blank" rel="noopener">Voir la publication</a>`:''}${c.statut==='a_traiter'?`<button type="button" class="btn fort" data-contact="${esc(c.id)}" data-statut="fait">C'est fait</button><button type="button" class="btn" data-contact="${esc(c.id)}" data-statut="ignore">Ignorer</button>`:''}</div></div>`;
+  const ouverts=contacts.filter(c=>c.statut==='a_traiter').sort((a,b)=>(b.genre==='piste')-(a.genre==='piste')||String(b.vu_le).localeCompare(String(a.vu_le)));
+  const autres=contacts.length-ouverts.length;
+  $('contacts').innerHTML=(ouverts.length?ouverts.map(carteContact).join(''):'<p class="demande">Personne à rappeler pour le moment.</p>')+(autres?`<p style="font-size:12px;color:#565a6e;font-weight:600">${autres} autre${autres>1?'s':''} commentaire${autres>1?'s':''} lu${autres>1?'s':''}, sans rien à faire.</p>`:'');
+}
+function ouvrir(html,titre){
+  $('f-titre').textContent=titre;$('f-corps').innerHTML=html;$('f-msg').textContent=db?'':'Enregistrement indisponible ici : ouvre la version en ligne, connecté.';
+  $('f-envoyer').disabled=!db;$('fiche').showModal();
+}
+function ouvrirAgent(id){
+  const a=agent(id);courant={type:'agent',agent:id,titre:`${a.nom}, ${a.role}`};
+  ouvrir(`<p style="font-size:12px;color:#565a6e;font-weight:600">${esc(a.tache)}</p>
+  <ol>${a.pas.map(p=>`<li>${esc(p[1])}</li>`).join('')}</ol>
+  <label>Rythme (aujourd'hui : ${esc(a.rythme)})<select id="c-rythme">${RYTHMES.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
+  <label>Précision (jour, heure)<input id="c-precision" maxlength="200" placeholder="Exemple : le jeudi à 7 h"></label>
+  <label>${a.vide?'Ce poste':'Activité'}<select id="c-etat">${a.vide?'<option value="">Laisser libre</option><option>Créer cet agent</option>':'<option value="">Ne rien changer</option><option>Mettre en pause</option><option>Relancer</option><option>Supprimer cet agent</option>'}</select></label>
+  <label>Sa mission (modifie le texte directement)<textarea id="c-mission" maxlength="2000">${esc(a.mission)}</textarea></label>
+  <label>Ton message à GÉRARD<textarea id="c-note" maxlength="2000" placeholder="Ce qui te gêne, ce que tu veux en plus"></textarea></label>`,courant.titre);
+}
+function ouvrirAjout(apres,avant){
+  const t=`Nouvel agent entre ${agent(apres).nom} et ${agent(avant).nom}`;courant={type:'ajout',agent:apres,avant,titre:t};
+  ouvrir(`<label>Son nom (facultatif)<input id="c-nom" maxlength="60"></label>
+  <label>Sa mission<textarea id="c-mission" maxlength="2000" placeholder="Exemple : vérifier que la première seconde de la vidéo accroche"></textarea></label>
+  <label>Rythme<select id="c-rythme">${RYTHMES.slice(1).map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
+  <label>Ton message à GÉRARD<textarea id="c-note" maxlength="2000"></textarea></label>`,t);
+}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.carte'),p=e.target.closest('.plus'),s=e.target.closest('[data-suppr]');
+  const k=e.target.closest('[data-contact]');
+  if(k){if(db){k.disabled=true;try{await db.doc('contacts/'+k.dataset.contact).update({statut:k.dataset.statut})}catch(x){k.disabled=false;k.textContent='Réessaie'}}return}
+  if(c)ouvrirAgent(c.dataset.id);
+  else if(p)ouvrirAjout(p.dataset.apres,p.dataset.avant);
+  else if(s&&db){try{await db.doc('demandes/'+s.dataset.suppr).delete()}catch(x){s.textContent='Impossible de retirer, réessaie'}}
+});
+$('f-fermer').onclick=()=>$('fiche').close();
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const v=i=>($(i)?.value||'').trim();
+  const d={type:courant.type,agent:courant.agent,titre:courant.titre,le:new Date().toISOString(),statut:'a_traiter'};
+  if(courant.type==='agent'){
+    const a=agent(courant.agent);
+    if(v('c-rythme')!==RYTHMES[0]||v('c-precision'))d.rythme=[v('c-rythme')!==RYTHMES[0]?v('c-rythme'):'',v('c-precision')].filter(Boolean).join(', ');
+    if(v('c-etat'))d.etat=v('c-etat');
+    if(v('c-mission')!==a.mission)d.mission=v('c-mission');
+  }else{
+    d.avant=courant.avant;d.rythme=v('c-rythme');d.mission=v('c-mission');
+    if(v('c-nom'))d.titre+=` : ${v('c-nom')}`;
+    if(!d.mission){$('f-msg').textContent='Écris au moins sa mission.';return}
+  }
+  if(v('c-note'))d.note=v('c-note');
+  if(courant.type==='agent'&&!d.rythme&&!d.etat&&!d.mission&&!d.note){$('f-msg').textContent='Tu n’as rien changé.';return}
+  $('f-envoyer').disabled=true;
+  d.id='d'+Date.now().toString(36);
+  try{await db.doc('demandes/'+d.id).set(d);$('fiche').close();}
+  catch(x){$('f-msg').textContent='La demande n’a pas été enregistrée. Réessaie.';}
+  $('f-envoyer').disabled=false;
+});
+
+$('alerte').textContent=ALERTE;
+dessiner();
+new ResizeObserver(()=>relier()).observe($('boucle'));
+document.fonts?.ready.then(relier);
+
+db=window.claude?.use?await window.claude.use('db'):null;
+const etat=$('etatbase');
+if(!db){etat.textContent="Aperçu en lecture seule : les demandes s'enregistrent sur la version en ligne.";}
+else{
+  etat.textContent="Tes demandes sont enregistrées ici. Oscar les lit toutes les 15 minutes, de 8 h à 20 h, quand le Mac est allumé et l'application ouverte.";
+  const erreur=()=>{etat.textContent="Lecture des demandes impossible pour le moment."};
+  db.collection('demandes').onSnapshot(s=>{demandes=s.docs.map(x=>({...x.data()}));dessiner();listeDemandes();},erreur);
+  db.collection('agents').onSnapshot(s=>{officiels={};s.docs.forEach(x=>{const d=x.data(),o={};['nom','role','rythme','mission','pause'].forEach(k=>{if(d[k]!==undefined)o[k]=d[k]});if(d.id)officiels[d.id]=o});dessiner();},erreur);
+  db.collection('contacts').onSnapshot(s=>{contacts=s.docs.map(x=>({...x.data()}));listeContacts();relier();},erreur);
+  db.collection('etat').onSnapshot(s=>{const g=s.docs.map(x=>x.data()).find(x=>x.alerte!==undefined);if(g){$('alerte').textContent=g.alerte;$('alerte').hidden=!g.alerte;relier();}},erreur);
+}
+</script>
+</body>
+</html>

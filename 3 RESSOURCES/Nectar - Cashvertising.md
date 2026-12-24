@@ -1,7 +1,7 @@
 ---
 type: nectar
 status: skill créé
-source: "[[Cashvertising]] - Drew Eric Whitman"
+source: "Cashvertising - Drew Eric Whitman"
 next: "[[4 TOOLS/skills/redaction-posts-reseaux/SKILL]]"
 ---
 

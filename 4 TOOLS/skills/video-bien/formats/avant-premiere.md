@@ -14,7 +14,7 @@ Script et stratégie de publication pour déclencher un flot de commentaires : l
 
 **Livrables** :
 1. Le questionnaire de cadrage (si non fourni).
-2. Le script en double colonne (15 à 30 s) :
+2. Le script en double colonne (15 à 30 s). **Triple hook obligatoire** ([[Nectar appliqué]] section 2) avant la 8e seconde, voix et écran.
    - 0-3 s : hook visuel immersif + phrase choc orale.
    - 3-15 s : glissade de cuts (clips de 1,2 s) + voix off narrative.
    - 15-22 s : apparition de Quentin face cam (séquence d'autorité dans un lieu clé).

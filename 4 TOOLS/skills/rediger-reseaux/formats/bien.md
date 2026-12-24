@@ -17,8 +17,9 @@ Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn. YouTube Communauté seule
 
 ## Structure de référence
 
-1. **En-tête** : `🏠 Exclusivité Quentin Gallot Immobilier 🏠` si le mandat est exclusif, sinon `🏠 Quentin Gallot Immobilier 🏠`. Puis le type de bien en MAJUSCULES.
-2. **Accroche** : l'atout phare du bien, en une phrase.
+0. **Triple hook** ([[Nectar appliqué]] section 2) : les trois premières lignes, avant l'en-tête.
+1. **En-tête** : `🏠 Exclusivité Quentin Gallot Immobilier 🏠` uniquement si Quentin a confirmé que le mandat est exclusif (ne jamais le supposer, ne jamais l'appliquer à une location sans son accord) ; sinon `🏠 Nouveauté Quentin Gallot Immobilier 🏠` ou `🏠 Quentin Gallot Immobilier 🏠`. Puis le type de bien en MAJUSCULES.
+2. **Atout phare** du bien, en une phrase.
 3. **Localisation** : `📍 Située sur la commune de « COMMUNE », elle vous offre :`
 4. **Blocs thématiques** séparés par une ligne vide : `Au rez-de-chaussée` et `À l'étage` (puces 🔷), `Côté jardin` (émojis du thème), `Côté technique` (puces ➕). Mêmes émojis dans une même section.
 5. **Transition** : `📞 Une seule chose à faire : venir la visiter !`

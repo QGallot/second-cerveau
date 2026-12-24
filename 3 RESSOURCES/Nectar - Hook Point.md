@@ -1,7 +1,7 @@
 ---
 type: nectar
 status: en cours
-source: "[[Hook Point]] - Brendan Kane"
+source: "Hook Point - Brendan Kane"
 next: "[[MOC - Copywriting et Storytelling]]"
 ---
 

@@ -34,7 +34,8 @@ Recruter de 1 à 3 nouveaux collaborateurs pour structurer et développer l'équ
 - [[Processus de recrutement]]
 - [[Offre de recrutement]]
 - [[Grille_Packs_et_Remuneration_QGI]]
-- Candidats et simulateur : dans le [[Hub QGI]] (menu « Candidats », bouton « Présenter l'offre »), depuis le 08/12/2026. L'ancien `4 TOOLS/Outils/Simulateur Recrutement.html` ne sert plus
+- Candidats et simulateur : dans [[Mon Bureau]] (menu « Candidats », bouton « Présenter l'offre »), depuis le 08/12/2026. L'ancien `4 TOOLS/Outils/Simulateur Recrutement.html` ne sert plus
+- Calculs du simulateur audités le 09/12/2026 : comparatif lié au profil choisi, alerte plafond micro 83 600 €. Reste à corriger l'exemple « 4 000 € net = 7,8 ventes » de [[Grille_Packs_et_Remuneration_QGI]] (le simulateur donne 11,5)
 - [[Stratégie de promotion]]
 - [[Canaux de diffusion gratuits]]
 - [[Fiche Candidat - Thomas J (Tourcoing)]]

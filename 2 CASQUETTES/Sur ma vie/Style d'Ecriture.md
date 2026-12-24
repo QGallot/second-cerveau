@@ -47,3 +47,15 @@ Relevé sur [[2026-11-27 Enfance et histoire]] (dictée). Registre intime et tut
 ## Punctuation & Formatage
 - Usage ciblé d'émojis professionnels sans surcharge.
 - Présentation en blocs Markdown épurés pour faciliter le copier-coller sans parasites visuels.
+- 16/12/2026 : pas de point après un mot ou une courte formule écrit seul (texte à l'écran, ligne d'un seul mot dans un post) : « Poudre », « Alors non ».
+
+## Retours sur les scripts
+
+Une ligne datée par retour de Quentin. Chaque nouveau script les applique.
+
+- 23/12/2026 : le triple hook ([[Nectar appliqué]] section 2) remplace « accroche puis phrase d'ancrage » ci-dessous.
+- 09/12/2026 : un script suit la méthode de [[Nectar appliqué]] (section 2 et 3) : accroche de 3 s, puis phrase d'ancrage avec son levier nommé (identification, urgence, coût, erreur), puis développement en glissade (réponse cash, pourquoi, risque, cas vécu chiffré), puis un seul appel à l'action. Copier les mots de Quentin dans l'ordre ne suffit pas (conseil de @lagenerationf, [[Veille contenu 2026-12-08]]).
+- 13/12/2026 : avant d'écrire un épisode de série, vérifier les vidéos déjà publiées sur le même sujet : l'épisode apporte la suite et ne réannonce pas ce qui a déjà été dit.
+- 16/12/2026 : un script doit couler comme à l'oral. Phrases reliées par des liaisons (« Et », « Donc », « Et puis », « Alors », « Pourquoi ? ») au lieu d'une suite de points secs. Accroches en question parlée, spontanée.
+- 16/12/2026 : dans une vidéo longue offerte après un formulaire, chaque point se développe (cas vécu, piège à éviter, à qui ça convient) au lieu d'être seulement énoncé.
+- 16/12/2026 : dans une pub, ne pas dérouler nos méthodes pour prouver qu'on est bons (groupe WhatsApp, appels) : ça n'a pas d'impact. Partir du problème du client, tenir une seule idée forte.

@@ -97,3 +97,7 @@ Version finale (12/11/2026) : la gestion locative est désormais assurée en int
 
 ## À confirmer (13/11/2026)
 - La gestion locative est maintenant faite en interne : la mention "en partenariat avec LE SERVICE DE GESTION" du bandeau légal est probablement à retirer. Voir [[Cartes Postales Patrimoine]].
+
+## Suivi
+
+- 14/12/2026 (commentaire Feuille de route) : commerçant de la carte n°2 (REXPOËDE) déjà choisi, Maison Ferrer.

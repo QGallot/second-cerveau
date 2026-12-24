@@ -8,6 +8,9 @@ created: 2026-12-08
 
 # Recherche juridique : rédaction du mandat de vente (vente d'un bien d'habitation par un particulier)
 
+> [!warning] Non retrouvé le 21/12/2026
+> L'arrêt de la Cour de cassation 1re civ., 9 septembre 2020, n° 19-17.925, présenté ici comme « vérifié Légifrance », n'a pas été retrouvé le 21/12/2026 lors de l'audit final : ne pas le citer. Les mentions « vérifié Légifrance » de ce document ne valent pas confirmation (la décision 15 mai 2015, n° 14-15.993, et le numéro de pourvoi 24-10.637 sont aussi à confirmer sur Judilibre). Les modules du parcours ne citent plus cet arrêt.
+
 > [!info] Méthode et niveau de fiabilité
 > Recherche menée le 8 décembre 2026. Les textes ont été lus sur Légifrance dans leur version en vigueur au 08/12/2026 quand c'est indiqué **[texte vérifié]**. Les arrêts portant la mention **[vérifié Légifrance]** ont été ouverts sur Légifrance. Les arrêts marqués **[source secondaire]** ne sont connus que par un article d'avocat, de revue ou de presse professionnelle : la référence est plausible mais doit être recontrôlée avant d'être citée à un client ou dans un support figé. Les points **[non revérifié]** relèvent de règles générales de droit civil non relues en ligne pendant cette recherche.
 > Rien dans ce document ne remplace la relecture du mandat type Modelo par un juriste ou par la garantie / l'assurance RCP de l'agence.

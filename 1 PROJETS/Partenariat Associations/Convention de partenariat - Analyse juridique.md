@@ -25,8 +25,9 @@ Recherche du 2026-12-01, rattachée à [[Partenariat Associations]].
 - [ ] Assiette : part de l'agence après partage inter-agences, commissions des collaborateurs non déduites
 - [ ] Durée de validité d'une fiche : 12 mois
 - [ ] Validation par un avocat ou le service juridique de l'assureur RCP
-- [ ] Corriger la fiche commerciale : « don » en « reversement », « immédiatement » en « après la vente »
-- [ ] Mettre à jour [[Convention Partenariat - Agent Co (Modèle)]]
+- [x] 02/12/2026 : Corriger la fiche commerciale : « don » en « reversement », « immédiatement » en « après la vente »
+- [x] 03/12/2026 : [[Convention Partenariat - Agent Co (Modèle)]] remplacée par le modèle collaborateurs (Word et PDF)
+- [ ] Taux des agents co : libre (actuel) ou fourchette de 4 à 10 %
 
 ## Retour d'expérience WeMove (Wimmov), lu le 02/12/2026
 

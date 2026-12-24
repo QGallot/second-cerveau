@@ -107,6 +107,10 @@ OK ?
 
 Si aucun changement n'est nécessaire, ne rien proposer.
 
+### Étape 6 bis : Grande Mémoire (sur le Mac uniquement)
+
+Lancer `python3 bin/grande-memoire.py` depuis la racine du workspace (chemin complet), puis signaler à Quentin les alertes affichées. Si la séance a créé ou modifié une page claude.ai, refaire d'abord son export dans `Grande Mémoire/en-ligne/`. Détail : [[Grande Mémoire]].
+
 ### Étape 7 : Confirmation
 
 ```

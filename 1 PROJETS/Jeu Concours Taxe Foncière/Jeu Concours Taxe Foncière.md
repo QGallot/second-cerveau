@@ -1,6 +1,6 @@
 # Jeu Concours "Votre Taxe Foncière Remboursée"
 
-Casquette : [[Chef d'entreprise & Management]] · Phase : Sérénité & Scalabilité · Skill lié : [[tirage-concours-html]]
+Casquette : Chef d'entreprise & Management · Phase : Sérénité & Scalabilité · Skill lié : [[4 TOOLS/skills/tirage-concours-html/SKILL|tirage-concours-html]]
 
 ## Statut
 

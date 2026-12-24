@@ -19,9 +19,12 @@ DEST = VAULT / "2 CASQUETTES" / "Chef d'entreprise & Management" / "Sauvegardes 
 # Module Communication du hub (ex Calendrier Communication), sauvegardé à part depuis le 05/12/2026.
 COM = ["com_publications", "com_reglages", "com_medias", "com_commentaires"]
 DEST_COM = VAULT / "1 PROJETS" / "Système Communication" / "Sauvegardes Calendrier"
+# Arbres (Feuille de route, Arbre Communication), bilans et statistiques, ajoutés le 13/12/2026.
+AUTRES = [f"{a}_{c}" for a in ("fdr", "fdrc") for c in ("etat", "idees", "commentaires", "propositions")] + ["com_bilans", "com_stats", "projets", "projets_fil"]
+DEST_AUTRES = VAULT / "1 PROJETS" / "Mon Bureau" / "Sauvegardes Arbres et bilans"
 
 
-SLUG = "6c231331-91f5-45d9-84df-7aad12e969e1"  # Hub QGI depuis le 05/12/2026 (avant : Pilotage QGI 15b6cac3-...)
+SLUG = "6c231331-91f5-45d9-84df-7aad12e969e1"  # Mon Bureau depuis le 05/12/2026 (avant : Pilotage QGI 15b6cac3-...)
 
 
 def depuis_journal():
@@ -146,12 +149,33 @@ def sauver_com(base):
     print({c: len(com[c]) for c in COM})
 
 
+def sauver_autres(base):
+    """Copie des arbres, bilans et statistiques, sans rien écraser."""
+    manquantes = [c for c in AUTRES if c not in base]
+    autres = {c: base.pop(c) for c in AUTRES if c in base}
+    if manquantes:
+        print(f"ATTENTION : arbres et bilans non sauvegardés ({', '.join(manquantes)} manquantes)")
+        return
+    maintenant = datetime.datetime.now()
+    f = DEST_AUTRES / f"{maintenant:%Y-%m-%d} Arbres et bilans.json"
+    if f.exists():
+        f = DEST_AUTRES / f"{maintenant:%Y-%m-%d} Arbres et bilans {maintenant:%Hh%M%S}.json"
+    if subprocess.run(["git", "-C", str(VAULT), "check-ignore", "-q", str(f)]).returncode != 0:
+        print(f"ATTENTION : emplacement non privé, arbres et bilans non sauvegardés : {f}")
+        return
+    DEST_AUTRES.mkdir(exist_ok=True)
+    f.write_text(json.dumps(autres, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f.relative_to(VAULT))
+    print({c: len(autres[c]) for c in AUTRES})
+
+
 def main():
     if sys.argv[1:] == ["--journal"]:
         base = depuis_journal()
     else:
         base = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
     sauver_com(base)
+    sauver_autres(base)
     manquantes = [c for c in COLLECTIONS if c not in base]
     if manquantes:
         sys.exit(f"Collections manquantes, rien n'est écrit : {', '.join(manquantes)}")

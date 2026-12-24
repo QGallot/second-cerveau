@@ -28,3 +28,18 @@ Sources fournies par Quentin le 26/11/2026 : copie d'un mandat exclusif de gesti
 
 - Le barème annonce travaux et sinistres suivis "sans surcoût" en gestion courante ; le mandat prévoit des frais de dossier sans assurance loyers impayés. En attendant : suivre le mandat
 - Tarif de l'aide à la déclaration (une ancienne proposition indiquait 75 € par lot) : ne rien afficher ni offrir sans confirmation
+
+## Assurance loyers impayés : réponse écrite de l'assureur (18/12/2026)
+
+Réponse du contrat groupe Loyers impayés (SwissLife, courtier Brun et JCD / Odealim) à un mail de Quentin sur une colocation. Source de référence pour les garanties.
+
+- **Montants garantis :** loyers et charges impayés 80 000 € par sinistre, sans limite de durée jusqu'à épuisement de la somme ; détériorations immobilières 10 000 € par sinistre, vétusté déduite ; protection juridique 4 000 €, à partir d'un seuil de 400 € par sinistre. Ces montants priment sur ceux du document d'information produit (61 000 € et 7 700 €)
+- **Colocation :** couverte uniquement avec une clause de solidarité écrite dans le bail
+- **Départ d'un colocataire :** c'est à lui seul de donner congé ; sa solidarité court 6 mois après la notification de son départ
+- **Remplacement d'un colocataire :** entrée par avenant au bail avec la même clause de solidarité, sans nouvelle étude de solvabilité
+- **Solvabilité à l'entrée :** l'assureur applique les critères donnés par l'agence
+- **Flyer :** [[Flyer Gestion locative]] mis à jour le 18/12/2026 (seuil de 400 € et colocation), fichier `Documents créés/Gestion locative/Flyer/`
+
+### Reste à confirmer
+- **Prime :** 3 % du loyer et des charges (mandat et flyer) contre 2,40 % TTC sur le bulletin d'adhésion. Ne rien changer sans validation de Quentin
+- Franchise (égale au dépôt de garantie, 1 mois hors charges minimum), carence, rythme de versement et recouvrement sans limitation de somme : issus du bulletin d'adhésion, non repris dans cette réponse

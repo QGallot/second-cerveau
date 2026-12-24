@@ -27,10 +27,9 @@ L'agent produit **3 éléments clés** :
 
 ## Processus
 
-### Étape 1 : Le Hook Visuel et Verbal (0 à 3 secondes)
-- Les 3 premières secondes sont éliminatoires.
-- **Overlay Écran** (Texte centré en gros caractères) : Une phrase provocatrice, contre-intuitive ou mystérieuse (ex: *ATTENTION : n'achetez pas sans voir ça*).
-- **Première phrase orale** : Brise le schéma automatique sans dire "bonjour" ou "bienvenue". Entrée directe par la tension ou la curiosité.
+### Étape 1 : Le triple hook (obligatoire, avant la 8e seconde)
+- Appliquer [[Nectar appliqué]] section 2, à l'écran comme à la voix. Entrée directe, sans "bonjour" ni "bienvenue".
+- Structure obligatoire d'un script, avec ces intitulés : `HOOK 1 (stopper)`, `HOOK 2 (intriguer)`, `HOOK 3 (verrouiller)`, `DÉVELOPPEMENT` (ou `CORPS`), `FIN` (un seul appel à l'action). Recopier les mots de Quentin dans l'ordre ne suffit pas : retours à relire dans [[Style d'Ecriture]], section « Retours sur les scripts ».
 
 ### Étape 2 : Le Corps Rythmé (3 à 45 secondes)
 - Écrire des phrases orales ultra-courtes (2 secondes maximum par phrase pour maintenir un rythme intense).

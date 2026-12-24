@@ -20,6 +20,8 @@ Préparation du prochain tournage de l'émission *100% Immo* sur M6/M6+. L'invit
 - **L'invité :** [[Fiche - Jordan De Luxe]]
 - **Sujet 1 (Débat) :** [[Sujet 1 - IA et Agents Immobiliers]]
 - **Sujet 2 (Chronique) :** [[Sujet 2 - Marchands de Sommeil et Liberalisation]]
+- **Sujet 3 (Dossier, 15/12/2026) :** [[Sujet 3 - Domotique Gadget ou Utile]]
+- **Sujet 4 (Dossier, 15/12/2026) :** [[Sujet 4 - Fissures]]
 
 ## Prochaines étapes
 - [ ] Envoyer les questions d'interview validées à Emmanuel (le réalisateur)

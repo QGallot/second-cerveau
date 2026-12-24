@@ -200,7 +200,7 @@ Biais à connaître : le +1 028 € ci-dessus compare avec une GL initiale compt
 
 ## 6. Comparatif refait à zéro (16/11) : Aujourd'hui, Modelo Office, Modelo One
 
-Base : coût mensuel complet actuel (8 licences + gérant, 16 lots). Le simulateur [[Simulateur_Comparatif_Modelo]] affiche ces trois cas côte à côte avec le gain selon le nombre de licences et de lots. L'ancienne version est sous `Simulateur_Comparatif_Modelo (ancien 04-11).html`.
+Base : coût mensuel complet actuel (8 licences + gérant, 16 lots). Le simulateur Simulateur_Comparatif_Modelo affiche ces trois cas côte à côte avec le gain selon le nombre de licences et de lots. L'ancienne version est sous `Simulateur_Comparatif_Modelo (ancien 04-11).html`.
 
 | | Aujourd'hui | Modelo Office + Lockimmo | Modelo One |
 | :--- | :---: | :---: | :---: |
@@ -226,3 +226,49 @@ Conclusion : Office seul coûte plus cher qu'aujourd'hui (la gestion locative re
 - [[Grille_Packs_et_Remuneration_QGI]]
 - [[Refonte Site Web]]
 - Simulateur interactif : `4 TOOLS/Outils/Simulateur Modelo et gestion locative.html`
+
+## Accès API APIMO : suivi des performances de l'équipe (16/12/2026)
+
+Quentin veut que GÉRARD accède aux données APIMO pour suivre les performances de l'équipe. APIMO s'arrête le 31/08/2027 : rien de durable à construire dessus, l'accès peut aussi servir à sauvegarder les données avant le départ.
+
+- Documentation publique : https://apimo.com/en/api/webservice/ (compte partenaire, droits par ressource, quota par défaut de 1 000 appels par jour). Tarif non trouvé
+- Lecture seule. Suivi fondé sur les mandats, actions et contrats, pas sur les statuts des biens. Totaux par négociateur, sans coordonnées clients
+- Jeton à ranger dans `~/.secrets/`, jamais dans une conversation
+- Statut : mail de demande rédigé, **pas envoyé** (brouillon Gmail non créé)
+
+**Objet :** Accès API en lecture pour le suivi de mon équipe
+
+```text
+Bonjour,
+
+Je souhaite suivre les performances de mon équipe à partir de nos données APIMO.
+
+Pour cela, je veux connecter un outil de suivi interne, avec un assistant IA, à l'API de notre agence, Quentin Gallot Immobilier.
+
+J'ai besoin d'un accès en lecture seule, sur l'ensemble de nos négociateurs :
+
+- utilisateurs
+- biens (properties)
+- contacts (contacts)
+- recherches acquéreurs (requests)
+- leads (leads)
+- actions, agenda et historique (actions)
+- contrats (contracts)
+- registres, dont le registre des mandats (books)
+
+Pouvez-vous me préciser :
+
+1. Comment ouvrir un compte partenaire pour notre propre agence, et le relier à nos données ?
+2. Quel est le coût, et le délai de mise en place ?
+3. Les droits ci-dessus suffisent-ils, ou faut-il aussi « properties_private » pour les données de mandat ?
+4. Le quota de 1 000 appels par jour est-il inclus ?
+5. Y a-t-il des conditions particulières pour l'usage d'un assistant IA ?
+
+Merci de m'envoyer l'identifiant et le jeton par un canal sécurisé.
+
+Cordialement,
+
+Quentin GALLOT
+Gérant de Quentin Gallot Immobilier
+07 66 16 50 81
+```

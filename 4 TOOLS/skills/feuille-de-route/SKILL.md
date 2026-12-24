@@ -6,12 +6,12 @@ description: Tenir La Feuille de route de Quentin (ex « Arbre des projets » : 
 # La Feuille de route
 
 Note de contexte : `1 PROJETS/Feuille de route/Feuille de route.md` (la lire d'abord).
-Structure : `4 TOOLS/Outils privés/Feuille de route/arbre.json` (source de vérité). Outil en ligne : artefact `4af87d71-e350-4435-b662-d14f61c6e0a1`.
+Structure : `4 TOOLS/Outils privés/Feuille de route/arbre.json` (source de vérité). Outil en ligne : module « Feuille de route » de [[Mon Bureau|Le Quartier Général]] (artefact `6c231331-91f5-45d9-84df-7aad12e969e1`, depuis le 09/12/2026). L'ancien artefact `4af87d71-…` ne reçoit plus aucune écriture.
 
-Collections de la base de l'artefact :
+Collections de la base de l'artefact (toutes préfixées `fdr_` : `fdr_etat`, `fdr_idees`, `fdr_commentaires`, `fdr_propositions` ; les noms ci-dessous sont donnés sans préfixe) :
 - `etat` : cochages (`fait`, `faitLe`), statuts de projet, trous acceptés ou refusés. Clé = id de tâche ou de projet.
 - `idees` : `{texte, le, traitee}`, notées depuis la page.
-- `commentaires` : `{cible, texte, le, traite}`, écrits par Quentin sous une action ou un projet (`cible` = id).
+- `commentaires` : `{cible, texte, le, traite, reponse}`, écrits par Quentin sous une action ou un projet (`cible` = id). La tâche `lire-commentaires-arbre` écrit `reponse` en quelques minutes ; la page l'affiche.
 - `propositions` : `{tache, preuve, source, le, statut}` écrites par GÉRARD, `statut` = `attente`, `valide` ou `refuse`. Quentin valide dans l'onglet « À valider » : la page coche alors la tâche.
 
 ## Principes
@@ -35,7 +35,7 @@ Collections de la base de l'artefact :
    - priorité (1 à 100, comparée aux projets voisins) et impact CA (fort, moyen, faible) ;
    - 2 à 5 tâches concrètes et précises (voir Principes), avec `qui` si utile.
 4. Après accord, modifier `arbre.json` (ids courts, uniques, sans accent ; un projet ou une tâche par ligne). Vérifier que chaque `deps` pointe vers un id existant et que le JSON est valide.
-5. Republier uniquement `arbre.json` sur l'artefact (publication de fichiers, mode patch, `as: arbre.json`, version de base lue juste avant). Les cochages ne sont pas touchés.
+5. Republier uniquement `arbre.json` sur l'artefact Mon Bureau (publication de fichiers, mode patch, `as: arbre.json`, depuis `4 TOOLS/Outils privés/Feuille de route/arbre.json`, version de base lue juste avant). Ne jamais copier `arbre.json` dans `4 TOOLS/Outils/Mon Bureau/` (compartiment travail). Les cochages ne sont pas touchés.
 6. Si le projet a un dossier dans `1 PROJETS/`, ajouter `note` dans `arbre.json` et le lien dans sa note de contexte. Ajouter une ligne à l'Historique de la note de la feuille de route.
 
 ## 2. Traiter les idées notées depuis l'outil
@@ -98,10 +98,21 @@ Lancée chaque matin par l'étape 6, ou à la demande (« regarde ce que j'ai fa
    - **Livrables** : `Documents créés/`, `Vidéos finies/`, `Factures/` à la racine du workspace (fichiers nouveaux) ;
    - **Gmail** : mails envoyés (`in:sent after:AAAA/MM/JJ`), objet et destinataire, sans ouvrir les pièces jointes ;
    - **Agenda** : rendez-vous passés de la fenêtre ;
-   - **La Loupe Immo** : tâches terminées, notes, contacts et affaires créés ou modifiés ;
+   - **La Loupe Immo** (jamais ses tâches, le suivi passe par Google Agenda et Tasks) : notes, contacts et affaires créés ou modifiés ;
    - **Leedflow** : appels et SMS sortants.
    Une source indisponible (serveur non connecté, Mac sans accès) : la citer dans la réponse finale, continuer avec les autres, ne rien deviner.
 3. Rapprocher : une proposition n'est écrite que si une trace précise correspond clairement à l'action (même destinataire, même bien, même livrable). Doute : ne rien proposer, ou le mettre dans la daily note en « Peut-être », jamais dans la base.
 4. Écrire chaque proposition (document nouveau, id `p-AAAAMMJJ-<id tâche>`) : `{"tache": "<id>", "preuve": "<fait daté et vérifiable, ex. mail envoyé le 05/12 à la production : objet …>", "source": "Gmail|Agenda|Vault|La Loupe|Leedflow|Livrables", "le": "AAAA-MM-JJ", "statut": "attente"}`. Preuve courte, sans montant, sans détail confidentiel.
 5. Ne jamais écrire dans `etat` : c'est Quentin qui coche en validant.
 6. Ce qui ne laisse aucune trace (terrain, téléphone personnel, échanges avec Lydie) ne se devine pas : le point du matin rappelle que le 💬 sert à le signaler.
+
+## 10. Google Tasks (depuis le 14/12/2026)
+
+Outil : `bin/google-taches.py` à la racine du workspace (`liste`, `ajouter`, `importer`, `modifier`, `supprimer`). L'API Google donne la date d'une tâche, jamais son heure : une heure se pose uniquement dans l'interface de Google Agenda (navigateur). Ne pas changer la date d'une tâche horaire par l'outil sans vérifier que l'heure a tenu.
+
+- Toute tâche issue de la feuille de route porte dans sa description `FDR:<id de l'action>`.
+- Lecture (tâche planifiée `lire-taches-google`, 12 h 30 et 18 h 30, ou à la demande) : `liste --depuis <aujourd'hui moins 14 jours>`. Pour chaque tâche `faite` dont la description contient `FDR:<id>` et dont l'action n'est pas déjà cochée : écrire `{"fait": true, "faitLe": "<faiteLe>"}` sur `fdr_etat/<id>` (fusion, avec la version lue). Cocher dans Google Tasks vaut validation de Quentin. Ne jamais toucher à `statut`, ne jamais décocher.
+- Chantier sur plusieurs semaines : il reste dans la feuille de route avec son échéance, seule la prochaine étape devient une tâche.
+- Les tâches de la semaine suivante se valident avec Quentin le vendredi (créneau d'organisation). Maximum proposé à Quentin : 3 tâches de projet par jour, à confirmer par lui.
+
+- Créer une tâche avec son heure (Chrome de Quentin, `calendar.google.com/calendar/u/0/r/week`) : « Créer » puis « Tâche », titre, cliquer la ligne de date, saisir l'heure de début, puis l'heure de fin, choisir la date en dernier, « Enregistrer ». Ensuite ajouter `FDR:<id>` avec `modifier --note`. Contrôler l'agenda à la fin : une tâche étalée sur deux jours se supprime et se recrée.

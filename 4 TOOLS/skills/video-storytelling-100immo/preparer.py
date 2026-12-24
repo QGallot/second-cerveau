@@ -36,7 +36,7 @@ print(f"temps {B:.4f} s ({60/B:.0f} BPM), phase {PH:.3f} s")
 subprocess.run([FF, "-v", "error", "-y", "-ss", f"{DEPART+PH:.3f}", "-t", "45", "-i", MUS, "-c:a", "libmp3lame", "-q:a", "2", D + "/musique.mp3"], check=True)
 
 # Texte narratif minuté et mots géants (tout le texte est en mot géant : aucun sous-titre)
-cuts = []; mots = []; forts = []; T = 0
+cuts = []; mots = []; forts = []; roulettes = []; T = 0
 
 def ajoute(txt, debut, pas):
     i = len(mots)
@@ -50,7 +50,7 @@ for ec in R["ecrans"]:
     for c in ec["cuts"]:
         f, s, nb = c[:3]; cadre = c[3] if len(c) > 3 else None
         cuts.append((f, s, T, T+nb*B, cadre)); T += nb*B
-    ft = {"couleur": coul, "devant": True, "y": 1290, "taille": 230, "garde": 6, "entree": "zoom" if coul == "accent" else "bas"}
+    ft = {"couleur": coul, "devant": True, "y": ec.get("y", 1290), "taille": 230, "garde": 6, "entree": ec.get("entree", "zoom" if coul == "accent" else "bas")}
     nh = len(haut.split()) if haut else 0
     if haut:
         ft["haut"] = ajoute(haut, t0+0.02, 0.07); ft["haut_affiche"] = haut
@@ -59,6 +59,13 @@ for ec in R["ecrans"]:
     if bas:
         ft["bas"] = ajoute(bas, tg+0.55, 0.09); ft["bas_affiche"] = bas
     forts.append(ft)
+    # Roulette de cartes facultative : "cartes": [{"titre":..., "sous":..., "icone":...}] réparties sur la durée de l'écran
+    if ec.get("cartes"):
+        n = len(ec["cartes"]); pas = (T - t0 - 1.0) / n; items = []
+        for k, cd in enumerate(ec["cartes"]):
+            idx = ajoute(cd["titre"].split()[0], t0 + 0.5 + k*pas, 0.05)[0]
+            items.append({"a": idx, "titre": cd["titre"], "sous": cd.get("sous", ""), "icone": cd.get("icone", "")})
+        roulettes.append({"y": ec.get("roulette_y", 1080), "tient": ec.get("tient", 1.0), "items": items})
 
 # Découpe des rushs (4K vertical ramené en 1080x1920, 30 i/s)
 vf = "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,format=yuv420p"
@@ -84,17 +91,19 @@ json.dump({"titre": R["titre"], "vitesse": 1, "fps": 30, "duree": DUREE,
            "segments": [{"rush": f, "src0": s, "src1": round(s+a1-a0, 3), "t0": round(a0, 3), "t1": round(a1, 3)} for f, s, a0, a1, _ in cuts],
            "mots": mots}, open(D+"/derush/reel.json", "w"), ensure_ascii=False, indent=1)
 
-# Logos de la carte de fin (100% Immo + M6)
-l1 = Image.open(ASSETS+"logos-haut-blancs.png").convert("RGBA"); l1 = l1.crop(l1.getbbox())
-l2 = Image.open(ASSETS+"bandeau-m6.png").convert("RGBA"); l2 = l2.crop(l2.getbbox())
-l1 = l1.resize((900, round(l1.height*900/l1.width))); l2 = l2.resize((640, round(l2.height*640/l2.width)))
-c = Image.new("RGBA", (900, l1.height+60+l2.height), (0, 0, 0, 0))
-c.alpha_composite(l1, (0, 0)); c.alpha_composite(l2, (130, l1.height+60)); c.save(D+"/logos-fin.png")
+# Logos de la carte de fin (100% Immo + M6), sauf fin personnalisée (R["fin"]["logo"], ex. vidéo de location)
+if "logo" not in R["fin"]:
+  l1 = Image.open(ASSETS+"logos-haut-blancs.png").convert("RGBA")
+  l1 = l1.crop(l1.getbbox())
+  l2 = Image.open(ASSETS+"bandeau-m6.png").convert("RGBA"); l2 = l2.crop(l2.getbbox())
+  l1 = l1.resize((900, round(l1.height*900/l1.width))); l2 = l2.resize((640, round(l2.height*640/l2.width)))
+  c = Image.new("RGBA", (900, l1.height+60+l2.height), (0, 0, 0, 0))
+  c.alpha_composite(l1, (0, 0)); c.alpha_composite(l2, (130, l1.height+60)); c.save(D+"/logos-fin.png")
 
 # Mention contractuelle M6, "100% Immo" insécable
-CTA = "Retrouvez Quentin dans l'émission *100% Immo*"
-json.dump({"titre": R["titre"], "style_montage": "edito-quentin", "style": {"punch": 1.1}, "forts": forts,
-           "fin": {"duree": 3.8, "logo": "logos-fin.png", "question": R["fin"]["question"], "cta": CTA, "commentaire": R["fin"]["commentaire"]},
+CTA = R["fin"].get("cta", "Retrouvez Quentin dans l'émission *100% Immo*")
+json.dump({"titre": R["titre"], "style_montage": "edito-quentin", "style": {"punch": R.get("punch", 1.1)}, "forts": forts, "roulettes": roulettes,
+           "fin": {"duree": 3.8, "logo": R["fin"].get("logo", "logos-fin.png"), "question": R["fin"]["question"], "cta": CTA, "commentaire": R["fin"]["commentaire"]},
            "son": {"musique": "musique.mp3", "gain_musique": 1.0}}, open(D+"/plan.json", "w"), ensure_ascii=False, indent=1)
 temps = [round(f["gros"] and mots[f["gros"][0]]["t0"] + 0.8, 1) for f in forts]
 print(f"{len(cuts)} plans, durée {DUREE} s + 3.8 s de fin")
