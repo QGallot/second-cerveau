@@ -23,7 +23,7 @@ Base de la page (lecture et écriture avec `ifVersion` sur un document existant)
 | achille | tâche `calendrier-communication` |
 | oscar | tâche `lire-commentaires-arbre` |
 | quentin | note [[Système Communication]] |
-| nora | skill `agent-contacts` (pas encore de tâche planifiée : la créer seulement avec son accord explicite) |
+| nora | tâche `contacts-reseaux` et skill `agent-contacts` |
 
 ## Traiter les demandes
 
