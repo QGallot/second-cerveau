@@ -48,3 +48,21 @@ Depuis la reprise du domaine par APIMO, certains destinataires reçoivent mal le
 - Site et mails hors service : domaine suspendu par Gandi (`clientHold`) à 11 h 03, l'adresse du contact propriétaire (Gmail personnel de Quentin, mise en place par APIMO le 16/11) n'ayant pas été validée
 - Réglé par le lien de validation reçu sur ce Gmail (expéditeur `noreply@domainnameverification.net`) : suspension levée à 13 h 18, service rétabli à 15 h 26
 - À retenir : après tout changement de contact ou transfert du domaine, valider aussitôt le mail de Gandi
+
+## Prototype hors APIMO : « Votre maison » (25/12/2026)
+
+Demande de Quentin : un site exceptionnel, sans se fier au site ni au style actuels, sans rien inventer. Prototype local, **rien n'est publié**. Dossier `site-agence/` à la racine du workspace.
+
+- **Page phare** `http://localhost:5210/maison/` : le visiteur tape son adresse, sa maison apparaît en 3D (bâtiments IGN, cadastre), avec sa lumière heure par heure et les maisons vendues autour, puis l'invitation à faire venir Quentin ou Lydie. Image à garder, lien à partager
+- **Première version** `http://localhost:5210/` : carte 3D des prix de 29 communes, une page de prix par commune, carnet de vente (validité des diagnostics)
+- **Relancer l'aperçu :** configuration `site-agence` de `.claude/launch.json`. **Refabriquer :** `node source/construire.mjs` et `node source/maison/construire.mjs` depuis `site-agence/`
+
+**Piste proposée par GÉRARD, à valider :** « Votre maison » en accueil, pages de prix et carnet refaits dans ce style, APIMO gardé pour les annonces.
+
+**Questions ouvertes pour Quentin :**
+- [ ] Refaire tout le site autour de « Votre maison » ?
+- [ ] Chaque vendeur a-t-il son groupe WhatsApp ou Messenger ? « 23 ventes pour le duo au 3 décembre » est-il juste ?
+- [ ] Quel numéro garder : 07 48 80 82 35 ou 07 66 16 50 81 (les deux sont sur le site actuel) ?
+- [ ] Demander à APIMO si les annonces peuvent alimenter un site externe, et à quel prix
+
+**Avant une mise en ligne :** brancher le formulaire, copier les ventes chez nous (le service du Cerema utilisé est un serveur de test), vérifier les conditions de réutilisation des ventes et la page de confidentialité, héberger les polices, tester sur un vrai téléphone.
