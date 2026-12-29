@@ -12,7 +12,12 @@ Le Quartier Général = artefact `6c231331-91f5-45d9-84df-7aad12e969e1`.
 ## 1. Mesure à 7 jours (avant la veille)
 
 1. Prendre les publications au statut « Publié » (`com_publications`) datées d'il y a 7 à 13 jours.
-2. Relever vues, J'aime, commentaires, partages : page publique d'abord (gratuit). En dernier recours, pour Instagram : `python3 "/Users/quentingallot/Desktop/GÉRARD/bin/vues-instagram.py" <lien>` (1 requête HIKER par lien).
+2. Relever les chiffres des 5 réseaux (demande de Quentin du 28/12/2026 : ses chiffres complets, chaque lundi) :
+   - Instagram, TikTok, YouTube, Facebook : `python3 /Users/quentingallot/Desktop/GÉRARD/bin/post-for-me-stats.py --depuis AAAA-MM-JJ --json <fichier>` (gratuit : vues, portée, J'aime, commentaires, partages, enregistrements, durée regardée).
+   - LinkedIn (profil personnel, non fourni par Post for Me) : navigateur intégré, `https://www.linkedin.com/in/quentin-gallot-a0b0ab92/recent-activity/all/`, faire défiler et lire « N impressions » sous chaque publication. Page déconnectée : le dire à Quentin.
+   - Écrire `com_stats/AAAA-MM-JJ_tous-reseaux` (`contenus` : fiche, puis réseau, puis chiffres) et la section « Chiffres complets des 5 réseaux » du bilan.
+   - Ne jamais comparer le compteur de la grille Instagram aux chiffres d'Instagram seul. Facebook : « vues » = affichages.
+   - Secours pour Instagram : `bin/vues-instagram.py <lien>` (1 requête HIKER par lien).
 3. Contacts : chercher dans les notes de contacts de La Loupe (lecture seule) ceux qui citent un contenu depuis la publication. Rien trouvé : écrire « non communiqué », jamais 0.
 4. Ajouter une ligne par contenu au tableau « Résultats mesurés » de [[Mémoire éditoriale]], avec une leçon seulement si l'écart la justifie.
 

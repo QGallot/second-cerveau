@@ -24,6 +24,21 @@ Base de la page (lecture et écriture avec `ifVersion` sur un document existant)
 | oscar | tâche `lire-commentaires-arbre` |
 | quentin | note [[Système Communication]] |
 | nora | tâche `contacts-reseaux` et skill `agent-contacts` |
+| marius | tâche `briefing-agents-matin` et skill `briefing-matin` |
+| prosper, rose, colette | skills `agent-prospection`, `agent-relances`, `agent-compta` (rythme : celui du briefing, commun) |
+| irene | skill `agent-inbox`, tâches `briefing-agents-matin` et `inbox-hebdo` |
+| odile | skill `file-validation-qg`, tâche `lire-commentaires-arbre` |
+| louise | tâche `point-arbre-projets` et skill `feuille-de-route` |
+| basile | tâche `lire-taches-google` |
+| aristide, sacha | skills `agent-architecte`, `sante-cerveau` |
+| felicie | tâche `collecte-factures-pennylane` et skill `factures-pennylane` |
+| victor | tâche `finances-quartier-general` |
+| ernest | tâche `sauvegarde-pilotage-qgi` et skill `sauvegarde-pilotage` |
+| augustine | tâche `grande-memoire-hebdo` et `bin/grande-memoire.py` |
+| simon, theodore | automatismes du Mac `immo.gerard.synchro-cerveau` et `immo.gerard.tri-telechargements` (changement de rythme seulement en session) |
+| justine, alban, pauline, armand, ursule, corentin, adele | skills `formation-controleur-*`, `formation-correcteur`, `formation-audit-final` (lancés par `formation-controle`) |
+
+Une demande `ajout` dont `agent` est un nom de pôle (`pilotage`, `commercial`, `argent`, `memoire`, `formation`) propose un agent dans ce pôle. La liste des agents affichés est dans la source de la page (`AGENTS` et `POLES`) : tout agent créé ou supprimé s'y reporte.
 
 ## Traiter les demandes
 

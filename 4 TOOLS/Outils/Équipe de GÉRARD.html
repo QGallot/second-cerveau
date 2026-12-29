@@ -58,19 +58,38 @@ ol{padding-left:20px;font-size:13px;line-height:1.6;font-weight:500}
 .btn.fort{background:var(--encre);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
 .msg{font-size:12px;font-weight:700;color:#a3232f}
+.carte-poles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.carte-poles a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:140px;background:#fff;color:var(--encre);border:2px solid var(--c);border-radius:14px;padding:10px 14px;text-decoration:none;font-size:13px}
+.carte-poles span{font-size:11px;font-weight:700;color:var(--gris)}
+.liaisons{max-width:760px;margin:14px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:12px 16px;font-size:13px;line-height:1.6}
+.liaisons ul{padding-left:18px;margin:2px 0 8px;font-weight:500}
+#poles h2{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.intro{font-size:13px;color:var(--gris);font-weight:600;margin-bottom:10px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vers{display:block;font-size:11px;font-weight:700;color:var(--gris);margin-top:9px}
+.ajout{font:700 13px Montserrat,sans-serif;color:var(--encre);background:transparent;border:2px dashed #a9aec2;border-radius:16px;min-height:90px;cursor:pointer}
 @media(max-width:820px){.boucle{grid-template-columns:1fr;grid-template-areas:none;gap:46px}.boucle>.carte{grid-area:auto!important}.centre{grid-area:auto;order:-1}}
 </style>
 </head>
 <body>
 <div class="page">
-  <h1>L'équipe de <span>GÉRARD</span><br>ta boucle de communication</h1>
-  <p class="sous">Touche un agent pour le modifier. Touche un + pour ajouter un agent entre deux étapes.</p>
+  <h1>L'équipe de <span>GÉRARD</span><br>ton écosystème complet</h1>
+  <p class="sous">Touche un agent pour le modifier. Touche un + pour en proposer un nouveau.</p>
   <div class="bandeau alerte" id="alerte"></div>
   <div class="bandeau info" id="etatbase">Connexion à l'enregistrement…</div>
+  <nav class="carte-poles" id="carte-poles" aria-label="Les pôles"></nav>
+  <div class="liaisons">
+    <b>Ce qui relie les pôles aujourd'hui</b>
+    <ul><li>La <strong>file à valider</strong> reçoit les propositions du commercial, de l'argent et de la mémoire.</li><li><strong>Hortense</strong> relit ce qui sort, côté communication comme côté relances.</li></ul>
+    <b>Ce qui n'est pas encore relié</b>
+    <ul><li>Les pistes de <strong>Nora</strong> ne vont pas à <strong>Prosper</strong> (prospection).</li><li><strong>Célestin</strong> (bilan) ne lit pas les contacts de <strong>Nora</strong>.</li><li>La <strong>formation</strong> n'a aucun passage automatique.</li></ul>
+  </div>
+  <h2 id="pole-communication">Communication, la boucle</h2>
   <main class="boucle" id="boucle">
     <svg class="liens" id="liens" aria-hidden="true"></svg>
     <div class="centre" id="centre"></div>
   </main>
+  <div id="poles"></div>
   <h2>Contacts repérés par Nora</h2>
   <div id="contacts"><p class="demande">Les contacts s'affichent sur la version en ligne.</p></div>
   <h2>Tes demandes</h2>
@@ -118,20 +137,58 @@ const AGENTS=[
  {id:'achille',area:'j',c:'#8a5a00',nom:'Achille',role:'Calendrier',rythme:'Toutes les heures, de 8 h à 20 h',tache:'Tâche Calendrier Communication',pas:[['agenda','Placer les dates'],['camera','Préparer tes tournages'],['liste','Ranger tes idées dictées']],mission:"Tenir le Calendrier : placer les idées et les dates, préparer les tournages avec un script, relever les publications Instagram."}
 ];
 const OSCAR={id:'oscar',c:'#2f4bd8',nom:'Oscar',role:'Ton oreille',rythme:'Toutes les 15 min, de 8 h à 20 h',tache:'Tâche lecture des commentaires',pas:[['bulle','Lire tes commentaires'],['liste','Lire les demandes de cette page'],['avion','Appliquer et te répondre']],mission:"Lire tes commentaires, tes dépôts et les demandes de ce tableau, puis te répondre."};
+/* Les autres pôles de l'écosystème. vers = à qui l'agent passe la main. */
+const POLES=[
+ {id:'pilotage',nom:'Pilotage',c:'#141522',texte:"Ce qui organise ta journée et te demande de trancher.",agents:[
+  {id:'marius',c:'#3b3f5c',nom:'Marius',role:'Chef d’orchestre',rythme:'Du lundi au vendredi à 8 h 30',tache:'Skill briefing-matin',pas:[['agenda','Rassembler ta journée'],['avion','Lancer les agents du matin'],['liste','Remplir la file à valider']],vers:'Prosper, Rose, Colette, Irène, puis toi',mission:"Faire le point du matin en une page, lancer prospection, relances, compta et inbox, et ranger leurs propositions dans la file de validation."},
+  {id:'odile',c:'#55608a',nom:'Odile',role:'File à valider',rythme:'Toutes les 15 min, avec Oscar',tache:'Skill file-validation-qg',pas:[['pouce','Lire tes oui et tes non'],['avion','Exécuter les oui'],['liste','Ajouter les propositions']],vers:'Toi',mission:"Lire tes réponses dans la page « À valider » du Quartier Général, exécuter les oui et y envoyer les nouvelles propositions."},
+  {id:'louise',c:'#6d5a9c',nom:'Louise',role:'Feuille de route',rythme:'Du lundi au samedi à 8 h 40',tache:'Tâche point du matin',pas:[['loupe','Collecter ce que tu as fait'],['pouce','Proposer des cochages'],['liste','Sauvegarder']],vers:'Toi',mission:"Tenir la Feuille de route : collecter ce que tu as fait, proposer des cochages, sauvegarder et écrire le point du jour."},
+  {id:'basile',c:'#4f6f86',nom:'Basile',role:'Tâches cochées',rythme:'Chaque jour à 12 h 30 et 18 h 30',tache:'Tâche lire les tâches Google',pas:[['liste','Lire tes tâches Google'],['pouce','Repérer les cochées'],['avion','Les reporter']],vers:'Louise',mission:"Reporter dans la Feuille de route les tâches Google que tu as cochées."},
+  {id:'aristide',c:'#7a5c46',nom:'Aristide',role:'Architecte',rythme:'À la demande et en revue du vendredi',tache:'Skill agent-architecte',pas:[['loupe','Repérer ce qui revient'],['plume','Proposer l’agent manquant'],['pouce','Attendre ton oui']],vers:'Toi',mission:"Repérer un besoin qui revient et proposer de créer l'agent ou le savoir-faire qui manque. Il ne crée rien sans ton accord."}
+ ]},
+ {id:'commercial',nom:'Commercial',c:'#0f766e',texte:"Les personnes à appeler et à relancer.",agents:[
+  {id:'prosper',c:'#0f766e',nom:'Prosper',role:'Prospection',rythme:'Du lundi au vendredi, dans le briefing',tache:'Skill agent-prospection',pas:[['loupe','Lire La Loupe Immo'],['liste','Choisir les appels du jour'],['plume','Préparer l’accroche']],vers:'La file à valider (Odile)',mission:"Proposer chaque jour les appels, relances et nettoyages à faire à partir de La Loupe Immo, avec une accroche d'appel."},
+  {id:'rose',c:'#be185d',nom:'Rose',role:'Relances mail',rythme:'Du lundi au vendredi, dans le briefing',tache:'Skill agent-relances',pas:[['loupe','Trouver les mails sans réponse'],['plume','Rédiger la relance'],['bouclier','Passer chez Hortense']],vers:'Hortense, puis la file à valider',mission:"Repérer les mails envoyés restés sans réponse depuis 5 jours, rédiger la relance et la proposer. Jamais d'envoi sans ton accord."}
+ ]},
+ {id:'argent',nom:'Argent',c:'#a16207',texte:"La comptabilité et les chiffres de l'agence.",agents:[
+  {id:'felicie',c:'#a16207',nom:'Félicie',role:'Factures',rythme:'Chaque jour à 10 h',tache:'Tâche collecte des factures',pas:[['loupe','Chercher les factures'],['avion','Les importer dans Pennylane'],['liste','Signaler les douteuses']],vers:'La file à valider, Colette',mission:"Trouver les factures fournisseurs, les classer et les importer dans Pennylane. Aucun paiement, aucune suppression."},
+  {id:'colette',c:'#8d5524',nom:'Colette',role:'Compta',rythme:'Du lundi au vendredi, dans le briefing',tache:'Skill agent-compta',pas:[['barres','Lire Pennylane'],['loupe','Repérer les retards'],['liste','Proposer quoi vérifier']],vers:'La file à valider (Odile)',mission:"Lire Pennylane sans rien modifier et signaler les factures en retard, les soldes partiels et les pièces incomplètes."},
+  {id:'victor',c:'#5f6b1f',nom:'Victor',role:'Page Finances',rythme:'Chaque jour à 9 h 30',tache:'Tâche page Finances',pas:[['barres','Relire Pennylane'],['liste','Calculer les chiffres'],['avion','Mettre la page à jour']],vers:'Toi',mission:"Mettre à jour chaque jour la page Finances du Quartier Général à partir de Pennylane, sans rien y écrire."}
+ ]},
+ {id:'memoire',nom:'Mémoire et sécurité',c:'#1e5f8a',texte:"Ce qui range, sauvegarde et protège ton travail.",agents:[
+  {id:'irene',c:'#1e5f8a',nom:'Irène',role:'Tri de l’inbox',rythme:'En semaine au briefing, et le samedi à 12 h',tache:'Skill agent-inbox et tâche du samedi',pas:[['loupe','Lire tes notes en vrac'],['liste','Proposer où les ranger'],['pouce','Déplacer après ton oui']],vers:'La file à valider (Odile)',mission:"Classer les notes de l'inbox : les cas clairs sont rangés, les cas douteux te sont proposés."},
+  {id:'ernest',c:'#46627f',nom:'Ernest',role:'Sauvegarde du Quartier Général',rythme:'Chaque jour à 9 h 30',tache:'Tâche sauvegarde Pilotage',pas:[['loupe','Lire tes saisies en ligne'],['liste','Les copier sur le Mac']],vers:'Augustine',mission:"Copier chaque jour les saisies en ligne du Quartier Général dans un dossier privé."},
+  {id:'augustine',c:'#2b4a6f',nom:'Augustine',role:'Grande Mémoire',rythme:'Chaque jour avec la synchro, et le dimanche à 19 h',tache:'Script et tâche Grande Mémoire',pas:[['liste','Recopier pages et données'],['bouclier','Chiffrer la sauvegarde'],['loupe','La contrôler']],vers:'Toi (en cas d’alerte)',mission:"Pouvoir tout reconstruire après un incident : copies des pages, notes de mémoire et sauvegarde chiffrée."},
+  {id:'simon',c:'#3a7ca5',nom:'Simon',role:'Synchro',rythme:'Chaque jour à 8 h',tache:'Application Synchro Cerveau (sur le Mac)',pas:[['avion','Envoyer le travail sur GitHub'],['image','Rapatrier les notes du nomade']],vers:'Irène',mission:"Envoyer la partie travail du vault en ligne et rapatrier les notes écrites quand le Mac était éteint."},
+  {id:'theodore',c:'#5b7083',nom:'Théodore',role:'Rangement',rythme:'Le samedi à 12 h',tache:'Script de tri des téléchargements (sur le Mac)',pas:[['loupe','Lire tes téléchargements'],['liste','Ranger les vieux documents']],vers:'Irène',mission:"Ranger chaque semaine les documents de plus de 30 jours du dossier Téléchargements, sans toucher aux photos ni aux vidéos."},
+  {id:'sacha',c:'#4a6670',nom:'Sacha',role:'Santé du cerveau',rythme:'À la demande et en revue de la semaine',tache:'Skill sante-cerveau',pas:[['loupe','Chercher les liens cassés'],['liste','Repérer les notes périmées']],vers:'Toi',mission:"Contrôler le vault : liens cassés, notes orphelines, contradictions et informations périmées."}
+ ]},
+ {id:'formation',nom:'Formation (L’Académie QGI)',c:'#7c3aed',texte:"L'équipe qui contrôle ta formation. Elle ne tourne que quand tu la demandes.",agents:[
+  ['justine','Justine','Juridique','bouclier','Vérifier le droit et les sources',"Contrôler la solidité juridique des modules."],
+  ['alban','Alban','Loi ALUR','liste','Vérifier la validation des heures',"Contrôler le mode de validation des heures de formation."],
+  ['pauline','Pauline','Pédagogie','plume','Vérifier la qualité des leçons',"Contrôler la qualité pédagogique des modules."],
+  ['armand','Armand','Architecture','loupe','Vérifier l’application',"Contrôler l'architecture et la sécurité de l'application."],
+  ['ursule','Ursule','Ergonomie','image','Vérifier le confort d’usage',"Contrôler l'ergonomie et l'accessibilité."],
+  ['corentin','Corentin','Correcteur','plume','Corriger les constats',"Corriger les constats des contrôleurs sans rien inventer et te remonter ce qu'il ne peut pas décider."],
+  ['adele','Adèle','Audit final','pouce','Dire ce qui est prêt',"Rassembler les rapports et dire ce qui est prêt, ce qui ne l'est pas et ce qui dépend de toi."]
+ ].map(([id,nom,role,ico,pas,mission])=>({id,c:'#7c3aed',nom,role,rythme:'Quand tu le demandes',tache:'Contrôle de la formation',pas:[[ico,pas]],vers:id==='adele'?'Toi':id==='corentin'?'Adèle':'Corentin',mission}))}
+];
+const TOUS=[...AGENTS,...POLES.flatMap(p=>p.agents)];
 const RYTHMES=['Garder le rythme actuel','Toutes les 15 min','Toutes les 30 min','Toutes les heures','Une fois par jour','Deux fois par jour','Du lundi au vendredi','Une fois par semaine','Une fois par mois','Seulement quand je le demande'];
-const ALERTE="Au 23/12 : il reste 6 lectures Instagram (HIKER). La veille de Léon est presque à l'arrêt tant que tu n'as pas rechargé sur hikerapi.com. La boucle du lundi n'a encore jamais tourné en entier.";
+const ALERTE="";
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let db=null, demandes=[], officiels={}, courant=null;
-const agent=id=>{const base=id==='oscar'?OSCAR:AGENTS.find(a=>a.id===id);return {...base,...(officiels[id]||{})}};
+const agent=id=>{const base=id==='oscar'?OSCAR:TOUS.find(a=>a.id===id);return {...base,...(officiels[id]||{})}};
 
 function carte(a){
   const n=AGENTS.findIndex(x=>x.id===a.id)+1;
   const att=demandes.filter(d=>d.agent===a.id&&d.statut==='a_traiter').length;
-  return `<span class="tete"><span class="pastille"></span><span class="nom">${esc(a.nom)}</span><span class="num">${String(n).padStart(2,'0')}</span></span>
+  return `<span class="tete"><span class="pastille"></span><span class="nom">${esc(a.nom)}</span>${n?`<span class="num">${String(n).padStart(2,'0')}</span>`:''}</span>
   <span class="role" style="display:block">${esc(a.role)}</span>
   <ul class="pas">${a.pas.map(p=>`<li>${ic(p[0])}<span>${esc(p[1])}</span></li>`).join('')}</ul>
+  ${a.vers?`<span class="vers">Passe à : ${esc(a.vers)}</span>`:''}
   <span class="rythme"><span class="puce">${esc(a.rythme)}</span>${a.pause?'<span class="puce">En pause</span>':''}${att?`<span class="puce attente">${att} demande${att>1?'s':''} en attente</span>`:''}</span>`;
 }
 function dessinerCentre(){
@@ -151,7 +208,13 @@ function dessiner(){
     el.type='button';el.className='carte'+(a.vide?' vide':'')+(a.pause?' pause':'');el.dataset.id=a.id;
     el.style.setProperty('--c',a.c);el.style.gridArea=a.area;el.innerHTML=carte(a);b.appendChild(el);});
   dessinerCentre();
+  dessinerPoles();
   requestAnimationFrame(relier);
+}
+function dessinerPoles(){
+  $('carte-poles').innerHTML=[{id:'communication',nom:'Communication',c:'#d6246e',n:AGENTS.filter(a=>a.id!=='quentin').length+1},...POLES.map(p=>({...p,n:p.agents.length}))]
+    .map(p=>`<a href="#pole-${p.id}" style="--c:${p.c}"><b>${esc(p.nom)}</b><span>${p.n} agents</span></a>`).join('');
+  $('poles').innerHTML=POLES.map(p=>`<section id="pole-${p.id}" style="--c:${p.c}"><h2><span class="pastille"></span>${esc(p.nom)}</h2><p class="intro">${esc(p.texte)}</p><div class="grille">${p.agents.map(b=>{const a=agent(b.id);return `<button type="button" class="carte${a.pause?' pause':''}" data-id="${a.id}" style="--c:${a.c}">${carte(a)}</button>`}).join('')}<button type="button" class="ajout" data-pole="${p.id}">+ Ajouter un agent</button></div></section>`).join('');
 }
 function relier(){
   const b=$('boucle'),svg=$('liens'),R=b.getBoundingClientRect();
@@ -204,6 +267,9 @@ function ouvrirAgent(id){
 }
 function ouvrirAjout(apres,avant){
   const t=`Nouvel agent entre ${agent(apres).nom} et ${agent(avant).nom}`;courant={type:'ajout',agent:apres,avant,titre:t};
+  ouvrirFormulaireAjout(t);
+}
+function ouvrirFormulaireAjout(t){
   ouvrir(`<label>Son nom (facultatif)<input id="c-nom" maxlength="60"></label>
   <label>Sa mission<textarea id="c-mission" maxlength="2000" placeholder="Exemple : vérifier que la première seconde de la vidéo accroche"></textarea></label>
   <label>Rythme<select id="c-rythme">${RYTHMES.slice(1).map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
@@ -213,6 +279,8 @@ document.addEventListener('click',async e=>{
   const c=e.target.closest('.carte'),p=e.target.closest('.plus'),s=e.target.closest('[data-suppr]');
   const k=e.target.closest('[data-contact]');
   if(k){if(db){k.disabled=true;try{await db.doc('contacts/'+k.dataset.contact).update({statut:k.dataset.statut})}catch(x){k.disabled=false;k.textContent='Réessaie'}}return}
+  const q=e.target.closest('.ajout');
+  if(q){const pole=POLES.find(x=>x.id===q.dataset.pole),t=`Nouvel agent dans le pôle ${pole.nom}`;courant={type:'ajout',agent:pole.id,avant:'',titre:t};ouvrirFormulaireAjout(t);return}
   if(c)ouvrirAgent(c.dataset.id);
   else if(p)ouvrirAjout(p.dataset.apres,p.dataset.avant);
   else if(s&&db){try{await db.doc('demandes/'+s.dataset.suppr).delete()}catch(x){s.textContent='Impossible de retirer, réessaie'}}
@@ -241,7 +309,7 @@ $('form').addEventListener('submit',async e=>{
   $('f-envoyer').disabled=false;
 });
 
-$('alerte').textContent=ALERTE;
+$('alerte').textContent=ALERTE;$('alerte').hidden=!ALERTE;
 dessiner();
 new ResizeObserver(()=>relier()).observe($('boucle'));
 document.fonts?.ready.then(relier);

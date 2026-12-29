@@ -60,9 +60,27 @@ Demande de Quentin : un site exceptionnel, sans se fier au site ni au style actu
 **Piste proposée par GÉRARD, à valider :** « Votre maison » en accueil, pages de prix et carnet refaits dans ce style, APIMO gardé pour les annonces.
 
 **Questions ouvertes pour Quentin :**
-- [ ] Refaire tout le site autour de « Votre maison » ?
+- [x] Refaire tout le site autour de « Votre maison » ? Non (28/12/2026) : jolie mais gadget, peu d'informations utiles, pas de retour à l'accueil. Voir la section suivante
 - [ ] Chaque vendeur a-t-il son groupe WhatsApp ou Messenger ? « 23 ventes pour le duo au 3 décembre » est-il juste ?
 - [ ] Quel numéro garder : 07 48 80 82 35 ou 07 66 16 50 81 (les deux sont sur le site actuel) ?
 - [ ] Demander à APIMO si les annonces peuvent alimenter un site externe, et à quel prix
 
 **Avant une mise en ligne :** brancher le formulaire, copier les ventes chez nous (le service du Cerema utilisé est un serveur de test), vérifier les conditions de réutilisation des ventes et la page de confidentialité, héberger les polices, tester sur un vrai téléphone.
+
+## Prototype orienté vendeurs (28/12/2026)
+
+**Décision de Quentin :** la priorité absolue du site est de trouver des vendeurs. Les acheteurs attirent des visiteurs, et selon lui un sur deux ou trois est aussi vendeur. Prototype local, **rien n'est publié**.
+
+- **Accueil** `http://localhost:5210/` : six phrases de vendeurs (issues de [[Offres Acquisition Meta]]), une maison dessinée qui change selon la phrase, un outil gratuit derrière chacune
+- **Outils :** deux calendriers (vendre avant d'avoir trouvé), second avis sur les ventes réelles (bien qui ne se vend pas), table de famille (succession), qui doit dire oui (séparation), ventes année par année (bon moment)
+- **Carte** `/carte/` : 7 384 ventes d'une seule maison, 2021 à 2025, 29 communes. Relief par commune, section du cadastre, puis maison vendue. Mode budget du rouge au vert. Écoles, commerces, santé, gares
+- « Votre maison en 3D » est gardée comme outil secondaire. Menu identique partout
+- **Règle DVF :** pas de réidentification ni d'indexation par les moteurs. La carte montre la rue et l'année, sans numéro ; `/donnees/` est fermé dans `robots.txt`
+- **Fabriquer :** `node source/construire.mjs`, puis `node source/maison/construire.mjs`. Données : `donnees/preparer.mjs`. Version du 25/12 gardée dans `site-agence/versions/`. Captures : `site-agence/apercus/2026-12-28 vendeurs/`
+
+**À valider par Quentin :**
+- [ ] L'orientation générale et le style
+- [ ] Les conseils du « second avis » (prix, annonce, visites, offres, financement)
+- [ ] Le rappel sous 24 h annoncé sur les pages de situation
+- [ ] Les textes de droit (succession, séparation), sources officielles lues le 28/12/2026
+- [ ] Ajouter les ventes du 1er semestre 2026 (publiées en octobre, sans position sur la carte)
