@@ -79,8 +79,20 @@ Demande de Quentin : un site exceptionnel, sans se fier au site ni au style actu
 - **Fabriquer :** `node source/construire.mjs`, puis `node source/maison/construire.mjs`. Données : `donnees/preparer.mjs`. Version du 25/12 gardée dans `site-agence/versions/`. Captures : `site-agence/apercus/2026-12-28 vendeurs/`
 
 **À valider par Quentin :**
-- [ ] L'orientation générale et le style
+- [x] Style du 28/12 rejeté (« incroyablement moche », couleurs criardes, blocs façon jeu vidéo). Refait le 29/12, à valider
 - [ ] Les conseils du « second avis » (prix, annonce, visites, offres, financement)
-- [ ] Le rappel sous 24 h annoncé sur les pages de situation
+- [x] Le rappel sous 24 h annoncé sur les pages de situation (oui de Quentin, 29/12/2026)
 - [ ] Les textes de droit (succession, séparation), sources officielles lues le 28/12/2026
 - [ ] Ajouter les ventes du 1er semestre 2026 (publiées en octobre, sans position sur la carte)
+
+## Refonte visuelle « Les lumières » (29/12/2026)
+
+Retour de Quentin : couleurs criardes, rien de moderne, pas notre direction artistique, maisons en relief ratées. Tout le visuel est refait selon [[Identité visuelle]], **rien n'est publié**.
+
+- **Idée :** la vraie photo aérienne de l'IGN, assombrie au crépuscule (bleu pétrole, horizon doré comme les miniatures). Chaque maison vendue entre 2021 et 2025 est une lumière allumée. Une vue par commune (29)
+- **Carte :** plus de blocs en relief. La lumière est plus claire quand le m² est plus cher. En mode budget, les maisons trop chères s'éteignent (remplace le rouge et vert)
+- **Deux situations ajoutées, validées par Quentin :** parent en maison de retraite (qui peut signer), mutation (calendrier à rebours)
+- **À retenir :** pour vendre avec une habilitation familiale, le juge demande au moins deux avis de valeur (service-public.gouv.fr, F33367). Porte d'entrée pour l'agence
+- La page 3D « Votre maison » est retirée des menus (fichier gardé)
+- **Sur téléphone, même Wi-Fi que le Mac, aperçu lancé :** `http://192.168.1.16:5210` (l'adresse peut changer)
+- Fabrication des vues : `site-agence/donnees/vues/`. Version précédente : `site-agence/versions/2026-12-28-source`
