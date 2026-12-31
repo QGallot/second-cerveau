@@ -31,6 +31,7 @@ Base de la page (lecture et écriture avec `ifVersion` sur un document existant)
 | louise | tâche `point-arbre-projets` et skill `feuille-de-route` |
 | basile | tâche `lire-taches-google` |
 | aristide, sacha | skills `agent-architecte`, `sante-cerveau` |
+| ninon | tâche `relecture-du-soir` et skill `relecture-soir` |
 | felicie | tâche `collecte-factures-pennylane` et skill `factures-pennylane` |
 | victor | tâche `finances-quartier-general` |
 | ernest | tâche `sauvegarde-pilotage-qgi` et skill `sauvegarde-pilotage` |

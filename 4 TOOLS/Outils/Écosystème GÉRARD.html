@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écosystème GÉRARD</title>
+<style>
+:root {
+  --bg: #0a0e17;
+  --panel: #111827;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --accent: #f59e0b;
+  --accent2: #3b82f6;
+  --green: #10b981;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+}
+#app {
+  display: flex;
+  height: 100vh;
+}
+#sidebar {
+  width: 340px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 20px;
+  flex-shrink: 0;
+}
+#sidebar h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+#sidebar .subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.section {
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.brick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  margin-bottom: 3px;
+}
+.brick:hover { background: rgba(255,255,255,.05); }
+.brick.active { background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.3); }
+.brick .icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.brick .label { font-size: 13px; font-weight: 500; }
+.brick .count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255,255,255,.05);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+#main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#toolbar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+}
+#toolbar h2 { font-size: 16px; font-weight: 600; flex: 1; }
+#toolbar .badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(245,158,11,.15);
+  color: var(--accent);
+}
+#canvas {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #111827 0%, #0a0e17 100%);
+}
+#canvas svg { width: 100%; height: 100%; }
+#details {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  display: none;
+  z-index: 100;
+}
+#details.visible { display: block; }
+#details h3 { font-size: 15px; margin-bottom: 8px; }
+#details .info { font-size: 12px; color: var(--muted); line-height: 1.6; }
+#details .actions { margin-top: 14px; display: flex; gap: 8px; }
+#details button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .15s;
+}
+#details button:hover { background: rgba(255,255,255,.08); }
+#details button.primary { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+#chat {
+  position: fixed;
+  bottom: 20px;
+  left: 370px;
+  right: 20px;
+  max-width: 500px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  z-index: 100;
+}
+#chat input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+#chat input::placeholder { color: var(--muted); }
+#chat button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent2);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.node-circle { cursor: pointer; transition: all .2s; }
+.node-circle:hover { filter: brightness(1.3); }
+.node-label { font-size: 11px; fill: var(--text); pointer-events: none; }
+.connection { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 3; opacity: .5; }
+.connection.flow { stroke: var(--accent2); stroke-dasharray: none; stroke-width: 1.5; opacity: .7; }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --panel: #fff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #94a3b8;
+  }
+  .brick:hover { background: rgba(0,0,0,.03); }
+  .brick.active { background: rgba(59,130,246,.1); border-color: rgba(59,130,246,.4); }
+  #canvas { background: radial-gradient(circle at 50% 40%, #f1f5f9 0%, #f8fafc 100%); }
+  .connection { stroke: var(--border); }
+  .node-label { fill: var(--text); }
+  #chat, #details { box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <h1>Écosystème GÉRARD</h1>
+    <div class="subtitle">Modélisation interactive — 30 décembre 2026</div>
+
+    <div class="section">
+      <div class="section-title">• Moteurs</div>
+      <div class="brick" data-node="vault">
+        <div class="icon" style="background:rgba(139,92,246,.15)">🧠</div>
+        <div class="label">Second Cerveau</div>
+        <div class="count">Vault</div>
+      </div>
+      <div class="brick" data-node="fabrik">
+        <div class="icon" style="background:rgba(239,68,68,.15)">🎬</div>
+        <div class="label">La Fabrik</div>
+        <div class="count">Moteur vidéo</div>
+      </div>
+      <div class="brick" data-node="scripts">
+        <div class="icon" style="background:rgba(16,185,129,.15)">⚙️</div>
+        <div class="label">Scripts bin/</div>
+        <div class="count">29 scripts</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">• Savoir</div>
+      <div class="brick" data-node="projets">
+        <div class="icon" style="background:rgba(59,130,246,.15)">📁</div>
+        <div class="label">Projets actifs</div>
+        <div class="count">36</div>
+      </div>
+      <div class="brick" data-node="skills">
+        <div class="icon" style="background:rgba(245,158,11,.15)">📋</div>
+        <div class="label">Skills</div>
+        <div class="count">57</div>
+      </div>
+      <div class="brick" data-node="casquettes">
+        <div class="icon" style="background:rgba(16,185,129,.15)">👤</div>
+        <div class="label">Casquettes</div>
+        <div class="count">10</div>
+      </div>
+      <div class="brick" data-node="grandememoire">
+        <div class="icon" style="background:rgba(139,92,246,.15)">💾</div>
+        <div class="label">Grande Mémoire</div>
+        <div class="count">Sauvegarde</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">• Production</div>
+      <div class="brick" data-node="videos">
+        <div class="icon" style="background:rgba(239,68,68,.15)">🎥</div>
+        <div class="label">Vidéos finies</div>
+        <div class="count">19</div>
+      </div>
+      <div class="brick" data-node="carrousel">
+        <div class="icon" style="background:rgba(245,158,11,.15)">🖼️</div>
+        <div class="label">Carrousels</div>
+        <div class="count">Moteur</div>
+      </div>
+      <div class="brick" data-node="documents">
+        <div class="icon" style="background:rgba(59,130,246,.15)">📄</div>
+        <div class="label">Documents créés</div>
+        <div class="count">13 dossiers</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">• Connecteurs</div>
+      <div class="brick" data-node="mcp">
+        <div class="icon" style="background:rgba(16,185,129,.15)">🔌</div>
+        <div class="label">Serveurs MCP</div>
+        <div class="count">6 actifs</div>
+      </div>
+      <div class="brick" data-node="services">
+        <div class="icon" style="background:rgba(139,92,246,.15)">🌐</div>
+        <div class="label">Services externes</div>
+        <div class="count">PostForMe etc</div>
+      </div>
+      <div class="brick" data-node="taches">
+        <div class="icon" style="background:rgba(239,68,68,.15)">⏰</div>
+        <div class="label">Tâches planifiées</div>
+        <div class="count">14</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">• Projets web</div>
+      <div class="brick" data-node="academie">
+        <div class="icon" style="background:rgba(59,130,246,.15)">🎓</div>
+        <div class="label">Académie QGI</div>
+        <div class="count">:5173</div>
+      </div>
+      <div class="brick" data-node="siteagence">
+        <div class="icon" style="background:rgba(16,185,129,.15)">🏠</div>
+        <div class="label">Site agence</div>
+        <div class="count">:5210</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="toolbar">
+      <h2 id="viewTitle">Vue d'ensemble</h2>
+      <span class="badge" id="nodeCount">16 nœuds</span>
+    </div>
+    <div id="canvas">
+      <svg id="graph"></svg>
+    </div>
+  </div>
+</div>
+
+<div id="details">
+  <h3 id="detailTitle"></h3>
+  <div class="info" id="detailInfo"></div>
+  <div class="actions">
+    <button class="primary" id="detailAction">Voir le détail</button>
+    <button id="detailClose">Fermer</button>
+  </div>
+</div>
+
+<div id="chat">
+  <input type="text" id="chatInput" placeholder="Pose une question sur l'écosystème...">
+  <button id="chatSend">Demander</button>
+</div>
+
+<script>
+const nodes = [{
+  id: 'vault', label: 'Second Cerveau', x: 400, y: 120, r: 48,
+  color: '#8b5cf6',
+  info: 'Vault Obsidian, méthode IPCRA. Contient les 36 projets, 10 casquettes, 57 skills, Grande Mémoire, Life Phases. C\'est la mémoire centrale.',
+  links: 'Lire: Second Cerveau/'
+},{
+  id: 'fabrik', label: 'La Fabrik', x: 200, y: 280, r: 42,
+  color: '#ef4444',
+  info: 'Moteur vidéo (~/Documents/Mes vidéos/). Dérush, montage (derusher.mjs, monter.mjs), HIKER API (veille Instagram, 87 comptes), voix ElevenLabs, LUTs, animations, bruitages.',
+  links: 'Lire: ~/Documents/Mes vidéos/'
+},{
+  id: 'scripts', label: 'Scripts bin/', x: 600, y: 260, r: 38,
+  color: '#10b981',
+  info: '29 scripts d\'automatisation : Post for Me (publication 5 réseaux), Pennylane (compta), Grande Mémoire (sauvegarde chiffrée), Synchro Cerveau, file-validation, Google Tasks, finances.',
+  links: 'Lire: bin/'
+},{
+  id: 'projets', label: '36 Projets', x: 100, y: 450, r: 45,
+  color: '#3b82f6',
+  info: 'Projets actifs : Recrutement Dunkerque, Système Communication, Cockpit Financier, Académie QGI, Refonte site web, Feuille de route, Partenariats, COUDEKERQUE-BRANCHE...',
+  links: 'Lire: Second Cerveau/1 PROJETS/'
+},{
+  id: 'skills', label: '57 Skills', x: 350, y: 430, r: 40,
+  color: '#f59e0b',
+  info: 'Process documentés pour tout : montage vidéo (video-bien, video-conseil...), communication (communication, rediger-reseaux...), agents autonomes (agent-prospection...), pilotage (feuille-de-route...).',
+  links: 'Lire: Second Cerveau/4 TOOLS/skills/'
+},{
+  id: 'casquettes', label: '10 Casquettes', x: 600, y: 460, r: 36,
+  color: '#10b981',
+  info: 'Responsabilités continues : Sur ma vie (Moi.md, Life Phases, Interview), Communication (Charte, Nectar, Socle montage), Chef d\'entreprise, Chroniqueur télé, Famille & Couple...',
+  links: 'Lire: Second Cerveau/2 CASQUETTES/'
+},{
+  id: 'grandememoire', label: 'Grande Mémoire', x: 800, y: 130, r: 38,
+  color: '#8b5cf6',
+  info: 'Sauvegarde chiffrée quotidienne (~/Sauvegardes Gérard/). Notes, JSON, pages claude.ai. Permet de tout reconstruire après un incident. Script bin/grande-memoire.py.',
+  links: 'Lire: Second Cerveau/Grande Mémoire/'
+},{
+  id: 'videos', label: 'Vidéos finies', x: 220, y: 600, r: 35,
+  color: '#ef4444',
+  info: '19 vidéos prêtes à publier. Chaque dossier contient le .mp4 + descriptions.md + miniature.jpg. Vidéos publiées dans Déjà postées/ (27 vidéos).',
+  links: 'Lire: Vidéos finies/'
+},{
+  id: 'carrousel', label: 'Carrousels', x: 460, y: 590, r: 32,
+  color: '#f59e0b',
+  info: 'Moteur carrousel (serie2.mjs, thème bleu nuit). 24 photos QG (Lydie/Quentin) dans assets/qg/. Publication via bin/publier-carrousel.py sur 4 réseaux.',
+  links: 'Lire: carrousel/'
+},{
+  id: 'documents', label: 'Documents créés', x: 680, y: 600, r: 32,
+  color: '#3b82f6',
+  info: '13 sous-dossiers : Carrousels, Recrutement, Fiches, Gestion locative, Présentations, Avis de valeur, Barème, Juridique, Animations, Pilotage, Suivi agence.',
+  links: 'Lire: Documents créés/'
+},{
+  id: 'mcp', label: '6 MCP', x: 50, y: 180, r: 34,
+  color: '#10b981',
+  info: 'Firecrawl (web), Google Workspace (Drive, Gmail, Agenda), Leedflow (CRM), La Loupe Immo (estimations), Meta Ads (publicités), ElevenLabs (voix clonée). Secrets dans ~/.secrets/.',
+  links: 'Lire: opencode.json'
+},{
+  id: 'services', label: 'Services', x: 820, y: 320, r: 34,
+  color: '#8b5cf6',
+  info: 'Post for Me (publication 5 réseaux), Pennylane (compta), Le Quartier Général (artefact en ligne, base projets/com), Calendrier Communication, Pilotage QGI.',
+  links: ''
+},{
+  id: 'taches', label: '14 Tâches auto', x: 780, y: 500, r: 36,
+  color: '#ef4444',
+  info: 'Planifiées : publication quotidienne 8h, briefing agents 8h30, montage auto toutes les 30min, point arbre projets 8h40, sauvegarde pilotage 9h30, finances, compta, veille hebdo...',
+  links: 'Lire: Grande Mémoire/systeme/taches-planifiees/'
+},{
+  id: 'academie', label: 'Académie QGI', x: 160, y: 720, r: 30,
+  color: '#3b82f6',
+  info: 'Plateforme de formation agents immobiliers (React/Vite, Supabase, port 5173). Formation contrôlée (juridique, ALUR, pédagogie, architecture, UX).',
+  links: 'Lire: Académie QGI/'
+},{
+  id: 'siteagence', label: 'Site agence', x: 380, y: 720, r: 28,
+  color: '#10b981',
+  info: 'Site web agence (Node.js, port 5210). APIMO/M6, refonte en projet.',
+  links: 'Lire: site-agence/'
+}];
+
+const edges = [
+  { from: 'mcp', to: 'scripts', label: 'API' },
+  { from: 'mcp', to: 'fabrik', label: 'ElevenLabs' },
+  { from: 'fabrik', to: 'videos', label: 'Export' },
+  { from: 'fabrik', to: 'scripts', label: 'HIKER' },
+  { from: 'scripts', to: 'videos', label: 'Publier' },
+  { from: 'scripts', to: 'carrousel', label: 'Publier' },
+  { from: 'scripts', to: 'grandememoire', label: 'Sauvegarder' },
+  { from: 'vault', to: 'projets', flow: true },
+  { from: 'vault', to: 'casquettes', flow: true },
+  { from: 'vault', to: 'skills', flow: true },
+  { from: 'vault', to: 'grandememoire', flow: true },
+  { from: 'skills', to: 'fabrik', label: 'video-bien' },
+  { from: 'skills', to: 'scripts', label: 'hocs' },
+  { from: 'skills', to: 'videos', label: 'miniature' },
+  { from: 'casquettes', to: 'skills', label: 'Socle' },
+  { from: 'taches', to: 'scripts', label: 'Déclenche' },
+  { from: 'taches', to: 'skills', label: 'Orchestre' },
+  { from: 'taches', to: 'fabrik', label: 'Montage auto' },
+  { from: 'taches', to: 'mcp', label: 'Briefing' },
+  { from: 'services', to: 'scripts', label: 'PostForMe' },
+  { from: 'services', to: 'projets', label: 'QP Général' },
+  { from: 'academie', to: 'projets', flow: true },
+  { from: 'siteagence', to: 'projets', flow: true }
+];
+
+const svg = document.getElementById('graph');
+const details = document.getElementById('details');
+const canvas = document.getElementById('canvas');
+let activeNode = null;
+let panX = 0, panY = 0, dragging = false, sx, sy;
+
+function render() {
+  const W = canvas.clientWidth;
+  const H = canvas.clientHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  let html = '';
+  html += '<defs>';
+  html += '<filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+  html += '<filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.3"/></filter>';
+  html += '</defs>';
+
+  edges.forEach(e => {
+    const from = nodes.find(n => n.id === e.from);
+    const to = nodes.find(n => n.id === e.to);
+    if (!from || !to) return;
+    const cls = e.flow ? 'connection flow' : 'connection';
+    html += `<line x1="${from.x+panX}" y1="${from.y+panY}" x2="${to.x+panX}" y2="${to.y+panY}" class="${cls}"/>`;
+    if (e.label) {
+      const mx = (from.x+to.x)/2 + panX;
+      const my = (from.y+to.y)/2 + panY - 8;
+      html += `<text x="${mx}" y="${my}" text-anchor="middle" font-size="9" fill="#64748b">${e.label}</text>`;
+    }
+  });
+
+  nodes.forEach(n => {
+    const cx = n.x + panX;
+    const cy = n.y + panY;
+    const isActive = activeNode === n.id;
+    html += `<circle cx="${cx}" cy="${cy}" r="${n.r}" fill="${n.color}22" stroke="${n.color}" stroke-width="${isActive ? 3 : 1.5}" class="node-circle" data-id="${n.id}" style="cursor:pointer" filter="${isActive ? 'url(#glow)' : ''}"/>`;
+    const lines = n.label.split(' ');
+    const fontSize = n.r > 40 ? 12 : 10;
+    lines.forEach((l, i) => {
+      html += `<text x="${cx}" y="${cy - (lines.length-1)*7 + i*14}" text-anchor="middle" font-size="${fontSize}" font-weight="600" class="node-label">${l}</text>`;
+    });
+  });
+
+  svg.innerHTML = html;
+}
+
+canvas.onmousedown = e => {
+  if (e.target.tagName === 'circle') {
+    const id = e.target.dataset.id;
+    selectNode(id);
+  } else {
+    dragging = true; sx = e.clientX; sy = e.clientY;
+  }
+};
+canvas.onmousemove = e => {
+  if (dragging) {
+    panX += e.clientX - sx; panY += e.clientY - sy;
+    sx = e.clientX; sy = e.clientY;
+    render();
+  }
+};
+canvas.onmouseup = () => { dragging = false; };
+canvas.onwheel = e => { e.preventDefault(); };
+
+function selectNode(id) {
+  activeNode = (activeNode === id) ? null : id;
+  if (activeNode) {
+    const n = nodes.find(x => x.id === id);
+    details.classList.add('visible');
+    document.getElementById('detailTitle').textContent = n.label;
+    document.getElementById('detailInfo').textContent = n.info;
+    document.getElementById('detailAction').onclick = () => {
+      document.getElementById('chatInput').value = `Parle-moi de ${n.label}`;
+    };
+  } else {
+    details.classList.remove('visible');
+  }
+  render();
+}
+
+document.getElementById('detailClose').onclick = () => {
+  activeNode = null;
+  details.classList.remove('visible');
+  document.getElementById('chatInput').value = '';
+  render();
+};
+
+document.querySelectorAll('.brick').forEach(b => {
+  b.onclick = () => { activeNode = b.dataset.node; selectNode(b.dataset.node); };
+});
+
+document.getElementById('chatSend').onclick = () => {
+  const q = document.getElementById('chatInput').value.trim();
+  if (!q) return;
+  const inputEl = document.getElementById('chatInput');
+  inputEl.value = '';
+  inputEl.placeholder = `Tu as demandé : "${q}". Réponse simulée...`;
+
+  let response = '';
+
+  if (q.toLowerCase().includes('montage') || q.toLowerCase().includes('montage vidéo')) {
+    response = 'Le montage passe par La Fabrik (~/Documents/Mes vidéos/). Skills : video-bien (biens), video-conseil (face cam), video-storytelling-100immo (coulisses), video-voyage. Le skill charge le Socle montage (règles communes) puis applique sa recette. Moteur : derusher.mjs + monter.mjs.';
+  } else if (q.toLowerCase().includes('publier') || q.toLowerCase().includes('post') || q.toLowerCase().includes('réseaux')) {
+    response = 'Publication via Post for Me : bin/publier-post.py (vidéos) ou bin/publier-carrousel.py (carrousels). Triple hook obligatoire. 5 réseaux : LinkedIn, Facebook, Instagram, TikTok, YouTube. Miniature obligatoire pour les vidéos.';
+  } else if (q.toLowerCase().includes('projet') || q.toLowerCase().includes('projets')) {
+    response = '36 projets dans 1 PROJETS/. Le Quartier Général (artefact en ligne) est l\'outil de pilotage. La Feuille de route priorise (règle des 3 projets en cours).';
+  } else if (q.toLowerCase().includes('skill')) {
+    response = '57 skills dans 4 TOOLS/skills/. Chaque skill = un dossier avec SKILL.md. Le skill communication est le socle de toute la com. Les skills vidéo chargent le Socle montage.';
+  } else if (q.toLowerCase().includes('compta') || q.toLowerCase().includes('pennylane') || q.toLowerCase().includes('facture')) {
+    response = 'Comptabilité via Pennylane (MCP dédié + scripts bin/). Skills : agent-compta (lecture seule), factures-pennylane (import). Scripts : finances-pennylane.py, pennylane-factures.py, pennylane-lecture.py.';
+  } else {
+    response = `L'écosystème GÉRARD tourne autour de 4 piliers : le Vault (Second Cerveau, mémoire centrale), La Fabrik (moteur vidéo), les scripts bin/ (automatisation), et les MCP (connecteurs services externes). 36 projets, 57 skills, 14 tâches planifiées.`;
+  }
+
+  setTimeout(() => {
+    inputEl.placeholder = response.substring(0, 100) + '...';
+  }, 500);
+};
+
+document.getElementById('chatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('chatSend').click();
+});
+
+render();
+</script>
+</body>
+</html>
